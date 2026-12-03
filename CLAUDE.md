@@ -20,9 +20,8 @@ public portfolio piece, so it must show original thinking, sound engineering and
 
 ## How work is organised
 
-**Follow the skill in [`.claude/skills/github-issue-workflow/SKILL.md`](.claude/skills/github-issue-workflow/SKILL.md).**
-It covers every role (implementer, reviewer, fixer, issue writer) and the tool limits of cloud
-sessions. In short:
+If the **`github-issue-workflow`** skill is available in your session, follow it. It covers every
+role (implementer, reviewer, fixer, issue writer) and the tool limits of cloud sessions. In short:
 
 - **One chat per issue.** Read the whole issue, including its "Depends on" list. Don't start an
   issue whose dependencies are still open unless it says you can.
