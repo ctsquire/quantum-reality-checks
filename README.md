@@ -1,5 +1,10 @@
 # quantum-reality-checks
 
+[![CI](https://github.com/ctsquire/quantum-reality-checks/actions/workflows/ci.yml/badge.svg)](https://github.com/ctsquire/quantum-reality-checks/actions/workflows/ci.yml)
+[![Python 3.10–3.13](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue)](pyproject.toml)
+[![mypy: strict](https://img.shields.io/badge/mypy-strict-blue)](https://mypy.readthedocs.io/en/stable/command_line.html#cmdoption-mypy-strict)
+[![Licence: MIT](https://img.shields.io/badge/licence-MIT-green)](LICENSE)
+
 **Does a quantum computer actually beat an ordinary computer for real data jobs, and if so, when?**
 
 Quantum computing is often described as a way to make everything faster, including searching

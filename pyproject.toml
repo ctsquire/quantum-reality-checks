@@ -1,0 +1,70 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quantum-reality-checks"
+version = "0.1.0"
+description = "Does a quantum computer actually beat an ordinary computer for real data jobs, and if so, when?"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Callum Squire" }]
+requires-python = ">=3.10"
+# Pinned exactly. Dependabot proposes upgrades weekly; results record the QDK version used.
+dependencies = ["qdk>=1.31.0"]
+keywords = ["quantum computing", "qsharp", "resource estimation", "databases"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Physics",
+    "Typing :: Typed",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==9.1.1",
+    "mypy==2.3.1",
+    "ruff==0.16.9",
+    "check-jsonschema",
+    "build",
+]
+
+[project.urls]
+Repository = "https://github.com/ctsquire/quantum-reality-checks"
+Issues = "https://github.com/ctsquire/quantum-reality-checks/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+reality_checks = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# -p pytester: lets tests/test_guards.py run small pytest sessions to prove the guards work.
+addopts = "-ra --strict-markers --strict-config -p pytester"
+xfail_strict = true
+
+[tool.mypy]
+strict = true
+files = ["src", "tests", "scripts"]
+mypy_path = ["src", "scripts"]
+
+[[tool.mypy.overrides]]
+# The QDK ships without complete type information.
+module = ["qdk", "qdk.*", "qsharp", "qsharp.*"]
+ignore_missing_imports = true
+follow_imports = "skip"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF", "ANN", "PT", "N"]
+ignore = ["RUF001", "RUF002", "RUF003"]  # allow maths symbols (≡, ×, −) in strings and comments

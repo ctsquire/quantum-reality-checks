@@ -1,0 +1,73 @@
+name: Release
+
+# Push a tag to run the full CI pipeline and publish a GitHub Release with the built
+# sdist and wheel. Two kinds of tag (rules and tests in scripts/release_tag.py):
+#   v0.1.0                  the whole repository; must match the version in pyproject.toml
+#   data-warehouse-v0.1.0   one experiment's results (also kpi-sampling, uk-quantum-safe,
+#                           query-optimiser); experiments are versioned independently
+# A suffix such as v0.1.0-rc.1 publishes a pre-release.
+
+on:
+  push:
+    tags:
+      - "v*"
+      - "data-warehouse-v*"
+      - "kpi-sampling-v*"
+      - "uk-quantum-safe-v*"
+      - "query-optimiser-v*"
+
+permissions:
+  contents: read
+
+jobs:
+  check-tag:
+    name: Check the tag
+    runs-on: ubuntu-latest
+    outputs:
+      title: ${{ steps.tag.outputs.title }}
+      experiment: ${{ steps.tag.outputs.experiment }}
+      prerelease: ${{ steps.tag.outputs.prerelease }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - id: tag
+        run: python scripts/release_tag.py "${GITHUB_REF_NAME}"
+
+  ci:
+    name: CI
+    needs: check-tag
+    uses: ./.github/workflows/ci.yml
+
+  release:
+    name: Publish GitHub Release
+    needs: [check-tag, ci]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - name: Create the release with generated notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: ${{ needs.check-tag.outputs.title }}
+          EXPERIMENT: ${{ needs.check-tag.outputs.experiment }}
+          PRERELEASE: ${{ needs.check-tag.outputs.prerelease }}
+        run: |
+          if [ -n "${EXPERIMENT}" ]; then
+            notes="Results release for experiments/${EXPERIMENT}/. The attached package is the whole repository at this tag."
+          else
+            notes="Release of the whole repository."
+          fi
+          flags=()
+          if [ "${PRERELEASE}" = "true" ]; then flags+=(--prerelease); fi
+          gh release create "${GITHUB_REF_NAME}" dist/* \
+            --repo "${GITHUB_REPOSITORY}" \
+            --title "${TITLE}" \
+            --notes "${notes}" \
+            --generate-notes \
+            "${flags[@]}"
