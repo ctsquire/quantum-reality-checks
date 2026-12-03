@@ -19,41 +19,16 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  probe:
-    # TEMPORARY: discovers the qdk API and current package versions. Removed before review.
-    name: Probe package versions
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - run: |
-          for p in qdk; do
-            pip index versions "$p" 2>/dev/null | head -2
-          done
-          pip install qdk==1.34.0
-          python - <<'PY'
-          import inspect
-          import qdk
-          from qdk import qsharp
-          from qdk import _interpreter
-          print("qdk exports:", [n for n in dir(qdk) if not n.startswith("__")])
-          print("qsharp.init:", inspect.signature(qsharp.init))
-          print("Context:", inspect.signature(qdk._context.Context.__init__))
-          print(inspect.getsource(_interpreter._get_default_context))
-          print(inspect.getsource(_interpreter._get_context_or_default))
-          PY
-
   lint:
     name: Lint, format and config checks
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: pip
-      - run: pip install -e ".[dev]"
+      - run: pip install -e ".[dev,lint]"
       - name: Ruff (lint)
         run: ruff check --output-format=github .
       - name: Ruff (format)
@@ -67,8 +42,8 @@ jobs:
     name: Mypy (strict)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: pip
@@ -83,8 +58,8 @@ jobs:
       matrix:
         python-version: ["3.10", "3.11", "3.12", "3.13"]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python-version }}
           cache: pip
@@ -92,7 +67,7 @@ jobs:
       - name: Pytest (fails on any skipped test or missing Q# tests)
         # -rA prints each test's captured output, including the QDK's own Q# test report.
         run: pytest -v -rA --junitxml=test-results.xml
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         if: always()
         with:
           name: test-results-${{ matrix.python-version }}
@@ -103,8 +78,8 @@ jobs:
     needs: [lint, typecheck, test]
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: pip
@@ -117,7 +92,7 @@ jobs:
           python -m venv /tmp/wheel-env
           /tmp/wheel-env/bin/pip install dist/*.whl
           cd /tmp && /tmp/wheel-env/bin/python -c "import reality_checks; print(reality_checks.__version__)"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: dist
           path: dist/

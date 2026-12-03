@@ -30,9 +30,11 @@ dev = [
     "pytest==9.2.0",
     "mypy==2.4.1",
     "ruff==0.17.6",
-    "check-jsonschema==0.40.0",
     "build==1.6.1",
 ]
+# Schema checks for the Dependabot and workflow files; only the lint job (Python 3.12) needs
+# them, and check-jsonschema 0.40 requires Python 3.11 or newer.
+lint = ["check-jsonschema==0.40.0"]
 
 [project.urls]
 Repository = "https://github.com/ctsquire/quantum-reality-checks"
