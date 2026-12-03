@@ -67,7 +67,7 @@ jobs:
       - name: Pytest (fails on any skipped test or missing Q# tests)
         # -rA prints each test's captured output, including the QDK's own Q# test report.
         run: pytest -v -rA --junitxml=test-results.xml
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: test-results-${{ matrix.python-version }}
@@ -92,7 +92,7 @@ jobs:
           python -m venv /tmp/wheel-env
           /tmp/wheel-env/bin/pip install dist/*.whl
           cd /tmp && /tmp/wheel-env/bin/python -c "import reality_checks; print(reality_checks.__version__)"
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v6
         with:
           name: dist
           path: dist/
