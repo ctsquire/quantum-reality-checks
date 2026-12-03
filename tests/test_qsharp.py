@@ -1,54 +1,53 @@
-"""Run every Q# ``@Test()`` callable in every Q# project on the QDK simulator.
+"""Run every Q# ``@Test()`` callable in every Q# project on the QDK's simulator.
 
-For each folder in ``quantum/`` that has a ``qsharp.json``, this loads the project and runs its
-tests with ``qdk.test_utils.run_tests``. A project fails if any Q# test fails, if no Q# tests are
-found, or if the tests the QDK ran differ from the ``@Test()`` callables declared in the source.
+For each folder in ``quantum/`` with a ``qsharp.json``, this loads the project and runs its tests
+with ``qdk.test_utils.run_tests``. A project fails if any Q# test fails, if no Q# tests are found,
+or if the tests the QDK ran differ from the ``@Test()`` callables declared in the source.
 """
 
 from __future__ import annotations
 
+import contextlib
+import io
 from pathlib import Path
-from typing import Any, Protocol
+from typing import Any
 
 import pytest
 
-from reality_checks.shared.qsharp_projects import QSharpProject, declared_tests, find_projects
+from reality_checks.shared.qsharp_projects import (
+    QSharpProject,
+    QSharpTestReport,
+    declared_tests,
+    find_projects,
+    parse_report,
+    report_problems,
+)
 
 # Without the QDK this whole file is skipped, which the no-skips guard turns into a failure.
+qsharp: Any = pytest.importorskip("qdk.qsharp")
 test_utils: Any = pytest.importorskip("qdk.test_utils")
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 PROJECTS = find_projects(REPO_ROOT / "quantum")
 
-
-def short_name(name: str) -> str:
-    """``RealityChecks.Shared.Tests.Foo`` → ``Foo``."""
-    return name.rsplit(".", 1)[-1]
+_TEXT: dict[str, str] = {}
+_REPORTS: dict[str, QSharpTestReport] = {}
 
 
-class QSharpTestResult(Protocol):
-    """The parts of a QDK test result this file relies on."""
-
-    name: str
-    passed: bool
-
-
-_RESULTS: dict[str, list[QSharpTestResult]] = {}
-
-
-def run_project_tests(project: QSharpProject) -> list[QSharpTestResult]:
-    """Run (once per session) every Q# test in a project and return the QDK's results."""
-    if project.name not in _RESULTS:
-        _RESULTS[project.name] = list(test_utils.run_tests(str(project.root)))
-    return _RESULTS[project.name]
-
-
-def result_name(result: QSharpTestResult) -> str:
-    return short_name(str(result.name))
-
-
-def result_passed(result: QSharpTestResult) -> bool:
-    return bool(result.passed)
+def run_project_tests(project: QSharpProject) -> QSharpTestReport:
+    """Load a Q# project and run all its tests (once per session), keeping the QDK's report."""
+    if project.name not in _REPORTS:
+        qsharp.init(project_root=str(project.root))
+        buffer = io.StringIO()
+        error: str | None = None
+        with contextlib.redirect_stdout(buffer):
+            try:
+                test_utils.run_tests(verbose=2)
+            except RuntimeError as exc:  # run_tests raises if any test fails
+                error = str(exc)
+        _TEXT[project.name] = buffer.getvalue()
+        _REPORTS[project.name] = parse_report(buffer.getvalue(), error)
+    return _REPORTS[project.name]
 
 
 def test_there_is_at_least_one_qsharp_project() -> None:
@@ -57,15 +56,11 @@ def test_there_is_at_least_one_qsharp_project() -> None:
 
 @pytest.mark.parametrize("project", PROJECTS, ids=lambda p: p.name)
 def test_qsharp_project_has_tests_and_all_pass(project: QSharpProject) -> None:
-    declared = declared_tests(project)
-    assert declared, f"Q# project {project.name!r} declares no @Test() callables"
-
-    results = run_project_tests(project)
-    assert results, f"qdk.test_utils.run_tests found zero Q# tests in {project.name!r}"
-    assert sorted(result_name(r) for r in results) == declared
-
-    failed = [result_name(r) for r in results if not result_passed(r)]
-    assert not failed, f"Q# tests failed in {project.name!r}: {failed}"
+    report = run_project_tests(project)
+    # Shown in the CI log by `pytest -rA`: the QDK's own record of which Q# tests ran.
+    print(f"--- QDK test report for quantum/{project.name} ---\n{_TEXT[project.name]}")
+    problems = report_problems(report, declared_tests(project))
+    assert not problems, f"Q# project {project.name!r}: " + "; ".join(problems)
 
 
 @pytest.mark.parametrize(
@@ -74,7 +69,7 @@ def test_qsharp_project_has_tests_and_all_pass(project: QSharpProject) -> None:
     ids=lambda value: value.name if isinstance(value, QSharpProject) else str(value),
 )
 def test_qsharp_test(project: QSharpProject, test_name: str) -> None:
-    """One pytest entry per Q# test, so the CI log names each Q# test that ran."""
-    matching = [r for r in run_project_tests(project) if result_name(r) == test_name]
-    assert len(matching) == 1, f"{test_name} was not run exactly once: {matching}"
-    assert result_passed(matching[0]), f"Q# test {test_name} failed: {matching[0]}"
+    """One pytest entry per Q# test, so the CI log names each Q# test and its outcome."""
+    report = run_project_tests(project)
+    assert test_name not in report.failed, f"Q# test {test_name} failed:\n{report.error}"
+    assert report.passed.count(test_name) == 1, f"Q# test {test_name} did not run exactly once"

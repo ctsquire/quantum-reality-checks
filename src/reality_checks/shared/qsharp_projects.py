@@ -70,3 +70,67 @@ def declared_tests(project: QSharpProject) -> list[str]:
     for path in project.source_files:
         names.extend(declared_tests_in_source(path.read_text(encoding="utf-8")))
     return sorted(names)
+
+
+# --- Reading the QDK's test report ------------------------------------------------------------
+#
+# ``qdk.test_utils.run_tests(verbose=2)`` prints a report and returns nothing. It raises
+# ``RuntimeError`` if a test fails, but it does *not* complain when it finds zero tests. So the
+# report is parsed here and checked against the tests declared in the source.
+
+_RUNNING = re.compile(r"^Running (\d+) tests\.\.\.$", re.MULTILINE)
+_PASSED = re.compile(r"^PASSED: (\S+)$", re.MULTILINE)
+_FAILED = re.compile(r"^\s*FAILED: (\S+)$", re.MULTILINE)
+
+
+def short_name(qualified: str) -> str:
+    """``RealityChecks.Shared.Tests.Foo`` → ``Foo``."""
+    return qualified.rsplit(".", 1)[-1]
+
+
+@dataclass(frozen=True)
+class QSharpTestReport:
+    """What one ``run_tests`` call reported for one project."""
+
+    count: int | None  # from "Running N tests..."; None if that line is missing
+    passed: list[str]  # short names, in the order they ran
+    failed: list[str]  # short names, each once
+    error: str | None = None  # the RuntimeError message, if run_tests raised one
+
+
+def parse_report(text: str, error: str | None = None) -> QSharpTestReport:
+    """Turn the text printed by ``run_tests(verbose=2)`` into a ``QSharpTestReport``."""
+    running = _RUNNING.search(text)
+    failed: list[str] = []
+    for name in _FAILED.findall(text):
+        if short_name(name) not in failed:
+            failed.append(short_name(name))
+    return QSharpTestReport(
+        count=int(running.group(1)) if running else None,
+        passed=[short_name(name) for name in _PASSED.findall(text)],
+        failed=failed,
+        error=error,
+    )
+
+
+def report_problems(report: QSharpTestReport, declared: list[str]) -> list[str]:
+    """List everything wrong with a project's test run; an empty list means all is well.
+
+    ``declared`` is the list of ``@Test()`` names read from the source (see ``declared_tests``).
+    """
+    problems: list[str] = []
+    if not declared:
+        problems.append("the source declares no @Test() callables")
+    if report.count is None:
+        problems.append("the QDK report has no 'Running N tests...' line")
+    elif report.count == 0:
+        problems.append("the QDK found zero Q# tests")
+    elif report.count != len(declared):
+        problems.append(f"the QDK ran {report.count} tests but the source declares {len(declared)}")
+    if report.failed:
+        problems.append(f"failed: {', '.join(report.failed)}")
+    if report.error is not None and not report.failed:
+        problems.append(f"run_tests raised an error: {report.error}")
+    if sorted(report.passed) != sorted(declared) and not report.failed:
+        problems.append(f"passed {sorted(report.passed)} but declared {sorted(declared)}")
+    return problems

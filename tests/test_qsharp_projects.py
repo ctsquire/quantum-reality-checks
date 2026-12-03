@@ -1,4 +1,4 @@
-"""Unit tests for finding Q# projects and the ``@Test()`` callables they declare."""
+"""Unit tests for finding Q# projects, their ``@Test()`` callables, and reading QDK reports."""
 
 from __future__ import annotations
 
@@ -8,9 +8,13 @@ import pytest
 
 from reality_checks.shared.qsharp_projects import (
     QSharpProject,
+    QSharpTestReport,
     declared_tests,
     declared_tests_in_source,
     find_projects,
+    parse_report,
+    report_problems,
+    short_name,
     strip_comments,
 )
 
@@ -96,3 +100,79 @@ class TestDeclaredTests:
     def test_project_without_tests_declares_none(self, tmp_path: Path) -> None:
         root = make_project(tmp_path, "empty", {"Op.qs": "operation Op() : Unit {}"})
         assert declared_tests(QSharpProject(name="empty", root=root)) == []
+
+
+# Reports in the format qdk 1.34.0's run_tests(verbose=2) prints (taken from its source code).
+PASSING_REPORT = """Running 2 tests...
+Running RealityChecks.Shared.Tests.First...
+PASSED: RealityChecks.Shared.Tests.First
+Running RealityChecks.Shared.Tests.Second...
+PASSED: RealityChecks.Shared.Tests.Second
+
+Finished tests: 2 passed, 0 failed.
+"""
+
+FAILING_REPORT = """Running 2 tests...
+Running Demo.First...
+PASSED: Demo.First
+Running Demo.Second...
+
+FAILED: Demo.Second
+Error: n = 1: qubit 0 is not in |+>.
+
+Finished tests: 1 passed, 1 failed.
+ FAILED: Demo.Second
+"""
+
+
+class TestParseReport:
+    def test_passing_report(self) -> None:
+        report = parse_report(PASSING_REPORT)
+        assert report == QSharpTestReport(count=2, passed=["First", "Second"], failed=[])
+
+    def test_failure_is_listed_once_with_the_error(self) -> None:
+        report = parse_report(FAILING_REPORT, error="1 test(s) failed")
+        assert report.count == 2
+        assert report.passed == ["First"]
+        assert report.failed == ["Second"]
+        assert report.error == "1 test(s) failed"
+
+    def test_zero_tests(self) -> None:
+        report = parse_report("Running 0 tests...\n\nFinished tests: 0 passed, 0 failed.\n")
+        assert report == QSharpTestReport(count=0, passed=[], failed=[])
+
+    def test_missing_header(self) -> None:
+        assert parse_report("").count is None
+
+    def test_short_name(self) -> None:
+        assert short_name("A.B.C") == "C"
+        assert short_name("C") == "C"
+
+
+class TestReportProblems:
+    def test_all_good(self) -> None:
+        report = parse_report(PASSING_REPORT)
+        assert report_problems(report, ["First", "Second"]) == []
+
+    def test_zero_tests_found_is_a_problem(self) -> None:
+        report = parse_report("Running 0 tests...\n")
+        problems = report_problems(report, [])
+        assert "the QDK found zero Q# tests" in problems
+        assert "the source declares no @Test() callables" in problems
+
+    def test_qdk_missing_a_declared_test_is_a_problem(self) -> None:
+        report = parse_report(PASSING_REPORT)
+        problems = report_problems(report, ["First", "Second", "Third"])
+        assert "the QDK ran 2 tests but the source declares 3" in problems
+        assert any(p.startswith("passed ['First', 'Second'] but declared") for p in problems)
+
+    def test_failures_are_reported(self) -> None:
+        report = parse_report(FAILING_REPORT, error="1 test(s) failed")
+        assert report_problems(report, ["First", "Second"]) == ["failed: Second"]
+
+    def test_unexplained_error_is_reported(self) -> None:
+        report = parse_report(PASSING_REPORT, error="boom")
+        assert report_problems(report, ["First", "Second"]) == ["run_tests raised an error: boom"]
+
+    def test_missing_header_is_reported(self) -> None:
+        assert report_problems(parse_report(""), ["First"])[0].startswith("the QDK report has no")
