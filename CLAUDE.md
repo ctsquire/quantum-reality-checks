@@ -20,11 +20,18 @@ public portfolio piece, so it must show original thinking, sound engineering and
 
 ## How work is organised
 
-- Work happens through **GitHub issues, one chat per issue**. Read the whole issue, including its
-  "Depends on" list. Don't start an issue whose dependencies are still open unless it says you can.
+If the **`github-issue-workflow`** skill is available in your session, follow it. It covers every
+role (implementer, reviewer, fixer, issue writer) and the tool limits of cloud sessions. In short:
+
+- **One chat per issue.** Read the whole issue, including its "Depends on" list. Don't start an
+  issue whose dependencies are still open unless it says you can.
 - Branch name: `issue-<number>-<short-name>`. Open a pull request whose description says
-  `Closes #<number>`, links the passing GitHub Actions run, and pastes the relevant test or results
-  output. **Leave merging to Callum** unless he says otherwise.
+  `Closes #<number>`, links the passing GitHub Actions run, and pastes the relevant test or
+  results output.
+- **Every PR gets an independent review** from a fresh session that didn't write the code,
+  started as a one-off scheduled task. Reviews are posted as PR comments with a verdict line.
+  There are at most two review/fix rounds before Callum decides.
+- **Leave merging to Callum.**
 - If you find more work, raise a new issue in the same self-contained style rather than widening
   the current one.
 
