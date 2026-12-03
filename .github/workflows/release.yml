@@ -13,8 +13,6 @@ name: Release
 
 on:
   push:
-    # TEMPORARY (issue #1): exercise the dry run once from this branch. Removed next commit.
-    branches: [issue-1-scaffold]
     tags:
       - "v*"
       - "data-warehouse-v*"
