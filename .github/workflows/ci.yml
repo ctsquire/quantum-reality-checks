@@ -85,14 +85,35 @@ jobs:
           cache: pip
       - run: pip install -e ".[dev]"
       - run: python -m build
-      - name: Check the wheel is typed and installs
+      - name: Run a Q# lookup from the installed wheel
         run: |
           unzip -l dist/*.whl | tee wheel-contents.txt
           grep -q "reality_checks/py.typed" wheel-contents.txt
           python -m venv /tmp/wheel-env
           /tmp/wheel-env/bin/pip install dist/*.whl
-          cd /tmp && /tmp/wheel-env/bin/python -c "import reality_checks; print(reality_checks.__version__)"
+          cd /tmp
+          /tmp/wheel-env/bin/python -I - <<'PY'
+          from importlib.resources import files
+          from qdk import Context
+          from reality_checks.shared.data_loading import read_row
+
+          project = files("reality_checks.quantum").joinpath("shared")
+          context = Context(project_root=str(project))
+          assert read_row(context, [0, 17], 1) == 17
+          PY
       - uses: actions/upload-artifact@v7
         with:
           name: dist
           path: dist/
+
+  required:
+    name: Required CI
+    needs: build
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      # GitHub accepts a skipped required job. Fail if any prerequisite
+      # prevented the build from running, as well as when the build failed.
+      - run: test "$BUILD_RESULT" = success
+        env:
+          BUILD_RESULT: ${{ needs.build.result }}

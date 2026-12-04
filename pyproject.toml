@@ -40,11 +40,13 @@ lint = ["check-jsonschema==0.40.0"]
 Repository = "https://github.com/ctsquire/quantum-reality-checks"
 Issues = "https://github.com/ctsquire/quantum-reality-checks/issues"
 
-[tool.setuptools.packages.find]
-where = ["src"]
+[tool.setuptools.package-dir]
+reality_checks = "src/reality_checks"
+"reality_checks.quantum" = "quantum"
 
 [tool.setuptools.package-data]
 reality_checks = ["py.typed"]
+"reality_checks.quantum" = ["*/qsharp.json", "*/src/**/*.qs"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
