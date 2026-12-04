@@ -9,7 +9,7 @@ For the eight-bit tables in this experiment, doubling the row count roughly doub
 work of one read. At 16 rows the circuit used the equivalent of 56 T gates. At 4,096
 rows it used 16,376. A **T gate** is a quantum operation that can be expensive to run with
 error correction. A search that makes fewer reads must still pay this cost on every read.
-[Full results](../results/data-loading.csv)
+[Full results](../results/data-loading.csv) · [GitHub Actions run that regenerated the table](https://github.com/ctsquire/quantum-reality-checks/actions/runs/47393890659)
 
 ## Two ways to count a read
 
@@ -17,7 +17,7 @@ error correction. A search that makes fewer reads must still pay this cost on ev
   the row addresses in order, reuses the part of the address they have in common, and
   copies each word only on the matching branch. Its inverse clears the loaded value when
   the caller has finished using it. [QDK implementation](https://learn.microsoft.com/en-us/qsharp/api/qsharp-lang/std.tablelookup/select)
-  · [Babbush et al., sections III.A–B](https://arxiv.org/abs/1805.03662)
+  · [Babbush et al., unary iteration and quantum read-only memory](https://arxiv.org/abs/1805.03662)
 - **Free loading.** `LoadTableFree` asks the estimator to charge a single logical measurement
   step and zero T gates per read, whatever the table size. Both versions reserve space for
   the address and the answer. This is a hypothetical memory model for comparing estimates.
