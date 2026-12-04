@@ -3,6 +3,7 @@ namespace RealityChecks.Shared.Tests {
     import Std.Diagnostics.CheckAllZero;
     import Std.Diagnostics.Fact;
     import Std.Measurement.MResetX;
+    import Std.Measurement.MResetZ;
     import RealityChecks.Shared.PrepareUniformSuperposition;
 
     /// The uniform superposition is exactly the state |+⟩ on every qubit, so measuring every
@@ -32,10 +33,30 @@ namespace RealityChecks.Shared.Tests {
 
     /// When the control qubit is |0⟩ the controlled version must leave the register alone.
     @Test()
-    operation UniformSuperpositionRespectsControl() : Unit {
+    operation UniformSuperpositionControlOffDoesNothing() : Unit {
         use control = Qubit();
         use qubits = Qubit[3];
         Controlled PrepareUniformSuperposition([control], qubits);
         Fact(CheckAllZero(qubits), "The controlled preparation acted with its control off.");
+    }
+
+    /// When the control qubit is |1⟩ the controlled version must prepare |+⟩ on every qubit,
+    /// exactly as the uncontrolled version does, and leave the control in |1⟩. Together with
+    /// the control-off test this rules out a controlled version that always or never acts.
+    @Test()
+    operation UniformSuperpositionControlOnPrepares() : Unit {
+        for n in 1..4 {
+            use control = Qubit();
+            use qubits = Qubit[n];
+            X(control);
+            Controlled PrepareUniformSuperposition([control], qubits);
+            for index in 0..n - 1 {
+                Fact(
+                    MResetX(qubits[index]) == Zero,
+                    $"n = {n}: with the control on, qubit {index} is not in |+⟩."
+                );
+            }
+            Fact(MResetZ(control) == One, $"n = {n}: the control qubit was changed.");
+        }
     }
 }
