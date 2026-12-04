@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.python-version
+
+# Tools
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+test-results.xml
+.ipynb_checkpoints/
+
+# Q# / QDK build output
+qir/
+*.ll
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store

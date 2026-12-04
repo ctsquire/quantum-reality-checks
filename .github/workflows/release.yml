@@ -1,0 +1,103 @@
+name: Release
+
+# Push a tag to run the full CI pipeline and publish a GitHub Release with the built
+# sdist and wheel. Two kinds of tag (rules and tests in scripts/release_tag.py):
+#   v0.1.0                  the whole repository; must match the version in pyproject.toml
+#   data-warehouse-v0.1.0   one experiment's results (also kpi-sampling, uk-quantum-safe,
+#                           query-optimiser); experiments are versioned independently
+# A suffix such as v0.1.0-rc.1 publishes a pre-release.
+#
+# Dry run: start this workflow by hand (Actions → Release → Run workflow) with a tag name.
+# It checks the tag, runs CI, builds, and previews the release notes, but publishes nothing
+# and creates no tag. This holds whichever branch or tag is picked in "Use workflow from":
+# only a tag push publishes. (GitHub offers the manual run once this file is on main.)
+
+on:
+  push:
+    tags:
+      - "v*"
+      - "data-warehouse-v*"
+      - "kpi-sampling-v*"
+      - "uk-quantum-safe-v*"
+      - "query-optimiser-v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag to simulate (nothing is published)"
+        required: true
+        default: "v0.1.0-dryrun.1"
+
+permissions:
+  contents: read
+
+env:
+  # Decided by the event, not the ref: a manual run started from a tag still has
+  # ref_type 'tag', so checking the ref would let it publish. The only push trigger is a tag
+  # push, so 'push' means a real release and a manual run (workflow_dispatch) is always a
+  # dry run that uses the tag typed into its input box.
+  TAG: ${{ github.event_name == 'push' && github.ref_name || inputs.tag }}
+  DRY_RUN: ${{ github.event_name != 'push' }}
+
+jobs:
+  check-tag:
+    name: Check the tag
+    runs-on: ubuntu-latest
+    outputs:
+      title: ${{ steps.tag.outputs.title }}
+      experiment: ${{ steps.tag.outputs.experiment }}
+      prerelease: ${{ steps.tag.outputs.prerelease }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - id: tag
+        run: |
+          echo "tag=${TAG} dry_run=${DRY_RUN}"
+          python scripts/release_tag.py "${TAG}"
+
+  ci:
+    name: CI
+    needs: check-tag
+    uses: ./.github/workflows/ci.yml
+
+  release:
+    name: Publish GitHub Release
+    needs: [check-tag, ci]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          name: dist
+          path: dist/
+      - name: Create the release with generated notes (dry run previews instead)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: ${{ needs.check-tag.outputs.title }}
+          EXPERIMENT: ${{ needs.check-tag.outputs.experiment }}
+          PRERELEASE: ${{ needs.check-tag.outputs.prerelease }}
+        run: |
+          if [ -n "${EXPERIMENT}" ]; then
+            notes="Results release for experiments/${EXPERIMENT}/. The attached package is the whole repository at this tag."
+          else
+            notes="Release of the whole repository."
+          fi
+          flags=()
+          if [ "${PRERELEASE}" = "true" ]; then flags+=(--prerelease); fi
+          ls -l dist/
+          if [ "${DRY_RUN}" = "true" ]; then
+            echo "DRY RUN: would publish '${TITLE}' for tag ${TAG} with: ${flags[*]:-no extra flags}"
+            echo "DRY RUN: release notes preview:"
+            echo "${notes}"
+            gh api "repos/${GITHUB_REPOSITORY}/releases/generate-notes" \
+              -f tag_name="${TAG}" -f target_commitish="${GITHUB_SHA}" --jq .body
+            exit 0
+          fi
+          gh release create "${TAG}" dist/* \
+            --repo "${GITHUB_REPOSITORY}" \
+            --title "${TITLE}" \
+            --notes "${notes}" \
+            --generate-notes \
+            "${flags[@]}"
