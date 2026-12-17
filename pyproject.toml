@@ -13,7 +13,7 @@ authors = [{ name = "Callum Squire" }]
 requires-python = ">=3.10"
 # Pinned exactly (latest on 2026-12-03). Dependabot proposes upgrades weekly, and every test
 # run prints the QDK version at the top of its log.
-dependencies = ["qdk==1.34.0"]
+dependencies = ["qdk==1.35.0"]
 keywords = ["quantum computing", "qsharp", "resource estimation", "databases"]
 classifiers = [
     "Programming Language :: Python :: 3",
@@ -29,7 +29,7 @@ classifiers = [
 dev = [
     "pytest==9.2.0",
     "mypy==2.4.1",
-    "ruff==0.17.6",
+    "ruff==0.17.7",
     "build==1.6.1",
 ]
 # Schema checks for the Dependabot and workflow files; only the lint job (Python 3.12) needs
