@@ -1,4 +1,4 @@
-query,loading,profile,rows,quantum_seconds,t_count,code_distance,logical_qubits,physical_qubits,swap_block_rows,qdk_version
+query,loading,profile,rows,quantum_seconds,t_count,code_distance,logical_qubits,physical_qubits,block_rows,qdk_version
 "WHERE, 1 match, number known",row by row,qubit_gate_us_e3/surface_code,1024,1281.6,112000,19,95,257118,,1.35.0
 "WHERE, 1 match, number known",row by row,qubit_gate_us_e3/surface_code,4096,10738.0,851600,21,159,440270,,1.35.0
 "WHERE, 1 match, number known",row by row,qubit_gate_us_e3/surface_code,16384,92064.0,6670400,23,287,817974,,1.35.0
@@ -255,6 +255,134 @@ query,loading,profile,rows,quantum_seconds,t_count,code_distance,logical_qubits,
 "WHERE, 1 match, number known",select-swap,qubit_maj_ns_e6/floquet_code,68719476736,9974100.0,3022455749016,11,1048644,1184704584,32768,1.35.0
 "WHERE, 1 match, number known",select-swap,qubit_maj_ns_e6/floquet_code,274877906944,39896000.0,12089783465760,11,2097222,2368210648,65536,1.35.0
 "WHERE, 1 match, number known",select-swap,qubit_maj_ns_e6/floquet_code,1099511627776,159580000.0,48359106934424,11,4194376,4734756904,131072,1.35.0
+"WHERE, 1 match, number known",block search,qubit_gate_us_e3/surface_code,1024,150.06,12736,17,295,430760,8,1.35.0
+"WHERE, 1 match, number known",block search,qubit_gate_us_e3/surface_code,4096,496.99,37584,19,552,927184,16,1.35.0
+"WHERE, 1 match, number known",block search,qubit_gate_us_e3/surface_code,16384,1546.3,105536,21,1071,2044152,32,1.35.0
+"WHERE, 1 match, number known",block search,qubit_gate_us_e3/surface_code,65536,4512.4,307300,21,2111,3954946,64,1.35.0
+"WHERE, 1 match, number known",block search,qubit_gate_us_e3/surface_code,262144,13782.0,855960,23,4191,9167926,128,1.35.0
+"WHERE, 1 match, number known",block search,qubit_gate_us_e3/surface_code,1048576,42619.0,2432600,25,8319,21251210,256,1.35.0
+"WHERE, 1 match, number known",block search,qubit_gate_us_e3/surface_code,4194304,130440.0,6889840,27,16575,48981848,512,1.35.0
+"WHERE, 1 match, number known",block search,qubit_gate_us_e3/surface_code,16777216,366610.0,19355600,27,33023,97161458,1024,1.35.0
+"WHERE, 1 match, number known",block search,qubit_gate_us_e3/surface_code,67108864,1117000.0,54894928,29,65919,223134772,2048,1.35.0
+"WHERE, 1 match, number known",block search,qubit_gate_us_e3/surface_code,268435456,3376600.0,155196924,31,131583,507920066,4096,1.35.0
+"WHERE, 1 match, number known",block search,qubit_gate_us_e3/surface_code,1073741824,10152000.0,438268800,33,262911,1148572052,8192,1.35.0
+"WHERE, 1 match, number known",block search,qubit_gate_us_e3/surface_code,4294967296,28723000.0,1239898248,33,525311,2292891074,16384,1.35.0
+"WHERE, 1 match, number known",block search,qubit_gate_us_e3/surface_code,17179869184,86062000.0,3502610624,35,1050111,5152848900,32768,1.35.0
+"WHERE, 1 match, number known",block search,qubit_gate_us_e3/surface_code,68719476736,257490000.0,9912519216,37,2099199,11506636786,65536,1.35.0
+"WHERE, 1 match, number known",block search,qubit_gate_us_e3/surface_code,274877906944,767530000.0,28031452464,39,4197375,25554694212,131072,1.35.0
+"WHERE, 1 match, number known",block search,qubit_gate_us_e3/surface_code,1099511627776,2170600000.0,79273608864,39,8392703,51086367522,262144,1.35.0
+"WHERE, 1 match, number known",block search,qubit_gate_us_e4/surface_code,1024,79.445,12736,9,295,121320,8,1.35.0
+"WHERE, 1 match, number known",block search,qubit_gate_us_e4/surface_code,4096,235.42,37584,9,552,207504,16,1.35.0
+"WHERE, 1 match, number known",block search,qubit_gate_us_e4/surface_code,16384,809.97,105536,11,1071,556792,32,1.35.0
+"WHERE, 1 match, number known",block search,qubit_gate_us_e4/surface_code,65536,2363.6,307300,11,2111,1085826,64,1.35.0
+"WHERE, 1 match, number known",block search,qubit_gate_us_e4/surface_code,262144,6591.6,855960,11,4191,2105614,128,1.35.0
+"WHERE, 1 match, number known",block search,qubit_gate_us_e4/surface_code,1048576,22162.0,2432600,13,8319,5737106,256,1.35.0
+"WHERE, 1 match, number known",block search,qubit_gate_us_e4/surface_code,4194304,62803.0,6889840,13,16575,11354328,512,1.35.0
+"WHERE, 1 match, number known",block search,qubit_gate_us_e4/surface_code,16777216,176510.0,19355600,13,33023,22523538,1024,1.35.0
+"WHERE, 1 match, number known",block search,qubit_gate_us_e4/surface_code,67108864,577780.0,54894928,15,65919,59698260,2048,1.35.0
+"WHERE, 1 match, number known",block search,qubit_gate_us_e4/surface_code,268435456,1633800.0,155196924,15,131583,118930410,4096,1.35.0
+"WHERE, 1 match, number known",block search,qubit_gate_us_e4/surface_code,1073741824,5229600.0,438268800,17,262911,304803092,8192,1.35.0
+"WHERE, 1 match, number known",block search,qubit_gate_us_e4/surface_code,4294967296,14797000.0,1239898248,17,525311,608483714,16384,1.35.0
+"WHERE, 1 match, number known",block search,qubit_gate_us_e4/surface_code,17179869184,41801000.0,3502610624,17,1050111,1215665356,32768,1.35.0
+"WHERE, 1 match, number known",block search,qubit_gate_us_e4/surface_code,68719476736,132220000.0,9912519216,19,2099199,3034256914,65536,1.35.0
+"WHERE, 1 match, number known",block search,qubit_gate_us_e4/surface_code,274877906944,373920000.0,28031452464,19,4197375,6065248292,131072,1.35.0
+"WHERE, 1 match, number known",block search,qubit_gate_us_e4/surface_code,1099511627776,1057500000.0,79273608864,19,8392703,12125034002,262144,1.35.0
+"WHERE, 1 match, number known",block search,qubit_gate_ns_e3/surface_code,1024,0.10004,12736,17,295,549920,8,1.35.0
+"WHERE, 1 match, number known",block search,qubit_gate_ns_e3/surface_code,4096,0.33133,37584,19,552,1044184,16,1.35.0
+"WHERE, 1 match, number known",block search,qubit_gate_ns_e3/surface_code,16384,1.0309,105536,21,1071,2152152,32,1.35.0
+"WHERE, 1 match, number known",block search,qubit_gate_ns_e3/surface_code,65536,3.0082,307300,21,2111,4037346,64,1.35.0
+"WHERE, 1 match, number known",block search,qubit_gate_ns_e3/surface_code,262144,9.1883,855960,23,4191,9243886,128,1.35.0
+"WHERE, 1 match, number known",block search,qubit_gate_ns_e3/surface_code,1048576,28.413,2432600,25,8319,21487770,256,1.35.0
+"WHERE, 1 match, number known",block search,qubit_gate_ns_e3/surface_code,4194304,86.957,6889840,27,16575,49199528,512,1.35.0
+"WHERE, 1 match, number known",block search,qubit_gate_ns_e3/surface_code,16777216,244.41,19355600,27,33023,97379138,1024,1.35.0
+"WHERE, 1 match, number known",block search,qubit_gate_ns_e3/surface_code,67108864,744.69,54894928,29,65919,223309212,2048,1.35.0
+"WHERE, 1 match, number known",block search,qubit_gate_ns_e3/surface_code,268435456,2251.1,155196924,31,131583,508078826,4096,1.35.0
+"WHERE, 1 match, number known",block search,qubit_gate_ns_e3/surface_code,1073741824,6767.8,438268800,33,262911,1148702652,8192,1.35.0
+"WHERE, 1 match, number known",block search,qubit_gate_ns_e3/surface_code,4294967296,19149.0,1239898248,33,525311,2293088314,16384,1.35.0
+"WHERE, 1 match, number known",block search,qubit_gate_ns_e3/surface_code,17179869184,57375.0,3502610624,35,1050111,5153199700,32768,1.35.0
+"WHERE, 1 match, number known",block search,qubit_gate_ns_e3/surface_code,68719476736,171660.0,9912519216,37,2099199,11506987586,65536,1.35.0
+"WHERE, 1 match, number known",block search,qubit_gate_ns_e3/surface_code,274877906944,511690.0,28031452464,39,4197375,25555011732,131072,1.35.0
+"WHERE, 1 match, number known",block search,qubit_gate_ns_e3/surface_code,1099511627776,1447100.0,79273608864,39,8392703,51086685042,262144,1.35.0
+"WHERE, 1 match, number known",block search,qubit_gate_ns_e4/surface_code,1024,0.052963,12736,9,295,121320,8,1.35.0
+"WHERE, 1 match, number known",block search,qubit_gate_ns_e4/surface_code,4096,0.15695,37584,9,552,207504,16,1.35.0
+"WHERE, 1 match, number known",block search,qubit_gate_ns_e4/surface_code,16384,0.53998,105536,11,1071,556792,32,1.35.0
+"WHERE, 1 match, number known",block search,qubit_gate_ns_e4/surface_code,65536,1.5757,307300,11,2111,1085826,64,1.35.0
+"WHERE, 1 match, number known",block search,qubit_gate_ns_e4/surface_code,262144,4.3944,855960,11,4191,2105614,128,1.35.0
+"WHERE, 1 match, number known",block search,qubit_gate_ns_e4/surface_code,1048576,14.774,2432600,13,8319,5737106,256,1.35.0
+"WHERE, 1 match, number known",block search,qubit_gate_ns_e4/surface_code,4194304,41.868,6889840,13,16575,11354328,512,1.35.0
+"WHERE, 1 match, number known",block search,qubit_gate_ns_e4/surface_code,16777216,117.68,19355600,13,33023,22555218,1024,1.35.0
+"WHERE, 1 match, number known",block search,qubit_gate_ns_e4/surface_code,67108864,385.18,54894928,15,65919,59718060,2048,1.35.0
+"WHERE, 1 match, number known",block search,qubit_gate_ns_e4/surface_code,268435456,1089.2,155196924,15,131583,118950210,4096,1.35.0
+"WHERE, 1 match, number known",block search,qubit_gate_ns_e4/surface_code,1073741824,3486.4,438268800,17,262911,304821972,8192,1.35.0
+"WHERE, 1 match, number known",block search,qubit_gate_ns_e4/surface_code,4294967296,9864.4,1239898248,17,525311,608519354,16384,1.35.0
+"WHERE, 1 match, number known",block search,qubit_gate_ns_e4/surface_code,17179869184,27868.0,3502610624,17,1050111,1215780516,32768,1.35.0
+"WHERE, 1 match, number known",block search,qubit_gate_ns_e4/surface_code,68719476736,88149.0,9912519216,19,2099199,3034362834,65536,1.35.0
+"WHERE, 1 match, number known",block search,qubit_gate_ns_e4/surface_code,274877906944,249280.0,28031452464,19,4197375,6065354212,131072,1.35.0
+"WHERE, 1 match, number known",block search,qubit_gate_ns_e4/surface_code,1099511627776,704990.0,79273608864,19,8392703,12125139922,262144,1.35.0
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e4/surface_code,1024,0.44136,12736,15,295,561000,8,1.35.0
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e4/surface_code,4096,1.4823,37584,17,552,908416,16,1.35.0
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e4/surface_code,16384,4.6635,105536,19,1071,1824392,32,1.35.0
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e4/surface_code,65536,13.609,307300,19,2111,3373866,64,1.35.0
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e4/surface_code,262144,41.946,855960,21,4191,7766094,128,1.35.0
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e4/surface_code,1048576,119.33,2432600,21,8319,15134154,256,1.35.0
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e4/surface_code,4194304,370.37,6889840,23,16575,35891128,512,1.35.0
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e4/surface_code,16777216,1131.5,19355600,25,33023,83593250,1024,1.35.0
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e4/surface_code,67108864,3209.9,54894928,25,65919,166138700,2048,1.35.0
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e4/surface_code,268435456,9803.0,155196924,27,131583,385585394,4096,1.35.0
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e4/surface_code,1073741824,29737.0,438268800,29,262911,887227668,8192,1.35.0
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e4/surface_code,4294967296,84138.0,1239898248,29,525311,1770987986,16384,1.35.0
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e4/surface_code,17179869184,254090.0,3502610624,31,1050111,4042631684,32768,1.35.0
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e4/surface_code,68719476736,765510.0,9912519216,33,2099199,9153686466,65536,1.35.0
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e4/surface_code,274877906944,2164800.0,28031452464,33,4197375,18297037188,131072,1.35.0
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e4/surface_code,1099511627776,6493400.0,79273608864,35,8392703,41144970450,262144,1.35.0
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e4/floquet_code,1024,0.039722,12736,9,295,532240,8,1.35.0
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e4/floquet_code,4096,0.11771,37584,9,552,738656,16,1.35.0
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e4/floquet_code,16384,0.40499,105536,11,1071,1523184,32,1.35.0
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e4/floquet_code,65536,1.1818,307300,11,2111,2717172,64,1.35.0
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e4/floquet_code,262144,3.895,855960,13,4191,6853964,128,1.35.0
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e4/floquet_code,1048576,11.081,2432600,13,8319,13284724,256,1.35.0
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e4/floquet_code,4194304,31.401,6889840,13,16575,26114592,512,1.35.0
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e4/floquet_code,16777216,101.84,19355600,15,33023,67578132,1024,1.35.0
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e4/floquet_code,67108864,288.89,54894928,15,65919,134375192,2048,1.35.0
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e4/floquet_code,268435456,816.92,155196924,15,131583,267996916,4096,1.35.0
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e4/floquet_code,1073741824,2614.8,438268800,17,262911,677547816,8192,1.35.0
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e4/floquet_code,4294967296,7398.3,1239898248,17,525311,1352212932,16384,1.35.0
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e4/floquet_code,17179869184,23360.0,3502610624,19,1050111,3340285736,32768,1.35.0
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e4/floquet_code,68719476736,66112.0,9912519216,19,2099199,6674093236,65536,1.35.0
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e4/floquet_code,274877906944,186960.0,28031452464,19,4197375,13340595048,131072,1.35.0
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e4/floquet_code,1099511627776,584400.0,79273608864,21,8392703,32311416324,262144,1.35.0
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e6/surface_code,1024,0.14712,12736,5,295,44000,8,1.35.0
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e6/surface_code,4096,0.61034,37584,7,552,123856,16,1.35.0
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e6/surface_code,16384,1.7181,105536,7,1071,228128,32,1.35.0
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e6/surface_code,65536,5.0137,307300,7,2111,435594,64,1.35.0
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e6/surface_code,262144,13.982,855960,7,4191,848566,128,1.35.0
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e6/surface_code,1048576,51.142,2432600,9,8319,2744314,256,1.35.0
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e6/surface_code,4194304,144.93,6889840,9,16575,5447232,512,1.35.0
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e6/surface_code,16777216,407.34,19355600,9,33023,10800522,1024,1.35.0
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e6/surface_code,67108864,1155.6,54894928,9,65919,21493332,2048,1.35.0
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e6/surface_code,268435456,3993.8,155196924,11,131583,63950386,4096,1.35.0
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e6/surface_code,1073741824,11280.0,438268800,11,262911,127657908,8192,1.35.0
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e6/surface_code,4294967296,31914.0,1239898248,11,525311,254804466,16384,1.35.0
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e6/surface_code,17179869184,90160.0,3502610624,11,1050111,509013124,32768,1.35.0
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e6/surface_code,68719476736,255170.0,9912519216,11,2099199,1017067634,65536,1.35.0
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e6/surface_code,274877906944,852810.0,28031452464,13,4197375,2839442148,131072,1.35.0
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e6/surface_code,1099511627776,2411800.0,79273608864,13,8392703,5676294738,262144,1.35.0
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e6/floquet_code,1024,0.022068,12736,5,295,93840,8,1.35.0
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e6/floquet_code,4096,0.065394,37584,5,552,164064,16,1.35.0
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e6/floquet_code,16384,0.18408,105536,5,1071,329472,32,1.35.0
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e6/floquet_code,65536,0.53719,307300,5,2111,608916,64,1.35.0
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e6/floquet_code,262144,2.0155,1242200,5,2175,628716,64,1.35.0
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e6/floquet_code,1048576,5.9666,2432600,7,8319,4146628,256,1.35.0
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e6/floquet_code,4194304,16.908,6889840,7,16575,8201664,512,1.35.0
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e6/floquet_code,16777216,47.523,19355600,7,33023,16264644,1024,1.35.0
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e6/floquet_code,67108864,134.81,54894928,7,65919,32369864,2048,1.35.0
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e6/floquet_code,268435456,381.23,155196924,7,131583,64486852,4096,1.35.0
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e6/floquet_code,1073741824,1384.3,438268800,9,262911,204748712,8192,1.35.0
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e6/floquet_code,4294967296,3916.8,1239898248,9,525311,408636804,16384,1.35.0
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e6/floquet_code,17179869184,11065.0,3502610624,9,1050111,816211016,32768,1.35.0
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e6/floquet_code,68719476736,31316.0,9912519216,9,2099199,1630768516,65536,1.35.0
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e6/floquet_code,274877906944,88561.0,28031452464,9,4197375,3259611528,131072,1.35.0
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e6/floquet_code,1099511627776,306120.0,79273608864,11,8392703,9471757364,262144,1.35.0
 "WHERE, 1 match, number known",free,qubit_gate_us_e3/surface_code,1024,38.475,4600,15,74,166180,,1.35.0
 "WHERE, 1 match, number known",free,qubit_gate_us_e3/surface_code,4096,82.35,10000,15,76,167980,,1.35.0
 "WHERE, 1 match, number known",free,qubit_gate_us_e3/surface_code,16384,198.9,21600,17,78,186316,,1.35.0
@@ -639,6 +767,134 @@ query,loading,profile,rows,quantum_seconds,t_count,code_distance,logical_qubits,
 "WHERE, 1 match, number unknown",select-swap,qubit_maj_ns_e6/floquet_code,68719476736,18127000.0,5492907820896,11,1048644,1184704584,32768,1.35.0
 "WHERE, 1 match, number unknown",select-swap,qubit_maj_ns_e6/floquet_code,274877906944,72561000.0,21988324139600,11,2097222,2368210648,65536,1.35.0
 "WHERE, 1 match, number unknown",select-swap,qubit_maj_ns_e6/floquet_code,1099511627776,290460000.0,88017498316176,11,4194376,4734756904,131072,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_gate_us_e3/surface_code,1024,327.18,26360,19,303,564354,8,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_gate_us_e3/surface_code,4096,1040.4,83712,19,568,960010,16,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_gate_us_e3/surface_code,16384,3581.6,260500,21,1097,2134498,32,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_gate_us_e3/surface_code,65536,11558.0,766936,23,2185,4869272,64,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_gate_us_e3/surface_code,262144,37939.0,2315040,25,4362,11244040,128,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_gate_us_e3/surface_code,1048576,110820.0,6759424,25,8715,22264400,256,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_gate_us_e3/surface_code,4194304,346920.0,19588828,27,17420,51473430,512,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_gate_us_e3/surface_code,16777216,1075600.0,56538464,29,34829,118213294,1024,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_gate_us_e3/surface_code,67108864,3300100.0,162256276,31,69646,269315640,2048,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_gate_us_e3/surface_code,268435456,9452800.0,464725536,31,139279,537610470,4096,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_gate_us_e3/surface_code,1073741824,28700000.0,1325388660,33,278544,1216782036,8192,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_gate_us_e3/surface_code,4294967296,86645000.0,3772593000,35,557073,2735059550,16384,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_gate_us_e3/surface_code,17179869184,260350000.0,10722754504,37,1114130,6109379286,32768,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_gate_us_e3/surface_code,68719476736,738630000.0,30420628800,37,2228243,12213686420,65536,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_gate_us_e3/surface_code,274877906944,2200100000.0,85966540836,39,4456468,27131580576,131072,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_gate_us_e3/surface_code,1099511627776,6557900000.0,243736774120,41,8912917,59959152120,262144,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_gate_us_e4/surface_code,1024,154.98,26360,9,303,126034,8,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_gate_us_e4/surface_code,4096,492.83,83712,9,568,214810,16,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_gate_us_e4/surface_code,16384,1876.0,260500,11,1097,586338,32,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_gate_us_e4/surface_code,65536,5527.7,766936,11,2185,1122368,64,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_gate_us_e4/surface_code,262144,19042.0,2728960,11,2187,1126576,64,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_gate_us_e4/surface_code,1048576,57625.0,6759424,13,8715,6010408,256,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_gate_us_e4/surface_code,4194304,167030.0,19588828,13,17420,11931830,512,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_gate_us_e4/surface_code,16777216,556370.0,56538464,15,34829,31627710,1024,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_gate_us_e4/surface_code,67108864,1596800.0,162256276,15,69646,63061560,2048,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_gate_us_e4/surface_code,268435456,4573900.0,464725536,15,139279,125870310,4096,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_gate_us_e4/surface_code,1073741824,14785000.0,1325388660,17,278544,322899116,8192,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_gate_us_e4/surface_code,4294967296,42085000.0,3772593000,17,557073,645265302,16384,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_gate_us_e4/surface_code,17179869184,131460000.0,12175406400,17,557075,645267614,16384,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_gate_us_e4/surface_code,68719476736,379290000.0,30420628800,19,2228243,3220693460,65536,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_gate_us_e4/surface_code,274877906944,1071900000.0,85966540836,19,4456468,6439512416,131072,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_gate_us_e4/surface_code,1099511627776,3358900000.0,243736774120,21,8912917,15729915960,262144,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_gate_ns_e3/surface_code,1024,0.21812,26360,19,303,690354,8,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_gate_ns_e3/surface_code,4096,0.69361,83712,19,568,1086010,16,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_gate_ns_e3/surface_code,16384,2.3877,260500,21,1097,2216898,32,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_gate_ns_e3/surface_code,65536,7.7053,766936,23,2185,4963232,64,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_gate_ns_e3/surface_code,262144,25.293,2315040,25,4362,11506520,128,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_gate_ns_e3/surface_code,1048576,73.879,6759424,25,8715,22486520,256,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_gate_ns_e3/surface_code,4194304,231.28,19588828,27,17420,51709990,512,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_gate_ns_e3/surface_code,16777216,717.1,56538464,29,34829,118421054,1024,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_gate_ns_e3/surface_code,67108864,2200.1,162256276,31,69646,269490080,2048,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_gate_ns_e3/surface_code,268435456,6301.9,464725536,31,139279,537786550,4096,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_gate_ns_e3/surface_code,1073741824,19133.0,1325388660,33,278544,1216991436,8192,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_gate_ns_e3/surface_code,4294967296,57764.0,3772593000,35,557073,2735440430,16384,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_gate_ns_e3/surface_code,17179869184,173570.0,10722754504,37,1114130,6109705086,32768,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_gate_ns_e3/surface_code,68719476736,492420.0,30420628800,37,2228243,12214029860,65536,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_gate_ns_e3/surface_code,274877906944,1466800.0,85966540836,39,4456468,27131868936,131072,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_gate_ns_e3/surface_code,1099511627776,4372000.0,243736774120,41,8912917,59959400160,262144,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_gate_ns_e4/surface_code,1024,0.10332,26360,9,303,126034,8,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_gate_ns_e4/surface_code,4096,0.32855,83712,9,568,214810,16,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_gate_ns_e4/surface_code,16384,1.2507,260500,11,1097,586338,32,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_gate_ns_e4/surface_code,65536,3.6851,766936,11,2185,1122368,64,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_gate_ns_e4/surface_code,262144,12.694,2728960,11,2187,1126576,64,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_gate_ns_e4/surface_code,1048576,38.417,6759424,13,8715,6010408,256,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_gate_ns_e4/surface_code,4194304,111.36,19588828,13,17420,11960270,512,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_gate_ns_e4/surface_code,16777216,370.91,56538464,15,34829,31653270,1024,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_gate_ns_e4/surface_code,67108864,1064.6,162256276,15,69646,63087120,2048,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_gate_ns_e4/surface_code,268435456,3049.3,464725536,15,139279,125895870,4096,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_gate_ns_e4/surface_code,1073741824,9856.5,1325388660,17,278544,322941516,8192,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_gate_ns_e4/surface_code,4294967296,28057.0,3772593000,17,557073,645389702,16384,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_gate_ns_e4/surface_code,17179869184,87639.0,12175406400,17,557075,645392014,16384,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_gate_ns_e4/surface_code,68719476736,252860.0,30420628800,19,2228243,3220808620,65536,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_gate_ns_e4/surface_code,274877906944,714580.0,85966540836,19,4456468,6439627576,131072,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_gate_ns_e4/surface_code,1099511627776,2239300.0,243736774120,21,8912917,15730010960,262144,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_maj_ns_e4/surface_code,1024,0.9758,26360,17,303,631746,8,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_maj_ns_e4/surface_code,4096,3.103,83712,17,568,948490,16,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_maj_ns_e4/surface_code,16384,10.802,260500,19,1097,1904658,32,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_maj_ns_e4/surface_code,65536,35.176,766936,21,2185,4203528,64,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_maj_ns_e4/surface_code,262144,106.23,2315040,21,4362,8112384,128,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_maj_ns_e4/surface_code,1048576,339.84,6759424,23,8715,19192768,256,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_maj_ns_e4/surface_code,4194304,985.07,19588828,23,17420,37727870,512,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_maj_ns_e4/surface_code,16777216,3090.9,56538464,25,34829,88204150,1024,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_maj_ns_e4/surface_code,67108864,9581.0,162256276,27,69646,204609520,2048,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_maj_ns_e4/surface_code,268435456,27444.0,464725536,27,139279,408109870,4096,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_maj_ns_e4/surface_code,1073741824,84070.0,1325388660,29,278544,939966124,8192,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_maj_ns_e4/surface_code,4294967296,255810.0,3772593000,31,557073,2146162598,16384,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_maj_ns_e4/surface_code,17179869184,727100.0,10722754504,31,1114130,4306851734,32768,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_maj_ns_e4/surface_code,68719476736,2195900.0,30420628800,33,2228243,9716139180,65536,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_maj_ns_e4/surface_code,274877906944,6581600.0,85966540836,35,4456468,21852037400,131072,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_maj_ns_e4/surface_code,1099511627776,18661000.0,243736774120,35,8912917,43712381000,262144,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_maj_ns_e4/floquet_code,1024,0.07749,26360,9,303,560676,8,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_maj_ns_e4/floquet_code,4096,0.30117,83712,11,568,919860,16,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_maj_ns_e4/floquet_code,16384,0.93802,260500,11,1097,1574916,32,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_maj_ns_e4/floquet_code,65536,2.7639,766936,11,2185,2824176,64,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_maj_ns_e4/floquet_code,262144,9.8643,2315040,13,4362,7120304,128,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_maj_ns_e4/floquet_code,1048576,28.813,6759424,13,8715,13901552,256,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_maj_ns_e4/floquet_code,4194304,93.754,22721888,13,8717,13948320,256,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_maj_ns_e4/floquet_code,16777216,278.18,56538464,15,34829,71269484,1024,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_maj_ns_e4/floquet_code,67108864,798.42,162256276,15,69646,142354080,2048,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_maj_ns_e4/floquet_code,268435456,2591.9,464725536,17,139279,359606460,4096,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_maj_ns_e4/floquet_code,1073741824,7392.4,1325388660,17,278544,717852888,8192,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_maj_ns_e4/floquet_code,4294967296,21042.0,3772593000,17,557073,1433910156,16384,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_maj_ns_e4/floquet_code,17179869184,66846.0,10722754504,19,1114130,3543801036,32768,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_maj_ns_e4/floquet_code,68719476736,189650.0,30420628800,19,2228243,7084188280,65536,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_maj_ns_e4/floquet_code,274877906944,588440.0,97523336680,19,2228245,7084247432,65536,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_maj_ns_e4/floquet_code,1099511627776,1679500.0,243736774120,21,8912917,34330377120,262144,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_maj_ns_e6/surface_code,1024,0.287,26360,5,303,45850,8,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_maj_ns_e6/surface_code,4096,1.2777,83712,7,568,127090,16,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_maj_ns_e6/surface_code,16384,3.9795,260500,7,1097,233322,32,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_maj_ns_e6/surface_code,65536,11.725,766936,7,2185,450392,64,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_maj_ns_e6/surface_code,262144,35.41,2315040,7,4362,882376,128,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_maj_ns_e6/surface_code,1048576,132.98,6759424,9,8715,2886352,256,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_maj_ns_e6/surface_code,4194304,385.46,19588828,9,17420,5724430,512,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_maj_ns_e6/surface_code,16777216,1112.7,56538464,9,34829,11389894,1024,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_maj_ns_e6/surface_code,67108864,3193.7,162256276,9,69646,22706080,2048,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_maj_ns_e6/surface_code,268435456,11181.0,464725536,11,139279,67724430,4096,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_maj_ns_e6/surface_code,1073741824,31889.0,1325388660,11,278544,135234444,8192,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_maj_ns_e6/surface_code,4294967296,90771.0,3772593000,11,557073,270192278,16384,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_maj_ns_e6/surface_code,17179869184,258000.0,10722754504,11,1114130,540030894,32768,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_maj_ns_e6/surface_code,68719476736,865060.0,30420628800,13,2228243,1507777580,65536,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_maj_ns_e6/surface_code,274877906944,2444600.0,85966540836,13,4456468,3014648504,131072,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_maj_ns_e6/surface_code,1099511627776,6931100.0,243736774120,13,8912917,6028044240,262144,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_maj_ns_e6/floquet_code,1024,0.04305,26360,5,303,96084,8,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_maj_ns_e6/floquet_code,4096,0.1369,83712,5,568,168420,16,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_maj_ns_e6/floquet_code,16384,0.42638,260500,5,1097,339108,32,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_maj_ns_e6/floquet_code,65536,1.2563,766936,5,2185,631488,64,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_maj_ns_e6/floquet_code,262144,5.3115,2315040,7,4362,2200928,128,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_maj_ns_e6/floquet_code,1048576,15.515,6759424,7,8715,4344224,256,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_maj_ns_e6/floquet_code,4194304,44.971,19588828,7,17420,8618860,512,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_maj_ns_e6/floquet_code,16777216,129.82,56538464,7,34829,17152028,1024,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_maj_ns_e6/floquet_code,67108864,372.6,162256276,7,69646,34233200,2048,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_maj_ns_e6/floquet_code,268435456,1372.2,464725536,9,139279,108673660,4096,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_maj_ns_e6/floquet_code,1073741824,3913.6,1325388660,9,278544,216946136,8192,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_maj_ns_e6/floquet_code,4294967296,11140.0,3772593000,9,557073,433324812,16384,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_maj_ns_e6/floquet_code,17179869184,31664.0,10722754504,9,1114130,865940156,32768,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_maj_ns_e6/floquet_code,68719476736,89833.0,30420628800,9,2228243,1730971800,65536,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_maj_ns_e6/floquet_code,274877906944,278730.0,97523336680,9,2228245,1730989992,65536,1.35.0
+"WHERE, 1 match, number unknown",block search,qubit_maj_ns_e6/floquet_code,1099511627776,879720.0,243736774120,11,8912917,10058716960,262144,1.35.0
 "WHERE, 1 match, number unknown",free,qubit_gate_us_e3/surface_code,1024,56.943,6808,15,74,166180,,1.35.0
 "WHERE, 1 match, number unknown",free,qubit_gate_us_e3/surface_code,4096,153.06,16400,17,76,177244,,1.35.0
 "WHERE, 1 match, number unknown",free,qubit_gate_us_e3/surface_code,16384,342.11,37152,17,78,222196,,1.35.0
@@ -1023,6 +1279,134 @@ query,loading,profile,rows,quantum_seconds,t_count,code_distance,logical_qubits,
 "WHERE, no match",select-swap,qubit_maj_ns_e6/floquet_code,68719476736,47910000.0,14518304467632,11,1048644,1184737864,32768,1.35.0
 "WHERE, no match",select-swap,qubit_maj_ns_e6/floquet_code,274877906944,196830000.0,59644299951600,11,2097222,2368210648,65536,1.35.0
 "WHERE, no match",select-swap,qubit_maj_ns_e6/floquet_code,1099511627776,808800000.0,245091979140008,11,4194376,4734756904,131072,1.35.0
+"WHERE, no match",block search,qubit_gate_us_e3/surface_code,1024,1047.0,84352,19,303,564354,8,1.35.0
+"WHERE, no match",block search,qubit_gate_us_e3/surface_code,4096,3377.9,245904,21,568,1178410,16,1.35.0
+"WHERE, no match",block search,qubit_gate_us_e3/surface_code,16384,11140.0,739820,23,1097,2525802,32,1.35.0
+"WHERE, no match",block search,qubit_gate_us_e3/surface_code,65536,32487.0,2155712,23,2185,4869272,64,1.35.0
+"WHERE, no match",block search,qubit_gate_us_e3/surface_code,262144,102980.0,6283680,25,4362,11284400,128,1.35.0
+"WHERE, no match",block search,qubit_gate_us_e3/surface_code,1048576,322560.0,18217472,27,8715,25930728,256,1.35.0
+"WHERE, no match",block search,qubit_gate_us_e3/surface_code,4194304,1002000.0,52675840,29,17420,59390390,512,1.35.0
+"WHERE, no match",block search,qubit_gate_us_e3/surface_code,16777216,2889200.0,151864944,29,34829,118213294,1024,1.35.0
+"WHERE, no match",block search,qubit_gate_us_e3/surface_code,67108864,8898300.0,437500728,31,69646,269347320,2048,1.35.0
+"WHERE, no match",block search,qubit_gate_us_e3/surface_code,268435456,27203000.0,1256334288,33,139279,609191910,4096,1.35.0
+"WHERE, no match",block search,qubit_gate_us_e3/surface_code,1073741824,82999000.0,3613980564,35,278544,1368750900,8192,1.35.0
+"WHERE, no match",block search,qubit_gate_us_e3/surface_code,4294967296,238240000.0,10373319000,35,557073,2735059550,16384,1.35.0
+"WHERE, no match",block search,qubit_gate_us_e3/surface_code,17179869184,723220000.0,29786594948,37,1114130,6109416726,32768,1.35.0
+"WHERE, no match",block search,qubit_gate_us_e3/surface_code,68719476736,2125100000.0,85794549400,39,1114132,6787727982,32768,1.35.0
+"WHERE, no match",block search,qubit_gate_us_e3/surface_code,274877906944,5768300000.0,214391910040,41,4456468,29985601976,131072,1.35.0
+"WHERE, no match",block search,qubit_gate_us_e3/surface_code,1099511627776,16536000000.0,614585841800,41,8912917,59959152120,262144,1.35.0
+"WHERE, no match",block search,qubit_gate_us_e4/surface_code,1024,495.94,84352,9,303,126034,8,1.35.0
+"WHERE, no match",block search,qubit_gate_us_e4/surface_code,4096,1769.4,245904,11,568,324010,16,1.35.0
+"WHERE, no match",block search,qubit_gate_us_e4/surface_code,16384,5328.0,739820,11,1097,586338,32,1.35.0
+"WHERE, no match",block search,qubit_gate_us_e4/surface_code,65536,15537.0,2155712,11,2185,1122368,64,1.35.0
+"WHERE, no match",block search,qubit_gate_us_e4/surface_code,262144,53549.0,6283680,13,4362,3041416,128,1.35.0
+"WHERE, no match",block search,qubit_gate_us_e4/surface_code,1048576,155310.0,18217472,13,8715,6010408,256,1.35.0
+"WHERE, no match",block search,qubit_gate_us_e4/surface_code,4194304,503650.0,61032048,13,8717,6035840,256,1.35.0
+"WHERE, no match",block search,qubit_gate_us_e4/surface_code,16777216,1494400.0,151864944,15,34829,31627710,1024,1.35.0
+"WHERE, no match",block search,qubit_gate_us_e4/surface_code,67108864,4305600.0,437500728,15,69646,63061560,2048,1.35.0
+"WHERE, no match",block search,qubit_gate_us_e4/surface_code,268435456,14014000.0,1256334288,17,139279,161656190,4096,1.35.0
+"WHERE, no match",block search,qubit_gate_us_e4/surface_code,1073741824,40314000.0,3613980564,17,278544,322927996,8192,1.35.0
+"WHERE, no match",block search,qubit_gate_us_e4/surface_code,4294967296,115720000.0,10373319000,17,557073,645265302,16384,1.35.0
+"WHERE, no match",block search,qubit_gate_us_e4/surface_code,17179869184,371380000.0,29786594948,19,1114130,1611021174,32768,1.35.0
+"WHERE, no match",block search,qubit_gate_us_e4/surface_code,68719476736,1035300000.0,85794549400,19,1114132,1611024062,32768,1.35.0
+"WHERE, no match",block search,qubit_gate_us_e4/surface_code,274877906944,2954500000.0,214391910040,21,4456468,7866530936,131072,1.35.0
+"WHERE, no match",block search,qubit_gate_us_e4/surface_code,1099511627776,8469600000.0,614585841800,21,8912917,15729915960,262144,1.35.0
+"WHERE, no match",block search,qubit_gate_ns_e3/surface_code,1024,0.69798,84352,19,303,690354,8,1.35.0
+"WHERE, no match",block search,qubit_gate_ns_e3/surface_code,4096,2.2519,245904,21,568,1278810,16,1.35.0
+"WHERE, no match",block search,qubit_gate_ns_e3/surface_code,16384,7.4269,739820,23,1097,2619762,32,1.35.0
+"WHERE, no match",block search,qubit_gate_ns_e3/surface_code,65536,21.658,2155712,23,2185,5165072,64,1.35.0
+"WHERE, no match",block search,qubit_gate_ns_e3/surface_code,262144,68.652,6283680,25,4362,11506520,128,1.35.0
+"WHERE, no match",block search,qubit_gate_ns_e3/surface_code,1048576,215.04,18217472,27,8715,26167288,256,1.35.0
+"WHERE, no match",block search,qubit_gate_ns_e3/surface_code,4194304,667.99,52675840,29,17420,59598150,512,1.35.0
+"WHERE, no match",block search,qubit_gate_ns_e3/surface_code,16777216,1926.2,151864944,29,34829,118421054,1024,1.35.0
+"WHERE, no match",block search,qubit_gate_ns_e3/surface_code,67108864,5932.2,437500728,31,69646,269523400,2048,1.35.0
+"WHERE, no match",block search,qubit_gate_ns_e3/surface_code,268435456,18136.0,1256334288,33,139279,609401310,4096,1.35.0
+"WHERE, no match",block search,qubit_gate_ns_e3/surface_code,1073741824,55333.0,3613980564,35,278544,1369131780,8192,1.35.0
+"WHERE, no match",block search,qubit_gate_ns_e3/surface_code,4294967296,158830.0,10373319000,35,557073,2735440430,16384,1.35.0
+"WHERE, no match",block search,qubit_gate_ns_e3/surface_code,17179869184,482140.0,29786594948,37,1114130,6109760166,32768,1.35.0
+"WHERE, no match",block search,qubit_gate_ns_e3/surface_code,68719476736,1416800.0,85794549400,39,1114132,6788071422,32768,1.35.0
+"WHERE, no match",block search,qubit_gate_ns_e3/surface_code,274877906944,3845600.0,214391910040,41,4456468,29985919496,131072,1.35.0
+"WHERE, no match",block search,qubit_gate_ns_e3/surface_code,1099511627776,11024000.0,614585841800,41,8912917,59959400160,262144,1.35.0
+"WHERE, no match",block search,qubit_gate_ns_e4/surface_code,1024,0.33062,84352,9,303,126034,8,1.35.0
+"WHERE, no match",block search,qubit_gate_ns_e4/surface_code,4096,1.1796,245904,11,568,324010,16,1.35.0
+"WHERE, no match",block search,qubit_gate_ns_e4/surface_code,16384,3.552,739820,11,1097,586338,32,1.35.0
+"WHERE, no match",block search,qubit_gate_ns_e4/surface_code,65536,10.358,2155712,11,2185,1122368,64,1.35.0
+"WHERE, no match",block search,qubit_gate_ns_e4/surface_code,262144,35.699,6283680,13,4362,3041416,128,1.35.0
+"WHERE, no match",block search,qubit_gate_ns_e4/surface_code,1048576,103.54,18217472,13,8715,6038848,256,1.35.0
+"WHERE, no match",block search,qubit_gate_ns_e4/surface_code,4194304,335.77,61032048,13,8717,6063240,256,1.35.0
+"WHERE, no match",block search,qubit_gate_ns_e4/surface_code,16777216,996.29,151864944,15,34829,31653270,1024,1.35.0
+"WHERE, no match",block search,qubit_gate_ns_e4/surface_code,67108864,2870.4,437500728,15,69646,63087120,2048,1.35.0
+"WHERE, no match",block search,qubit_gate_ns_e4/surface_code,268435456,9342.6,1256334288,17,139279,161698590,4096,1.35.0
+"WHERE, no match",block search,qubit_gate_ns_e4/surface_code,1073741824,26876.0,3613980564,17,278544,323052396,8192,1.35.0
+"WHERE, no match",block search,qubit_gate_ns_e4/surface_code,4294967296,77146.0,10373319000,17,557073,645389702,16384,1.35.0
+"WHERE, no match",block search,qubit_gate_ns_e4/surface_code,17179869184,247590.0,29786594948,19,1114130,1611136334,32768,1.35.0
+"WHERE, no match",block search,qubit_gate_ns_e4/surface_code,68719476736,690210.0,85794549400,19,1114132,1611139222,32768,1.35.0
+"WHERE, no match",block search,qubit_gate_ns_e4/surface_code,274877906944,1969700.0,214391910040,21,4456468,7866636856,131072,1.35.0
+"WHERE, no match",block search,qubit_gate_ns_e4/surface_code,1099511627776,5646400.0,614585841800,21,8912917,15730010960,262144,1.35.0
+"WHERE, no match",block search,qubit_maj_ns_e4/surface_code,1024,3.1226,84352,17,303,631746,8,1.35.0
+"WHERE, no match",block search,qubit_maj_ns_e4/surface_code,4096,10.187,245904,19,568,1122010,16,1.35.0
+"WHERE, no match",block search,qubit_maj_ns_e4/surface_code,16384,30.676,739820,19,1097,1904658,32,1.35.0
+"WHERE, no match",block search,qubit_maj_ns_e4/surface_code,65536,98.874,2155712,21,2185,4224528,64,1.35.0
+"WHERE, no match",block search,qubit_maj_ns_e4/surface_code,262144,315.8,6283680,23,4362,9899296,128,1.35.0
+"WHERE, no match",block search,qubit_maj_ns_e4/surface_code,1048576,915.92,18217472,23,8715,19192768,256,1.35.0
+"WHERE, no match",block search,qubit_maj_ns_e4/surface_code,4194304,2879.3,52675840,25,17420,44489150,512,1.35.0
+"WHERE, no match",block search,qubit_maj_ns_e4/surface_code,16777216,8302.4,151864944,25,34829,88204150,1024,1.35.0
+"WHERE, no match",block search,qubit_maj_ns_e4/surface_code,67108864,25834.0,437500728,27,69646,204609520,2048,1.35.0
+"WHERE, no match",block search,qubit_maj_ns_e4/surface_code,268435456,79687.0,1256334288,29,139279,470743630,4096,1.35.0
+"WHERE, no match",block search,qubit_maj_ns_e4/surface_code,1073741824,229240.0,3613980564,29,278544,940312524,8192,1.35.0
+"WHERE, no match",block search,qubit_maj_ns_e4/surface_code,4294967296,703390.0,10373319000,31,557073,2163844798,16384,1.35.0
+"WHERE, no match",block search,qubit_maj_ns_e4/surface_code,17179869184,2150100.0,29786594948,33,1114130,4860368766,32768,1.35.0
+"WHERE, no match",block search,qubit_maj_ns_e4/surface_code,68719476736,5994000.0,85794549400,33,1114132,4860442278,32768,1.35.0
+"WHERE, no match",block search,qubit_maj_ns_e4/surface_code,274877906944,16414000.0,214391910040,35,4456468,21869719600,131072,1.35.0
+"WHERE, no match",block search,qubit_maj_ns_e4/surface_code,1099511627776,49742000.0,614585841800,37,8912917,48833305640,262144,1.35.0
+"WHERE, no match",block search,qubit_maj_ns_e4/floquet_code,1024,0.24797,84352,9,303,560676,8,1.35.0
+"WHERE, no match",block search,qubit_maj_ns_e4/floquet_code,4096,0.88469,245904,11,568,963540,16,1.35.0
+"WHERE, no match",block search,qubit_maj_ns_e4/floquet_code,16384,2.664,739820,11,1097,1574916,32,1.35.0
+"WHERE, no match",block search,qubit_maj_ns_e4/floquet_code,65536,8.8833,2548128,11,1119,1622136,32,1.35.0
+"WHERE, no match",block search,qubit_maj_ns_e4/floquet_code,262144,26.774,6283680,13,4362,7120304,128,1.35.0
+"WHERE, no match",block search,qubit_maj_ns_e4/floquet_code,1048576,77.654,18217472,13,8715,13945232,256,1.35.0
+"WHERE, no match",block search,qubit_maj_ns_e4/floquet_code,4194304,259.13,52675840,15,17420,35877820,512,1.35.0
+"WHERE, no match",block search,qubit_maj_ns_e4/floquet_code,16777216,747.22,151864944,15,34829,71662844,1024,1.35.0
+"WHERE, no match",block search,qubit_maj_ns_e4/floquet_code,67108864,2152.8,437500728,15,69646,142354080,2048,1.35.0
+"WHERE, no match",block search,qubit_maj_ns_e4/floquet_code,268435456,7006.9,1256334288,17,139279,359659260,4096,1.35.0
+"WHERE, no match",block search,qubit_maj_ns_e4/floquet_code,1073741824,20157.0,3613980564,17,278544,717852888,8192,1.35.0
+"WHERE, no match",block search,qubit_maj_ns_e4/floquet_code,4294967296,64376.0,11925151364,17,278546,717910824,8192,1.35.0
+"WHERE, no match",block search,qubit_maj_ns_e4/floquet_code,17179869184,185690.0,29786594948,19,1114130,3543801036,32768,1.35.0
+"WHERE, no match",block search,qubit_maj_ns_e4/floquet_code,68719476736,517660.0,85794549400,19,1114132,3543860188,32768,1.35.0
+"WHERE, no match",block search,qubit_maj_ns_e4/floquet_code,274877906944,1477300.0,214391910040,21,4456468,17177201392,131072,1.35.0
+"WHERE, no match",block search,qubit_maj_ns_e4/floquet_code,1099511627776,4234800.0,614585841800,21,8912917,34316586720,262144,1.35.0
+"WHERE, no match",block search,qubit_maj_ns_e6/surface_code,1024,1.2858,84352,7,303,73386,8,1.35.0
+"WHERE, no match",block search,qubit_maj_ns_e6/surface_code,4096,3.7532,245904,7,568,127090,16,1.35.0
+"WHERE, no match",block search,qubit_maj_ns_e6/surface_code,16384,11.302,739820,7,1097,233322,32,1.35.0
+"WHERE, no match",block search,qubit_maj_ns_e6/surface_code,65536,32.958,2155712,7,2185,450392,64,1.35.0
+"WHERE, no match",block search,qubit_maj_ns_e6/surface_code,262144,123.57,6283680,9,4362,1463344,128,1.35.0
+"WHERE, no match",block search,qubit_maj_ns_e6/surface_code,1048576,358.4,18217472,9,8715,2886352,256,1.35.0
+"WHERE, no match",block search,qubit_maj_ns_e6/surface_code,4194304,1036.5,52675840,9,17420,5724430,512,1.35.0
+"WHERE, no match",block search,qubit_maj_ns_e6/surface_code,16777216,2988.9,151864944,9,34829,11389894,1024,1.35.0
+"WHERE, no match",block search,qubit_maj_ns_e6/surface_code,67108864,9595.7,503718864,9,34831,11445822,1024,1.35.0
+"WHERE, no match",block search,qubit_maj_ns_e6/surface_code,268435456,30226.0,1256334288,11,139279,67724430,4096,1.35.0
+"WHERE, no match",block search,qubit_maj_ns_e6/surface_code,1073741824,86952.0,3613980564,11,278544,135234444,8192,1.35.0
+"WHERE, no match",block search,qubit_maj_ns_e6/surface_code,4294967296,249590.0,10373319000,11,557073,270203798,16384,1.35.0
+"WHERE, no match",block search,qubit_maj_ns_e6/surface_code,17179869184,796450.0,34200296736,11,557075,270210526,16384,1.35.0
+"WHERE, no match",block search,qubit_maj_ns_e6/surface_code,68719476736,2361300.0,85794549400,13,1114132,754226198,32768,1.35.0
+"WHERE, no match",block search,qubit_maj_ns_e6/surface_code,274877906944,6096600.0,214391910040,13,4456468,3014648504,131072,1.35.0
+"WHERE, no match",block search,qubit_maj_ns_e6/surface_code,1099511627776,17477000.0,614585841800,13,8912917,6028044240,262144,1.35.0
+"WHERE, no match",block search,qubit_maj_ns_e6/floquet_code,1024,0.13776,84352,5,303,96084,8,1.35.0
+"WHERE, no match",block search,qubit_maj_ns_e6/floquet_code,4096,0.40213,245904,5,568,196020,16,1.35.0
+"WHERE, no match",block search,qubit_maj_ns_e6/floquet_code,16384,1.2109,739820,5,1097,339108,32,1.35.0
+"WHERE, no match",block search,qubit_maj_ns_e6/floquet_code,65536,4.0379,2548128,5,1119,345048,32,1.35.0
+"WHERE, no match",block search,qubit_maj_ns_e6/floquet_code,262144,14.417,6283680,7,4362,2200928,128,1.35.0
+"WHERE, no match",block search,qubit_maj_ns_e6/floquet_code,1048576,41.814,18217472,7,8715,4344224,256,1.35.0
+"WHERE, no match",block search,qubit_maj_ns_e6/floquet_code,4194304,120.93,52675840,7,17420,8618860,512,1.35.0
+"WHERE, no match",block search,qubit_maj_ns_e6/floquet_code,16777216,348.7,151864944,7,34829,17152028,1024,1.35.0
+"WHERE, no match",block search,qubit_maj_ns_e6/floquet_code,67108864,1004.7,437500728,7,69646,34402720,2048,1.35.0
+"WHERE, no match",block search,qubit_maj_ns_e6/floquet_code,268435456,3709.6,1256334288,9,139279,108706940,4096,1.35.0
+"WHERE, no match",block search,qubit_maj_ns_e6/floquet_code,1073741824,10671.0,3613980564,9,278544,216946136,8192,1.35.0
+"WHERE, no match",block search,qubit_maj_ns_e6/floquet_code,4294967296,30631.0,10373319000,9,557073,433324812,16384,1.35.0
+"WHERE, no match",block search,qubit_maj_ns_e6/floquet_code,17179869184,87959.0,29786594948,9,1114130,865940156,32768,1.35.0
+"WHERE, no match",block search,qubit_maj_ns_e6/floquet_code,68719476736,245210.0,85794549400,9,1114132,865958348,32768,1.35.0
+"WHERE, no match",block search,qubit_maj_ns_e6/floquet_code,274877906944,773800.0,214391910040,11,4456468,5030447152,131072,1.35.0
+"WHERE, no match",block search,qubit_maj_ns_e6/floquet_code,1099511627776,2218200.0,614585841800,11,8912917,10058716960,262144,1.35.0
 "WHERE, no match",free,qubit_gate_us_e3/surface_code,1024,181.4,19136,17,74,174932,,1.35.0
 "WHERE, no match",free,qubit_gate_us_e3/surface_code,4096,412.52,44200,17,76,219884,,1.35.0
 "WHERE, no match",free,qubit_gate_us_e3/surface_code,16384,918.92,99792,17,78,222196,,1.35.0
@@ -1407,6 +1791,134 @@ MIN,select-swap,qubit_maj_ns_e6/floquet_code,17179869184,71434000.0,216469064908
 MIN,select-swap,qubit_maj_ns_e6/floquet_code,68719476736,285740000.0,86587130511360,11,1048643,1184736736,32768,1.35.0
 MIN,select-swap,qubit_maj_ns_e6/floquet_code,274877906944,1142900000.0,346347436769280,11,2097221,2368209520,65536,1.35.0
 MIN,select-swap,qubit_maj_ns_e6/floquet_code,1099511627776,5403000000.0,1385387387781120,13,4194375,6480787648,131072,1.35.0
+MIN,block search,qubit_gate_us_e3/surface_code,1024,9015.7,655860,21,302,693310,8,1.35.0
+MIN,block search,qubit_gate_us_e3/surface_code,4096,27702.0,1837440,23,567,1376814,16,1.35.0
+MIN,block search,qubit_gate_us_e3/surface_code,16384,78220.0,5183640,23,1096,2564046,32,1.35.0
+MIN,block search,qubit_gate_us_e3/surface_code,65536,238940.0,14555520,25,2185,5774400,64,1.35.0
+MIN,block search,qubit_gate_us_e3/surface_code,262144,728690.0,41082004,27,4362,13170096,128,1.35.0
+MIN,block search,qubit_gate_us_e3/surface_code,1048576,2206100.0,115752960,29,8715,29923432,256,1.35.0
+MIN,block search,qubit_gate_us_e3/surface_code,4194304,6233100.0,326971092,29,17420,59443230,512,1.35.0
+MIN,block search,qubit_gate_us_e3/surface_code,16777216,18814000.0,923097600,31,34829,135089854,1024,1.35.0
+MIN,block search,qubit_gate_us_e3/surface_code,67108864,56608000.0,2608854252,33,69646,305232120,2048,1.35.0
+MIN,block search,qubit_gate_us_e3/surface_code,268435456,169690000.0,7372892160,35,139279,685281750,4096,1.35.0
+MIN,block search,qubit_gate_us_e3/surface_code,1073741824,479790000.0,20845581416,35,278544,1368750900,8192,1.35.0
+MIN,block search,qubit_gate_us_e3/surface_code,4294967296,1434100000.0,58935490560,37,557073,3056579582,16384,1.35.0
+MIN,block search,qubit_gate_us_e3/surface_code,17179869184,4274700000.0,166663706096,39,1114130,6787715814,32768,1.35.0
+MIN,block search,qubit_gate_us_e3/surface_code,68719476736,12708000000.0,471293706240,41,2228243,14997209780,65536,1.35.0
+MIN,block search,qubit_gate_us_e3/surface_code,274877906944,35941000000.0,1332906780192,41,4456468,29985671456,131072,1.35.0
+MIN,block search,qubit_gate_us_e3/surface_code,1099511627776,106610000000.0,3769590620160,43,8912917,65951513400,262144,1.35.0
+MIN,block search,qubit_gate_us_e4/surface_code,1024,4722.5,655860,11,302,190910,8,1.35.0
+MIN,block search,qubit_gate_us_e4/surface_code,4096,13249.0,1837440,11,567,323526,16,1.35.0
+MIN,block search,qubit_gate_us_e4/surface_code,16384,37410.0,5183640,11,1096,585854,32,1.35.0
+MIN,block search,qubit_gate_us_e4/surface_code,65536,124250.0,14555520,13,2185,1551512,64,1.35.0
+MIN,block search,qubit_gate_us_e4/surface_code,262144,350850.0,41082004,13,4362,3065496,128,1.35.0
+MIN,block search,qubit_gate_us_e4/surface_code,1048576,1098000.0,132983508,13,4364,3066848,128,1.35.0
+MIN,block search,qubit_gate_us_e4/surface_code,4194304,3224000.0,326971092,15,17420,15890310,512,1.35.0
+MIN,block search,qubit_gate_us_e4/surface_code,16777216,9103600.0,923097600,15,34829,31627710,1024,1.35.0
+MIN,block search,qubit_gate_us_e4/surface_code,67108864,29162000.0,2608854252,17,69646,81010720,2048,1.35.0
+MIN,block search,qubit_gate_us_e4/surface_code,268435456,82422000.0,7372892160,17,139279,161685070,4096,1.35.0
+MIN,block search,qubit_gate_us_e4/surface_code,1073741824,233040000.0,20845581416,17,278544,322927996,8192,1.35.0
+MIN,block search,qubit_gate_us_e4/surface_code,4294967296,736410000.0,58935490560,19,557073,805999838,16384,1.35.0
+MIN,block search,qubit_gate_us_e4/surface_code,17179869184,2082500000.0,166663706096,19,1114130,1611021174,32768,1.35.0
+MIN,block search,qubit_gate_us_e4/surface_code,68719476736,6504400000.0,538528671264,19,1114132,1611053222,32768,1.35.0
+MIN,block search,qubit_gate_us_e4/surface_code,274877906944,18409000000.0,1332906780192,21,4456468,7866557856,131072,1.35.0
+MIN,block search,qubit_gate_us_e4/surface_code,1099511627776,52063000000.0,3769590620160,21,8912917,15729915960,262144,1.35.0
+MIN,block search,qubit_gate_ns_e3/surface_code,1024,6.0105,655860,21,302,775710,8,1.35.0
+MIN,block search,qubit_gate_ns_e3/surface_code,4096,18.468,1837440,23,567,1672614,16,1.35.0
+MIN,block search,qubit_gate_ns_e3/surface_code,16384,52.147,5183640,23,1096,2819486,32,1.35.0
+MIN,block search,qubit_gate_ns_e3/surface_code,65536,159.29,14555520,25,2185,5996520,64,1.35.0
+MIN,block search,qubit_gate_ns_e3/surface_code,262144,485.79,41082004,27,4362,13360216,128,1.35.0
+MIN,block search,qubit_gate_ns_e3/surface_code,1048576,1470.8,115752960,29,8715,30131192,256,1.35.0
+MIN,block search,qubit_gate_ns_e3/surface_code,4194304,4155.4,326971092,29,17420,59598150,512,1.35.0
+MIN,block search,qubit_gate_ns_e3/surface_code,16777216,12543.0,923097600,31,34829,135332574,1024,1.35.0
+MIN,block search,qubit_gate_ns_e3/surface_code,67108864,37739.0,2608854252,33,69646,305613000,2048,1.35.0
+MIN,block search,qubit_gate_ns_e3/surface_code,268435456,113130.0,7372892160,35,139279,685662630,4096,1.35.0
+MIN,block search,qubit_gate_ns_e3/surface_code,1073741824,319860.0,20845581416,35,278544,1369131780,8192,1.35.0
+MIN,block search,qubit_gate_ns_e3/surface_code,4294967296,956040.0,58935490560,37,557073,3056923022,16384,1.35.0
+MIN,block search,qubit_gate_ns_e3/surface_code,17179869184,2849800.0,166663706096,39,1114130,6788004174,32768,1.35.0
+MIN,block search,qubit_gate_ns_e3/surface_code,68719476736,8472100.0,471293706240,41,2228243,14997457820,65536,1.35.0
+MIN,block search,qubit_gate_ns_e3/surface_code,274877906944,23961000.0,1332906780192,41,4456468,29986084736,131072,1.35.0
+MIN,block search,qubit_gate_ns_e3/surface_code,1099511627776,71070000.0,3769590620160,43,8912917,65952072520,262144,1.35.0
+MIN,block search,qubit_gate_ns_e4/surface_code,1024,3.1483,655860,11,302,190910,8,1.35.0
+MIN,block search,qubit_gate_ns_e4/surface_code,4096,8.8324,1837440,11,567,323526,16,1.35.0
+MIN,block search,qubit_gate_ns_e4/surface_code,16384,24.94,5183640,11,1096,585854,32,1.35.0
+MIN,block search,qubit_gate_ns_e4/surface_code,65536,82.832,14555520,13,2185,1579952,64,1.35.0
+MIN,block search,qubit_gate_ns_e4/surface_code,262144,233.9,41082004,13,4362,3087136,128,1.35.0
+MIN,block search,qubit_gate_ns_e4/surface_code,1048576,732.0,132983508,13,4364,3094248,128,1.35.0
+MIN,block search,qubit_gate_ns_e4/surface_code,4194304,2149.3,326971092,15,17420,15915870,512,1.35.0
+MIN,block search,qubit_gate_ns_e4/surface_code,16777216,6069.1,923097600,15,34829,31672030,1024,1.35.0
+MIN,block search,qubit_gate_ns_e4/surface_code,67108864,19441.0,2608854252,17,69646,81135120,2048,1.35.0
+MIN,block search,qubit_gate_ns_e4/surface_code,268435456,54948.0,7372892160,17,139279,161809470,4096,1.35.0
+MIN,block search,qubit_gate_ns_e4/surface_code,1073741824,155360.0,20845581416,17,278544,323052396,8192,1.35.0
+MIN,block search,qubit_gate_ns_e4/surface_code,4294967296,490940.0,58935490560,19,557073,806098998,16384,1.35.0
+MIN,block search,qubit_gate_ns_e4/surface_code,17179869184,1388400.0,166663706096,19,1114130,1611120334,32768,1.35.0
+MIN,block search,qubit_gate_ns_e4/surface_code,68719476736,4336200.0,538528671264,19,1114132,1611155222,32768,1.35.0
+MIN,block search,qubit_gate_ns_e4/surface_code,274877906944,12273000.0,1332906780192,21,4456468,7866636856,131072,1.35.0
+MIN,block search,qubit_gate_ns_e4/surface_code,1099511627776,34709000.0,3769590620160,21,8912917,15729994960,262144,1.35.0
+MIN,block search,qubit_maj_ns_e4/surface_code,1024,27.19,655860,19,302,724910,8,1.35.0
+MIN,block search,qubit_maj_ns_e4/surface_code,4096,76.28,1837440,19,567,1141566,16,1.35.0
+MIN,block search,qubit_maj_ns_e4/surface_code,16384,238.06,5183640,21,1096,2526734,32,1.35.0
+MIN,block search,qubit_maj_ns_e4/surface_code,65536,732.75,14555520,23,2185,5235632,64,1.35.0
+MIN,block search,qubit_maj_ns_e4/surface_code,262144,2069.1,41082004,23,4362,9938496,128,1.35.0
+MIN,block search,qubit_maj_ns_e4/surface_code,1048576,6339.5,115752960,25,8715,22590400,256,1.35.0
+MIN,block search,qubit_maj_ns_e4/surface_code,4194304,19344.0,326971092,27,17420,51774670,512,1.35.0
+MIN,block search,qubit_maj_ns_e4/surface_code,16777216,54622.0,923097600,27,34829,102763846,1024,1.35.0
+MIN,block search,qubit_maj_ns_e4/surface_code,67108864,165820.0,2608854252,29,69646,235978480,2048,1.35.0
+MIN,block search,qubit_maj_ns_e4/surface_code,268435456,468670.0,7372892160,29,139279,471090030,4096,1.35.0
+MIN,block search,qubit_maj_ns_e4/surface_code,1073741824,1416500.0,20845581416,31,278544,1091989604,8192,1.35.0
+MIN,block search,qubit_maj_ns_e4/surface_code,4294967296,4263400.0,58935490560,33,557073,2431924902,16384,1.35.0
+MIN,block search,qubit_maj_ns_e4/surface_code,17179869184,12057000.0,166663706096,33,1114130,4878050966,32768,1.35.0
+MIN,block search,qubit_maj_ns_e4/surface_code,68719476736,36161000.0,471293706240,35,2228243,10966332300,65536,1.35.0
+MIN,block search,qubit_maj_ns_e4/surface_code,274877906944,108120000.0,1332906780192,37,4456468,24423017104,131072,1.35.0
+MIN,block search,qubit_maj_ns_e4/surface_code,1099511627776,305770000.0,3769590620160,37,8912917,48833582640,262144,1.35.0
+MIN,block search,qubit_maj_ns_e4/floquet_code,1024,2.3612,655860,11,302,653340,8,1.35.0
+MIN,block search,qubit_maj_ns_e4/floquet_code,4096,6.6243,1837440,11,567,962412,16,1.35.0
+MIN,block search,qubit_maj_ns_e4/floquet_code,16384,22.106,5183640,13,1096,2005804,32,1.35.0
+MIN,block search,qubit_maj_ns_e4/floquet_code,65536,62.124,14555520,13,2185,3761008,64,1.35.0
+MIN,block search,qubit_maj_ns_e4/floquet_code,262144,175.42,41082004,13,4362,7163984,128,1.35.0
+MIN,block search,qubit_maj_ns_e4/floquet_code,1048576,570.55,115752960,15,8715,18541952,256,1.35.0
+MIN,block search,qubit_maj_ns_e4/floquet_code,4194304,1612.0,326971092,15,17420,36271180,512,1.35.0
+MIN,block search,qubit_maj_ns_e4/floquet_code,16777216,4551.8,923097600,15,34829,71662844,1024,1.35.0
+MIN,block search,qubit_maj_ns_e4/floquet_code,67108864,14581.0,2608854252,17,69646,180444960,2048,1.35.0
+MIN,block search,qubit_maj_ns_e4/floquet_code,268435456,41211.0,7372892160,17,139279,359659260,4096,1.35.0
+MIN,block search,qubit_maj_ns_e4/floquet_code,1073741824,128750.0,23829166080,17,139281,359664396,4096,1.35.0
+MIN,block search,qubit_maj_ns_e4/floquet_code,4294967296,368210.0,58935490560,19,557073,1773252892,16384,1.35.0
+MIN,block search,qubit_maj_ns_e4/floquet_code,17179869184,1041300.0,166663706096,19,1114130,3561877836,32768,1.35.0
+MIN,block search,qubit_maj_ns_e4/floquet_code,68719476736,3254500.0,471293706240,21,2228243,8601063640,65536,1.35.0
+MIN,block search,qubit_maj_ns_e4/floquet_code,274877906944,9204500.0,1332906780192,21,4456468,17163410992,131072,1.35.0
+MIN,block search,qubit_maj_ns_e4/floquet_code,1099511627776,28511000.0,3769590620160,23,8912917,40879315760,262144,1.35.0
+MIN,block search,qubit_maj_ns_e6/surface_code,1024,10.017,655860,7,302,73190,8,1.35.0
+MIN,block search,qubit_maj_ns_e6/surface_code,4096,28.103,1837440,7,567,126894,16,1.35.0
+MIN,block search,qubit_maj_ns_e6/surface_code,16384,79.354,5183640,7,1096,249606,32,1.35.0
+MIN,block search,qubit_maj_ns_e6/surface_code,65536,286.73,14555520,9,2185,749248,64,1.35.0
+MIN,block search,qubit_maj_ns_e6/surface_code,262144,809.65,41082004,9,4362,1463344,128,1.35.0
+MIN,block search,qubit_maj_ns_e6/surface_code,1048576,2282.2,115752960,9,8715,2886352,256,1.35.0
+MIN,block search,qubit_maj_ns_e6/surface_code,4194304,6448.0,326971092,9,17420,5773950,512,1.35.0
+MIN,block search,qubit_maj_ns_e6/surface_code,16777216,20157.0,1057334508,9,17422,5780358,512,1.35.0
+MIN,block search,qubit_maj_ns_e6/surface_code,67108864,62898.0,2608854252,11,69646,33947280,2048,1.35.0
+MIN,block search,qubit_maj_ns_e6/surface_code,268435456,177770.0,7372892160,11,139279,67735950,4096,1.35.0
+MIN,block search,qubit_maj_ns_e6/surface_code,1073741824,502640.0,20845581416,11,278544,135245964,8192,1.35.0
+MIN,block search,qubit_maj_ns_e6/surface_code,4294967296,1570100.0,67366442480,11,278546,135252692,8192,1.35.0
+MIN,block search,qubit_maj_ns_e6/surface_code,17179869184,4749700.0,166663706096,13,1114130,754219086,32768,1.35.0
+MIN,block search,qubit_maj_ns_e6/surface_code,68719476736,13431000.0,471293706240,13,2228243,1507777580,65536,1.35.0
+MIN,block search,qubit_maj_ns_e6/surface_code,274877906944,37987000.0,1332906780192,13,4456468,3014648504,131072,1.35.0
+MIN,block search,qubit_maj_ns_e6/surface_code,1099511627776,107430000.0,3769590620160,13,8912917,6028044240,262144,1.35.0
+MIN,block search,qubit_maj_ns_e6/floquet_code,1024,1.0733,655860,5,302,123420,8,1.35.0
+MIN,block search,qubit_maj_ns_e6/floquet_code,4096,3.011,1837440,5,567,195756,16,1.35.0
+MIN,block search,qubit_maj_ns_e6/floquet_code,16384,11.903,5183640,7,1096,584428,32,1.35.0
+MIN,block search,qubit_maj_ns_e6/floquet_code,65536,33.451,14555520,7,2185,1125376,64,1.35.0
+MIN,block search,qubit_maj_ns_e6/floquet_code,262144,94.459,41082004,7,4362,2200928,128,1.35.0
+MIN,block search,qubit_maj_ns_e6/floquet_code,1048576,266.26,115752960,7,8715,4344224,256,1.35.0
+MIN,block search,qubit_maj_ns_e6/floquet_code,4194304,752.27,326971092,7,17420,8825420,512,1.35.0
+MIN,block search,qubit_maj_ns_e6/floquet_code,16777216,2124.2,923097600,7,34829,17358588,1024,1.35.0
+MIN,block search,qubit_maj_ns_e6/floquet_code,67108864,7719.3,2608854252,9,69646,54551840,2048,1.35.0
+MIN,block search,qubit_maj_ns_e6/floquet_code,268435456,21817.0,7372892160,9,139279,108706940,4096,1.35.0
+MIN,block search,qubit_maj_ns_e6/floquet_code,1073741824,61688.0,20845581416,9,278544,216946136,8192,1.35.0
+MIN,block search,qubit_maj_ns_e6/floquet_code,4294967296,174410.0,58935490560,9,557073,433324812,16384,1.35.0
+MIN,block search,qubit_maj_ns_e6/floquet_code,17179869184,493230.0,166663706096,9,1114130,865940156,32768,1.35.0
+MIN,block search,qubit_maj_ns_e6/floquet_code,68719476736,1704800.0,471293706240,11,2228243,2516023480,65536,1.35.0
+MIN,block search,qubit_maj_ns_e6/floquet_code,274877906944,4821400.0,1332906780192,11,4456468,5030447152,131072,1.35.0
+MIN,block search,qubit_maj_ns_e6/floquet_code,1099511627776,13636000.0,3769590620160,11,8912917,10058716960,262144,1.35.0
 MIN,free,qubit_gate_us_e3/surface_code,1024,1370.7,129600,19,73,232184,,1.35.0
 MIN,free,qubit_gate_us_e3/surface_code,4096,2938.5,282240,19,75,277352,,1.35.0
 MIN,free,qubit_gate_us_e3/surface_code,16384,6270.9,610560,19,77,280240,,1.35.0

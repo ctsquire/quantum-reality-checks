@@ -1,4 +1,4 @@
-"""Check the break-even arithmetic on made-up curves, and rebuild all three results files."""
+"""Check the break-even arithmetic on made-up curves, and rebuild all four results files."""
 
 from __future__ import annotations
 
@@ -24,19 +24,22 @@ from reality_checks.data_warehouse.break_even import (
     reliability_needed,
     rows_within,
     sample_or_count,
-    speed_up_needed,
+    speed_up_to_draw_level,
+    speed_up_to_stay_ahead,
     time_at,
     unknown_match_steps,
 )
 from reality_checks.data_warehouse.classical import Speed, Timing
 from reality_checks.data_warehouse.count import expected_sample_size, sample_size
-from reality_checks.data_warehouse.search import attempts_needed
+from reality_checks.data_warehouse.minimum import find_minimum, step_budget
+from reality_checks.data_warehouse.search import attempts_needed, find_match
 from reality_checks.shared.resource_estimates import (
     PROFILES,
     HardwareProfile,
     LogicalCost,
     break_even,
     estimate,
+    fit_block_costs,
     fit_costs,
     fit_swap_costs,
     improved,
@@ -46,20 +49,31 @@ from reality_checks.shared.resource_estimates import (
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 from break_even import (
+    ANY,
+    BELOW,
     BEST_CASE,
+    BLOCKS,
     CURVES,
+    FAR,
     FITTED_BITS,
+    FITTED_BLOCK_BITS,
     FITTED_SWAP_BITS,
+    ONE,
     QUTE_SECONDS,
     SENSITIVITY,
     TABLE,
+    Filter,
+    Read,
+    block_cost,
     build,
+    can_run,
     classical,
-    reads,
+    read_blocks,
+    read_by_swap,
     swap_cost,
     time_steps,
 )
-from where_search import ROOT, filter_cost
+from where_search import ROOT, VALUE_BITS, filter_cost
 
 SIZES = [2**bits for bits in range(10, 61, 2)]
 
@@ -194,32 +208,45 @@ def test_a_sample_is_flat_or_growing_and_never_dearer_than_counting() -> None:
 # --- What would have to change --------------------------------------------------------------------
 
 
-def test_speed_up_needed_makes_the_two_level_at_the_deadline() -> None:
+def test_speed_up_to_stay_ahead_gives_a_break_even_at_the_deadline() -> None:
     speed, deadline = Speed("made up", 0.0, 1e9), 3600.0
+    ordinary_times = [speed.seconds(n) for n in SIZES]
     quantum = [math.sqrt(n) for n in SIZES]
-    factor = speed_up_needed(deadline, speed, SIZES, quantum)
+    factor = speed_up_to_stay_ahead(deadline, speed, SIZES, quantum)
+    assert factor is not None
     assert factor == pytest.approx(math.sqrt(3.6e12) / 3600)
     # With that speed-up the break-even is the table DuckDB finishes exactly on the deadline.
-    faster = [seconds / factor for seconds in quantum]
-    found = break_even(SIZES, faster, [speed.seconds(n) for n in SIZES])
+    found = break_even(SIZES, [seconds / factor for seconds in quantum], ordinary_times)
     assert found == pytest.approx(rows_within(speed, deadline), rel=1e-6)
     # Any less and the break-even comes too late.
-    slower = [seconds / factor * 1.1 for seconds in quantum]
-    late = break_even(SIZES, slower, [speed.seconds(n) for n in SIZES])
+    late = break_even(SIZES, [seconds / factor * 1.1 for seconds in quantum], ordinary_times)
     assert late is not None
     assert late > rows_within(speed, deadline)
+    # The gap only ever shrinks here, so the biggest table is also the easiest one to draw level on.
+    level = speed_up_to_draw_level(deadline, speed, SIZES, quantum)
+    assert level[0] == pytest.approx(factor)
+    assert level[1] == pytest.approx(3.6e12)
 
 
-def test_no_speed_up_short_of_the_missing_factor_helps_if_quantum_grows_as_fast() -> None:
-    quantum = [500 * ordinary(n) for n in SIZES]
+def test_the_easiest_table_to_draw_level_on_can_be_a_small_one() -> None:
+    """A fixed start-up time makes the ordinary computer look slow on tiny tables."""
+    speed = Speed("made up", 1000.0, 1e9)
+    quantum = [100 * (n / 1e9) ** 0.8 + 5 for n in SIZES]
+    level, rows = speed_up_to_draw_level(3600, speed, SIZES, quantum)
+    assert rows == SIZES[0]
+    assert level == pytest.approx(5, rel=0.01)
+    lasting = speed_up_to_stay_ahead(3600, speed, SIZES, quantum)
+    assert lasting is not None
+    assert lasting > 3 * level
+
+
+def test_no_speed_up_lasts_if_quantum_grows_as_fast_as_the_scan() -> None:
     speed = Speed("made up", 0.0, 1e9)
-    assert growth_power(SIZES, quantum) == pytest.approx(1)
-    assert [speed_up_needed(t, speed, SIZES, quantum) for t in (10, 1e6)] == [
-        pytest.approx(500)
-    ] * 2
-    for factor, expected in ((499, None), (501, SIZES[0])):
-        found = break_even(SIZES, [q / factor for q in quantum], [ordinary(n) for n in SIZES])
-        assert found == expected
+    for power in (1.0, 1.02, 1.5):
+        quantum = [500 * ordinary(n) * (n / 2**10) ** (power - 1) for n in SIZES]
+        assert growth_power(SIZES, quantum) == pytest.approx(power)
+        assert speed_up_to_stay_ahead(10, speed, SIZES, quantum) is None
+        assert speed_up_to_draw_level(10, speed, SIZES, quantum)[0] == pytest.approx(500)
 
 
 def test_deadlines_and_sizes_must_make_sense() -> None:
@@ -231,10 +258,10 @@ def test_deadlines_and_sizes_must_make_sense() -> None:
 
 
 def test_reliability_needed_is_the_smallest_factor_that_is_enough() -> None:
-    seconds = {1000: 5.0, 1: 13.0, 10: 11.0, 100: 9.0}
-    assert reliability_needed(seconds, 13) == 1
-    assert reliability_needed(seconds, 9) == 100
-    assert reliability_needed(seconds, 4.9) is None
+    assert reliability_needed({1000: 0.5, 1: 13.0, 10: 1.1, 100: 0.9}) == 100
+    assert reliability_needed({1: 1.0, 10: 0.5}) == 1
+    assert reliability_needed({1: 5.0, 10: 1.1}) is None
+    assert reliability_needed({1: None, 10: None}) is None
 
 
 @pytest.mark.parametrize("profile", PROFILES, ids=lambda p: p.name)
@@ -280,20 +307,133 @@ def test_fitted_costs_match_a_larger_table_counted_directly(context: Context) ->
 
 def test_the_swap_block_chosen_is_the_quickest(context: Context) -> None:
     """Compare with counting every block size directly on 4,096 rows, then check the big table."""
-    chosen = reads(context)["select-swap"]
+    chosen = {rows: read for rows, (read,) in read_by_swap(context, ANY).items()}
     direct = {k: swap_cost(context, 12, k) for k in range(8)}
     assert time_steps(chosen[2**12].step) == min(time_steps(cost) for cost in direct.values())
     ordinary_read = filter_cost(context, 12, False, True)
     assert chosen[2**12].step.ccz_gates < ordinary_read.ccz_gates / 4
     # Theory: about √(N ÷ value bits) rows in a block, and about √(N × value bits) gates each for
     # loading the blocks and for swapping.
-    assert chosen[2**40].swap_bits == 17
+    assert chosen[2**40].block_rows == 2**17
     assert chosen[2**40].step.ccz_gates == pytest.approx(3 * 2**22 + 2 * 2**20, rel=0.001)
+
+
+@pytest.mark.parametrize("marks", [ONE, ANY, BELOW], ids=["one match", "any", "below"])
+def test_block_search_costs_match_bigger_direct_counts(context: Context, marks: Filter) -> None:
+    """The fit uses 64 and 128 rows a block on up to 16,384. Check other blocks on 65,536 too.
+
+    The smallest blocks leave clearing the read needing the most qubits, which the fit cannot see.
+    """
+    model = fit_block_costs(
+        {
+            (2**b, k): block_cost(context, b, k, marks)
+            for b in FITTED_BITS
+            for k in FITTED_BLOCK_BITS
+        },
+        VALUE_BITS,
+    )
+    for bits, block_bits in ((14, 3), (16, 5), (16, 7)):
+        assert model.predict(2**bits, block_bits) == block_cost(context, bits, block_bits, marks)
+    with pytest.raises(ValueError, match="at least two blocks"):
+        model.predict(2**10, 10)
+
+
+def test_the_search_block_chosen_is_the_quickest(context: Context) -> None:
+    chosen = read_blocks(context, ONE)
+    direct = [Read(block_cost(context, 12, k, ONE), 2 ** (12 - k), 2**k) for k in range(11)]
+    assert max(chosen[2**12], key=lambda read: read.places) in direct
+    assert min(read.depth for read in chosen[2**12]) == min(read.depth for read in direct)
+    # Theory: a step costs about 4 time steps a block to load and 156 a row to filter, and a search
+    # takes √blocks steps. That is quickest at √(3 × 4 × rows ÷ 156) rows in a block, so the total
+    # grows as rows^0.75.
+    for rows in (2**40, 2**60):
+        best = max(read.block_rows or 0 for read in chosen[rows])
+        assert best / math.sqrt(12 * rows / 156) == pytest.approx(1, rel=0.42)
+    depths = [min(read.depth for read in chosen[rows]) for rows in (2**40, 2**60)]
+    assert growth_power([2**40, 2**60], depths) == pytest.approx(0.75, abs=0.001)
+
+
+def test_too_many_physical_qubits_to_count_is_an_error() -> None:
+    """The estimator's count wraps round near 2^64 without a warning."""
+    fits, too_big = (LogicalCost(2**bits, ccz_gates=10**9) for bits in (40, 60))
+    assert estimate(1, fits, PROFILES[3]).physical_qubits > 2**40
+    with pytest.raises(OverflowError, match="too many to count"):
+        estimate(1, too_big, PROFILES[3])
 
 
 def test_swap_fit_refuses_too_few_sizes() -> None:
     with pytest.raises(ValueError, match="at least six"):
         fit_swap_costs({(2**b, 3): LogicalCost(1) for b in range(10, 13)})
+    with pytest.raises(ValueError, match="at least six"):
+        fit_block_costs({(2**b, 3): LogicalCost(1) for b in range(10, 13)}, 32)
+
+
+# --- Searching over blocks ------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize("block_rows", [2, 4])
+@pytest.mark.parametrize("below", [False, True])
+def test_block_search_finds_rows_in_part_filled_tables(
+    context: Context, block_rows: int, below: bool
+) -> None:
+    """Spare rows must never match, and matches that share a block must not cancel out.
+
+    Every row returned must be right. A match may be missed 1 time in 100, so misses are counted.
+    """
+    context.set_quantum_seed(9)
+    random = Random(9)
+    ordinary_value, match = (9, 2) if below else (2, 9)
+    searches = missed = 0
+    for matching_rows in ([12], [0, 1], [4, 5, 6, 7], [3, 4, 12], []):
+        table = [match if row in matching_rows else ordinary_value for row in range(13)]
+        for _ in range(200 if matching_rows else 6):
+            found = find_match(context, table, 5, random, below=below, block_rows=block_rows)
+            assert found.row is None or found.row in matching_rows
+            assert found.total_checks == found.oracle_calls + block_rows * found.attempts
+            if matching_rows:
+                searches += 1
+                missed += found.row is None
+    print(f"Missed a match in {missed} of {searches} searches")
+    assert missed <= 0.01 * searches + 4 * math.sqrt(0.01 * 0.99 * searches)
+
+
+def test_known_match_block_search_succeeds_as_often_as_theory_says(context: Context) -> None:
+    """32 rows in blocks of 4 leave 8 places: two steps should find the block 94.5% of the time."""
+    context.set_quantum_seed(9)
+    random, runs, steps = Random(9), 1000, known_match_steps(8)
+    search = context.code.RealityChecks.DataWarehouse.SearchBlocksOnce
+    hits = 0
+    for _ in range(runs):
+        row = random.randrange(32)
+        table = [200 if place == row else random.randrange(100) for place in range(32)]
+        hits += search(table, 2, 8, 150, False, True, steps) == row // 4
+    theory = math.sin((2 * steps + 1) * math.asin(math.sqrt(1 / 8))) ** 2
+    print(f"The right block in {hits} of {runs} runs; theory says {theory:.1%}")
+    assert theory == pytest.approx(0.945, abs=0.001)
+    assert hits / runs == pytest.approx(theory, abs=4 * math.sqrt(theory * (1 - theory) / runs))
+
+
+def test_blocks_give_the_true_minimum_as_often_as_promised(context: Context) -> None:
+    """Including part-filled tables, repeated values and a minimum in a spare row's block."""
+    context.set_quantum_seed(9)
+    random, right, runs = Random(9), 0, 0
+    for rows, block_rows in ((13, 4), (16, 2), (16, 4), (9, 4)):
+        for _ in range(5):
+            table = [random.randrange(3, 16) for _ in range(rows)]
+            table[-1] = 2
+            result = find_minimum(context, table, random, block_rows=block_rows)
+            assert table[result.row] == result.value
+            assert result.oracle_calls <= step_budget(16 // block_rows)
+            right += result.value == min(table)
+            runs += 1
+    print(f"The true minimum in {right} of {runs} runs")
+    assert right / runs >= 0.5
+
+
+def test_block_sizes_that_make_no_sense_are_refused(context: Context) -> None:
+    for block_rows in (0, 3, 8):
+        with pytest.raises(ValueError, match="Blocks must hold"):
+            find_match(context, [1] * 8, 5, Random(1), block_rows=block_rows)
 
 
 # --- Results --------------------------------------------------------------------------------------
@@ -304,7 +444,7 @@ def committed(path: Path) -> list[dict[str, str]]:
         return list(csv.DictReader(source))
 
 
-@pytest.mark.parametrize("path", [CURVES, TABLE, SENSITIVITY], ids=lambda p: p.stem)
+@pytest.mark.parametrize("path", [CURVES, TABLE, SENSITIVITY, FAR], ids=lambda p: p.stem)
 def test_results_reproduce_the_committed_csv(
     results: dict[Path, list[dict[str, Any]]], path: Path
 ) -> None:
@@ -378,13 +518,18 @@ def crossing(row: Row) -> str:
     return f"{big(float(slow))}, or none" if slow else "none"
 
 
+def best_read(query: str) -> str:
+    """The quickest real way to read the table for this query."""
+    return BLOCKS if can_run(query, BLOCKS) else "select-swap"
+
+
 def query_table(table: list[Row]) -> list[str]:
     """The note's first table: every query at a trillion rows on one kind of hardware."""
     lines = []
     for query, method in dict.fromkeys((r["query"], r["ordinary_method"]) for r in table):
         real, free = (
             one(table, query=query, ordinary_method=method, loading=loading, profile=TYPICAL)
-            for loading in ("select-swap", "free")
+            for loading in (best_read(query), "free")
         )
         fast, slow = (
             duration(float(real[f"ordinary_seconds{end}_at_2^40"])) for end in ("", "_slow_runner")
@@ -399,29 +544,29 @@ def query_table(table: list[Row]) -> list[str]:
     return lines
 
 
-def hardware_table(table: list[Row], needs: list[Row]) -> list[str]:
+def hardware_table(table: list[Row], needs: list[Row], estimates: list[Row]) -> list[str]:
     """The note's second table: the best case on every kind of hardware."""
     lines = []
     for profile in PROFILES:
-        cells = [profile.label]
-        for loading in ("select-swap", "free"):
-            row = one(table, query=BEST_CASE, loading=loading, profile=profile.name)
-            need = one(
-                needs,
-                loading=loading,
-                profile=profile.name,
-                deadline="working day",
-                times_more_reliable=1,
-            )
-            cells += [duration(float(row["quantum_seconds_at_2^40"])), speed_up(need)]
-            if loading == "free":
-                cells.append(crossing(row))
+        at = {"query": BEST_CASE, "profile": profile.name}
+        real, free = (one(table, **at, loading=loading) for loading in (BLOCKS, "free"))
+        need = one(needs, **at, loading=BLOCKS, deadline="working day", times_more_reliable=1)
+        size = one(estimates, **at, loading=BLOCKS, rows=2**40)
+        cells = [
+            profile.label,
+            duration(float(real["quantum_seconds_at_2^40"])),
+            compared(real),
+            big(float(size["physical_qubits"])),
+            speed_up(need),
+            duration(float(free["quantum_seconds_at_2^40"])),
+            crossing(free),
+        ]
         lines.append(f"| {' | '.join(cells)} |")
     return lines
 
 
 def speed_up(need: Row) -> str:
-    factor = float(need["speed_up_needed"])
+    factor = float(need["speed_up_to_stay_ahead"])
     return "fast enough" if factor <= 1 else f"{big(factor)} times"
 
 
@@ -429,21 +574,22 @@ def deadline_table(needs: list[Row]) -> list[str]:
     """The note's third table: what the best case needs for each deadline."""
     lines = []
     for deadline in ("working day", "week", "month"):
-        cells: list[str] = []
-        for loading in ("select-swap", "free"):
-            at = {"loading": loading, "profile": TYPICAL, "deadline": deadline}
-            first = one(needs, **at, times_more_reliable=1)
-            if not cells:
-                cells = [f"A {deadline}", f"{big(float(first['table_rows']))} rows"]
-            cells += [
-                speed_up(first),
-                speed_up(one(needs, **at, times_more_reliable=1000)),
-            ]
+        at = {"profile": TYPICAL, "deadline": deadline}
+        first, rarer = (
+            one(needs, **at, loading=BLOCKS, times_more_reliable=factor) for factor in (1, 1000)
+        )
+        free = one(needs, **at, loading="free", times_more_reliable=1)
+        rows = big(float(first["largest_table_rows"]))
+        cells = [f"A {deadline}", f"{rows} rows", *map(speed_up, (first, rarer, free))]
         lines.append(f"| {' | '.join(cells)} |")
     return lines
 
 
-def prose(table: list[Row], needs: list[Row], estimates: list[Row]) -> list[str]:
+def power_of_two(rows: str) -> str:
+    return f"2^{math.log2(float(rows)):.0f} rows"
+
+
+def prose(table: list[Row], needs: list[Row], estimates: list[Row], far: list[Row]) -> list[str]:
     """Every sentence in the note that quotes a result, filled in from the results files."""
 
     def at_a_trillion(loading: str, profile: str = TYPICAL, query: str = BEST_CASE) -> Row:
@@ -456,61 +602,115 @@ def prose(table: list[Row], needs: list[Row], estimates: list[Row]) -> list[str]
     def slower(row: Row) -> str:
         return big(float(row["times_slower_at_2^40"]))
 
-    def need(loading: str, factor: int, profile: str = TYPICAL) -> str:
-        at = {"loading": loading, "profile": profile, "times_more_reliable": factor}
-        return big(float(one(needs, **at, deadline="working day")["speed_up_needed"]))
+    def need(factor: int, deadline: str = "working day") -> Row:
+        at = {"loading": BLOCKS, "profile": TYPICAL, "times_more_reliable": factor}
+        return one(needs, **at, deadline=deadline)
 
-    def powers(loading: str) -> list[float]:
-        searches = [r for r in table if r["loading"] == loading and "COUNT" not in r["query"]]
-        return [float(row["growth_power"]) for row in searches if row["profile"] in names]
+    def sized(loading: str, rows: int = 2**40, profile: str = TYPICAL) -> Row:
+        return one(estimates, query=BEST_CASE, loading=loading, profile=profile, rows=rows)
+
+    def growth(loading: str, count: bool = False) -> str:
+        powers = [
+            float(row["growth_power"])
+            for row in table
+            if row["loading"] == loading
+            and ("COUNT" in row["query"]) == count
+            and row["profile"] in names
+        ]
+        low, high = f"{min(powers):.2f}", f"{max(powers):.2f}"
+        return low if low == high else f"{low} to {high}"
+
+    def meeting(profile: str) -> Row:
+        return one(far, query=BEST_CASE, profile=profile, duckdb_machine="fast")
 
     names = {profile.name for profile in PROFILES}
-    swap, free, by_row = (at_a_trillion(name) for name in ("select-swap", "free", "row by row"))
-    best = at_a_trillion("select-swap", BEST)
-    size = one(estimates, query=BEST_CASE, loading="select-swap", profile=TYPICAL, rows=2**40)
-    small = one(estimates, query=BEST_CASE, loading="free", profile=TYPICAL, rows=2**40)
-    middle = one(estimates, query=BEST_CASE, loading="free", profile=TYPICAL, rows=2**30)
+    block, swap, by_row, free = (
+        at_a_trillion(name) for name in (BLOCKS, "select-swap", "row by row", "free")
+    )
     bare = one(table, profile="no error correction, 50 ns a step")
     qute = one(table, loading="as Qute")
-    fast, slow = (float(swap[f"ordinary_seconds{end}_at_2^40"]) for end in ("", "_slow_runner"))
+    fast, slow = (float(block[f"ordinary_seconds{end}_at_2^40"]) for end in ("", "_slow_runner"))
     scanned = classical()[BEST_CASE, "scan"].fast.seconds(2**30)
-    counting = at_a_trillion("select-swap", BEST, "COUNT within 1%")
+    counts = [at_a_trillion("select-swap", profile.name, "COUNT within 1%") for profile in PROFILES]
+    earliest = min(
+        (row for row in counts if row["break_even_rows"]),
+        key=lambda row: float(row["break_even_rows"]),
+    )
+    crossed, crossed_slow = (
+        sum(row[f"break_even_rows{end}"] != "" for row in counts) for end in ("", "_slow_runner")
+    )
     ratios = {
         query: max(
             float(row["strict_rule_ratio_at_2^40"])
             for row in table
             if row["query"].startswith(query) and row["strict_rule_ratio_at_2^40"]
         )
-        for query in ("WHERE", "MIN", "COUNT")
+        for query in ("MIN", "COUNT")
     }
+    # No WHERE or MIN line with real reads crosses, against either machine, by 2^60 rows.
     assert not any(
-        row["break_even_rows_slow_runner"]
+        row["break_even_rows"] or row["break_even_rows_slow_runner"]
         for row in table
-        if row["loading"] in ("select-swap", "row by row") and "COUNT" not in row["query"]
+        if row["loading"] in (BLOCKS, "select-swap", "row by row") and "COUNT" not in row["query"]
     )
-    assert min(powers("select-swap")) > 1
-    assert min(powers("row by row")) > 1.5
+    # Nor does the 0.1% COUNT, nor any COUNT with real reads against a sample.
+    assert not any(
+        row["break_even_rows"] or row["break_even_rows_slow_runner"]
+        for row in table
+        if row["loading"] in ("select-swap", "row by row")
+        and (row["query"] == "COUNT within 0.1%" or "sample" in row["ordinary_method"])
+    )
+    # No speed-up lasts for the two reads that grow as fast as the scan.
+    assert not any(
+        row["speed_up_to_stay_ahead"]
+        for row in needs
+        if row["loading"] in ("select-swap", "row by row")
+    )
+    assert not any(row["extrapolated_break_even_rows"] for row in far if row["query"] == "MIN")
+    assert {
+        row["times_more_reliable"]
+        for row in needs
+        if row["reliability_enough_alone"] and row["loading"] == BLOCKS
+    } == set()
+    typical, best = meeting(TYPICAL), meeting(BEST)
+    level = need(1)
     return [
         f"DuckDB on one 4-core machine would take about {span(duration(fast), duration(slow))}",
-        f"would take about {quantum(swap)}, or {slower(swap)} times as long",
-        f"On the most favourable hardware here it would still take {quantum(best)}",
-        f"would have to be about {need('select-swap', 1)} times faster",
+        f"would take about {quantum(block)}, or {slower(block)} times as long",
+        f"about {big(float(sized(BLOCKS)['physical_qubits']))} physical qubits",
+        f"it would still take {quantum(at_a_trillion(BLOCKS, BEST))}, or "
+        f"{slower(at_a_trillion(BLOCKS, BEST))} times as long",
+        f"still {big(float(typical['times_slower_at_2^60']))} times slower",
+        f"at about {power_of_two(typical['extrapolated_break_even_rows'])}, "
+        f"after {duration(float(typical['seconds']))}",
+        f"{power_of_two(best['extrapolated_break_even_rows'])} and "
+        f"{duration(float(best['seconds']))}",
+        f"{big(float(best['physical_qubits']))} physical qubits",
+        f"{big(float(typical['physical_qubits']))} physical qubits",
+        f"about {big(float(level['speed_up_to_stay_ahead']))} times faster to break even within a "
+        "working day",
+        f"That means on {big(float(level['largest_table_rows']))} rows",
+        f"working day, on {big(float(level['largest_table_rows']))} rows",
+        f"needed ({big(float(level['largest_table_rows']))} rows)",
         f"it would take {quantum(free)}, {slower(free)} times as long as DuckDB",
         f"at about {big(float(free['break_even_rows']))} rows",
         f"where both take {duration(float(free['break_even_seconds']))}",
-        f"{figure(float(size['logical_qubits']) / 1e6)} million error-corrected qubits",
-        f"{big(float(size['physical_qubits']))} physical ones",
-        f"{int(size['swap_block_rows']):,} rows",
-        f"{quantum(by_row)}, {slower(by_row)} times as long as DuckDB",
-        f"needs {small['logical_qubits']} error-corrected qubits",
-        f"{min(powers('select-swap')):.2f} to {max(powers('select-swap')):.2f}",
-        f"{min(powers('row by row')):.2f} to {max(powers('row by row')):.2f}",
-        f"{min(powers('free')):.2f} to {max(powers('free')):.2f}",
-        f"still {need('select-swap', 10**6)} times too slow",
-        f"Even then it is {need('select-swap', 10**15)} times too slow",
-        f"from {need('select-swap', 1)} to {need('select-swap', 1000)} times",
-        f"at {big(float(counting['break_even_rows']))} rows, where both take "
-        f"{duration(float(counting['break_even_seconds']))}",
+        f"{int(sized(BLOCKS)['block_rows']):,} rows",
+        f"{figure(float(sized(BLOCKS)['logical_qubits']) / 1e6)} million error-corrected qubits",
+        f"needs {sized('free')['logical_qubits']}",
+        *(
+            f"| rows^{growth(row['loading'])} | {quantum(row)} |"
+            for row in (block, swap, by_row, free)
+        ),
+        f"rows^{growth('select-swap', count=True)}",
+        f"On {crossed} of the {len(PROFILES)} hardware models",
+        f"{crossed_slow} against the slower DuckDB time",
+        f"at {big(float(earliest['break_even_rows']))} rows, where both take "
+        f"{duration(float(earliest['break_even_seconds']))}",
+        f"{big(float(level['speed_up_to_draw_level']))} times on "
+        f"{int(float(level['rows_where_level'])):,} rows",
+        f"still {big(float(need(10**6)['speed_up_to_stay_ahead']))} times too slow",
+        f"it is {big(float(need(10**15)['speed_up_to_stay_ahead']))} times too slow",
         f"up to {ratios['MIN']:.1f} times as long",
         f"up to {ratios['COUNT']:.1f} times as long",
         f"{big(float(bare['break_even_rows']))} rows",
@@ -518,7 +718,8 @@ def prose(table: list[Row], needs: list[Row], estimates: list[Row]) -> list[str]
         f"DuckDB would take about {duration(scanned)}",
         f"about {big(QUTE_SECONDS / scanned)} times quicker",
         f"near {big(float(qute['break_even_rows']))} rows",
-        f"{duration(float(middle['quantum_seconds']))} for that table",
+        f"{duration(float(sized('free', 2**30)['quantum_seconds']))} with free reads",
+        f"{duration(float(sized(BLOCKS, 2**30)['quantum_seconds']))} with real ones",
         f"{RUNNER_SPREAD} times as long",
         f"{expected_sample_size(0.01, 0.1):,} random rows",
         f"{sample_size(0.01):,} to guarantee it",
@@ -527,20 +728,20 @@ def prose(table: list[Row], needs: list[Row], estimates: list[Row]) -> list[str]
 
 #: Numbers in the note that are definitions, or are quoted from other people's papers.
 NOT_OUR_RESULTS = (
+    "1,000 rows to 2^60",
     "a trillion rows (2^40)",
     "2^60 rows",
+    "2^64",
     "1,000 to 16,384 rows",
     "65,536 rows",
     "100 million rows",
     "32-bit",
     "4-core",
-    "4 bytes",
     "1 error in 10,000",
-    "1 error in 1,000,000",
+    "1 error in 1,000",
     "1 time in 1,000",
     "8 hours",
     "30 days",
-    "(π/4) × √N",
     "22.5 × √N",
     "50 nanoseconds",
     "1,000 times",
@@ -552,16 +753,17 @@ NOT_OUR_RESULTS = (
     "3.2 times",
     "to within 1%",
     "the 1% estimate",
-    "rows^1, so only",
-    "(February 2026)",
-    "(November 2026)",
     "0.1%",
     "1 row in 10",
+    "rows^1, so",
     "2, 5, 10 and 50 times",
     # Qute and QuarkDB, checked at source.
+    "(February 2026)",
+    "(November 2026)",
     "2^30 rows",
     "219 seconds",
     "2^10 rows",
+    "2% of rows",
     "section 6",
     "section 7",
     "section 8",
@@ -574,6 +776,8 @@ NOT_OUR_RESULTS = (
     "2.14 times",
     "13.53 times",
     "PostgreSQL 18.4",
+    "Q16 and Q17",
+    "2.41 and 2.90 times",
 )
 
 
@@ -581,12 +785,13 @@ def test_every_number_in_the_note_comes_from_the_results() -> None:
     text = NOTE.read_text(encoding="utf-8")
     text = re.sub(r"```.*?```|\]\([^)]*\)|https?://\S+", " ", text, flags=re.DOTALL)
     text = " ".join(text.split())
-    table, needs, estimates = committed(TABLE), committed(SENSITIVITY), committed(CURVES)
+    table, needs = committed(TABLE), committed(SENSITIVITY)
+    estimates, far = committed(CURVES), committed(FAR)
     checked = [
         *query_table(table),
-        *hardware_table(table, needs),
+        *hardware_table(table, needs, estimates),
         *deadline_table(needs),
-        *prose(table, needs, estimates),
+        *prose(table, needs, estimates, far),
     ]
     missing = [phrase for phrase in checked if phrase not in text]
     assert not missing

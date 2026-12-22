@@ -106,7 +106,9 @@ def time_at(rows: float, sizes: Sequence[int], seconds: Sequence[float]) -> floa
     """Read a time off straight lines between the sizes on a log-log chart."""
     if not sizes[0] <= rows <= sizes[-1]:
         raise ValueError(f"{rows:.3g} rows is outside the sizes estimated.")
-    return float(np.exp(np.interp(math.log(rows), np.log(sizes), np.log(seconds))))
+    # NumPy cannot take the logarithm of whole numbers above 2^64.
+    log_sizes, log_seconds = [math.log(n) for n in sizes], [math.log(t) for t in seconds]
+    return math.exp(float(np.interp(math.log(rows), log_sizes, log_seconds)))
 
 
 class Timed(Protocol):
@@ -182,31 +184,62 @@ def rows_within(speed: Speed, seconds: float) -> float:
     return rows
 
 
-def speed_up_needed(
+def _gaps(
+    limit_rows: float, speed: Speed, sizes: Sequence[int], quantum_seconds: Sequence[float]
+) -> dict[float, float]:
+    """How many times slower quantum is at every size, and on the biggest table allowed."""
+    gaps = {
+        float(size): time / speed.seconds(size)
+        for size, time in zip(sizes, quantum_seconds, strict=True)
+    }
+    on_the_limit = time_at(limit_rows, sizes, quantum_seconds)
+    gaps[limit_rows] = on_the_limit / (
+        speed.overhead_ms / 1000 + limit_rows / speed.rows_per_second
+    )
+    return dict(sorted(gaps.items()))
+
+
+def speed_up_to_draw_level(
     deadline_seconds: float, speed: Speed, sizes: Sequence[int], quantum_seconds: Sequence[float]
-) -> float:
-    """How many times faster quantum must be to break even on a run that meets the deadline.
+) -> tuple[float, float]:
+    """The smallest speed-up that lets quantum match DuckDB on any table, and that table's rows.
 
-    A break-even is a table on which both computers take the same time. That time is within the
-    deadline only if the ordinary computer finishes the table within it, which caps the table's
-    size. If quantum's time grows more slowly than the number of rows, its best chance is the
-    biggest table allowed, so the answer is its time on that table divided by the deadline. Below 1
-    means a break-even within the deadline exists already.
-
-    If quantum's time grows as fast as the number of rows, or faster, the answer is only the gap on
-    that one table. Closing it would not make quantum pull ahead on bigger ones.
+    Only tables that the ordinary computer finishes within the deadline count, because both take the
+    same time when they draw level. Quantum may fall behind again on bigger tables.
     """
-    rows = rows_within(speed, deadline_seconds)
-    return time_at(rows, sizes, quantum_seconds) / deadline_seconds
+    limit = rows_within(speed, deadline_seconds)
+    gaps = _gaps(limit, speed, sizes, quantum_seconds)
+    rows = min((size for size in gaps if size <= limit), key=gaps.__getitem__)
+    return gaps[rows], rows
 
 
-def reliability_needed(seconds: Mapping[int, float], limit: float) -> int | None:
-    """The smallest factor tried that fits a run in the limit when errors are that many times rarer.
+def speed_up_to_stay_ahead(
+    deadline_seconds: float, speed: Speed, sizes: Sequence[int], quantum_seconds: Sequence[float]
+) -> float | None:
+    """The smallest speed-up that gives a break-even within the deadline.
 
-    ``seconds`` gives the run time for each factor. Fewer errors allow lighter error correction,
-    which is quicker, but only down to none at all. ``None`` means that no factor tried is enough.
+    A break-even is a size from which quantum stays ahead. Speeding quantum up by the worst gap from
+    the biggest table allowed onwards achieves that, and nothing less does. ``None`` means that on
+    big tables quantum's time grows at least as fast as the number of rows, as the scan's does. The
+    gap then never closes, and no speed-up would last.
     """
-    return min((factor for factor, time in seconds.items() if time <= limit), default=None)
+    limit = rows_within(speed, deadline_seconds)
+    half = len(sizes) // 2
+    if growth_power(sizes[half:], quantum_seconds[half:]) > 0.999:
+        return None
+    gaps = _gaps(limit, speed, sizes, quantum_seconds)
+    return max(gap for size, gap in gaps.items() if size >= limit)
+
+
+def reliability_needed(speed_ups: Mapping[int, float | None]) -> int | None:
+    """The smallest factor tried that gives a break-even in time with no faster operations.
+
+    ``speed_ups`` gives the speed-up still needed when errors are that many times rarer. Fewer
+    errors allow lighter error correction, which is quicker, but only down to none at all. ``None``
+    means that no factor tried is enough.
+    """
+    enough = (factor for factor, need in speed_ups.items() if need is not None and need <= 1)
+    return min(enough, default=None)
 
 
 def growth_power(sizes: Sequence[int], seconds: Sequence[float]) -> float:

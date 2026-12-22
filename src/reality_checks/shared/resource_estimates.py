@@ -170,6 +170,12 @@ def estimate(
         raise OverflowError(
             f"The estimator returned {nanoseconds} ns but its depth × cycle time is {expected} ns."
         )
+    # The number of physical qubits is a 64-bit count too, and wraps round in the same way.
+    needed = float(breakdown["algorithmicLogicalQubits"]) * float(
+        result["logicalQubit"]["physicalQubits"]
+    )
+    if float(physical["physicalQubits"]) < 0.999 * needed:
+        raise OverflowError(f"The program needs {needed:.3g} physical qubits, too many to count.")
     return Estimate(
         rows=rows,
         profile=profile.name,
@@ -266,6 +272,17 @@ def _swap_growth_terms(rows: int, swap_bits: int) -> list[float]:
     return [constant, bits, clearing, rows // 2**swap_bits, 2**swap_bits]
 
 
+def _block_growth_terms(rows: int, block_bits: int) -> list[float]:
+    """The shapes a block search step's cost is built from, for blocks of 2^k rows out of 2^b.
+
+    The circuit only ever looks up a block, so it costs the same as reading a table with one row for
+    each block, plus work for every row of the block.
+    """
+    if not 0 <= block_bits < rows.bit_length() - 1:
+        raise ValueError("A block search needs at least two blocks.")
+    return [*_growth_terms(rows // 2**block_bits), 2**block_bits]
+
+
 @dataclass(frozen=True)
 class CostModel:
     """How each logical count of one repeated step grows with the number of rows."""
@@ -293,8 +310,30 @@ class SwapCostModel:
         return _evaluate(self.coefficients, _swap_growth_terms(rows, swap_bits))
 
 
+@dataclass(frozen=True)
+class BlockCostModel:
+    """The same for a step that loads a block of rows and runs the filter on all of them."""
+
+    coefficients: tuple[tuple[float, ...], ...]
+    value_bits: int
+
+    def predict(self, rows: int, block_bits: int) -> LogicalCost:
+        """The step's cost at ``rows`` with blocks of 2^``block_bits`` rows.
+
+        The filter and the clearing of the read each need workspace beside the block, one after the
+        other. The fit is made where the filter needs more, so the clearing is checked here.
+        """
+        terms = _block_growth_terms(rows, block_bits)
+        cost = _evaluate(self.coefficients, terms)
+        while_clearing = self.value_bits * 2**block_bits + round(terms[2]) - 1
+        return replace(cost, qubits=max(cost.qubits, while_clearing))
+
+
 def _evaluate(coefficients: Iterable[Sequence[float]], terms: Sequence[float]) -> LogicalCost:
-    counts = [round(sum(c * t for c, t in zip(row, terms, strict=True))) for row in coefficients]
+    # Python 3.12 made sum() more exact for floats. fsum() gives the same answer on every version.
+    counts = [
+        round(math.fsum(c * t for c, t in zip(row, terms, strict=True))) for row in coefficients
+    ]
     if min(counts) < 0:
         raise ValueError(f"The fitted costs are negative: {counts}.")
     return LogicalCost(*counts)
@@ -336,6 +375,16 @@ def fit_swap_costs(costs: Mapping[tuple[int, int], LogicalCost]) -> SwapCostMode
         raise ValueError("Fit the five growth terms to at least six counts at four table sizes.")
     terms = np.array([_swap_growth_terms(*size) for size in costs], dtype=float)
     return SwapCostModel(_solve(terms, costs.values()))
+
+
+def fit_block_costs(
+    costs: Mapping[tuple[int, int], LogicalCost], value_bits: int
+) -> BlockCostModel:
+    """The same fit for a block search, from counts at (rows, block bits)."""
+    if len({rows for rows, _ in costs}) < 4 or len(costs) < 6:
+        raise ValueError("Fit the five growth terms to at least six counts at four table sizes.")
+    terms = np.array([_block_growth_terms(*size) for size in costs], dtype=float)
+    return BlockCostModel(_solve(terms, costs.values()), value_bits)
 
 
 # --- Comparing with a classical time ------------------------------------------------------------
