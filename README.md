@@ -19,9 +19,9 @@ on realistic future hardware, and compares it with a measured result from an ord
 | Question | Short answer | Details |
 |---|---|---|
 | Would quantum search speed up SQL queries on a data warehouse? | *In progress* | `experiments/data-warehouse/` |
-| Can quantum estimate a KPI to within ±1 percentage point sooner than a random sample? | **In practice, no.** On a trillion rows, a quick random sample would take about 1.1 milliseconds. The standard quantum method needs fewer steps, but would take about 3.8 days, on hardware that does not exist yet. Quantum could win where sampling is slow, mostly if reading the table were free. | [experiments/kpi-sampling](experiments/kpi-sampling/README.md) |
+| Can quantum estimate a KPI to within ±1 percentage point with fewer reads than sampling? | **Fewer steps, yes. Sooner, in practice, no.** On a trillion rows, a quick random sample would take about 1.1 milliseconds. The standard quantum method would take about 3.8 days, on hardware that does not exist yet. Quantum could win where sampling is slow, mostly if reading the table were free. | [experiments/kpi-sampling](experiments/kpi-sampling/README.md) |
 | When does UK data need to be protected against future quantum attacks? | *In progress* | `experiments/uk-quantum-safe/` |
-| Can a quantum optimiser choose better query plans than a real database? | *In progress* | `experiments/query-optimiser/` |
+| Can a quantum optimiser choose better query plans than a real database? | **Not in our tests.** On five small queries, the quantum method QAOA never beat the plan DuckDB had already chosen. Against random picking it was better with three tables, about the same with four and about half as good with five. We estimate that setting it up would also take longer than ordinary planning. How often it would succeed on bigger queries is unknown. | [experiments/query-optimiser](experiments/query-optimiser/README.md) |
 
 ## How this is built
 
