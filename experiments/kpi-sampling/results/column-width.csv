@@ -1,5 +1,5 @@
-loading,rows,value_bits,time_steps_per_grover_step,times_cheaper_than_32_bits,qdk_version
-select-swap,4096,1,1015,3.5527,1.35.0
-select-swap,4096,32,3606,1.0,1.35.0
-free,4096,1,59,3.1017,1.35.0
-free,4096,32,183,1.0,1.35.0
+loading,rows,value_bits,time_steps_per_grover_step,times_cheaper_than_32_bits,qdk_version,estimator_api
+select-swap,4096,1,1015,3.5527,1.35.0,qdk.Context.logical_counts
+select-swap,4096,32,3606,1.0,1.35.0,qdk.Context.logical_counts
+free,4096,1,59,3.1017,1.35.0,qdk.Context.logical_counts
+free,4096,32,183,1.0,1.35.0,qdk.Context.logical_counts
