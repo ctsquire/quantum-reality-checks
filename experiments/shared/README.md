@@ -17,9 +17,10 @@ value is known: 10%, 30%, 50% and 90%.
 ![Reads needed at each precision](results/amplitude-estimation.png)
 
 The lines are averages over the four shares. At ±1 point and finer, amplitude estimation needed
-fewer reads for every share. At ±2 and ±5 points it depended on the share: random sampling needed
-fewer for 10% and 90%, where a share is easiest to sample.
-[Full results](results/amplitude-estimation.csv)
+fewer reads for every share. Random sampling needed fewer at ±2 points for the 10% and 90%
+shares, and at ±5 points for every share except 50%.
+[Full results](results/amplitude-estimation.csv) ·
+[GitHub Actions run that reproduced them](https://github.com/ctsquire/quantum-reality-checks/actions/runs/50964546297)
 
 ### What this does and doesn't show
 
