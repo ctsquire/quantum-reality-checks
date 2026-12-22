@@ -1,0 +1,27 @@
+places,step_limit,table,method,chance_right,chance_right_with_twice_the_steps,mean_steps_to_reach_per_root,steps_per_root_to_be_right_99%
+2,4,worst of every table,worked out exactly,0.998,,,
+4,6,worst of every table,worked out exactly,0.998,,,
+8,8,worst of every table,worked out exactly,0.996,,,
+16,11,worst of every table,worked out exactly,0.997,,,
+32,16,worst of every table,worked out exactly,0.995,,,
+64,22,worst of every table,worked out exactly,0.985,,,
+128,31,worst of every table,worked out exactly,0.966,,,
+256,44,worst of every table,worked out exactly,0.935,,,
+512,62,worst of every table,worked out exactly,0.893,,,
+1024,87,worst of every table,worked out exactly,0.843,,,
+2048,123,worst of every table,worked out exactly,0.797,,,
+4096,173,worst of every table,worked out exactly,0.751,,,
+4096,173,all different,"20,000 runs played out",0.755,0.992,1.95,5.23
+4096,173,each value ten times,"20,000 runs played out",1.0,1.0,0.44,1.36
+16384,346,all different,"20,000 runs played out",0.683,0.986,2.2,5.67
+16384,346,each value ten times,"20,000 runs played out",1.0,1.0,0.56,1.58
+1048576,2765,all different,"20,000 runs played out",0.579,0.969,2.58,6.36
+1048576,2765,each value ten times,"20,000 runs played out",0.999,1.0,0.77,1.98
+1073741824,88474,all different,"20,000 runs played out",0.545,0.962,2.68,6.34
+1073741824,88474,each value ten times,"20,000 runs played out",0.999,1.0,0.84,2.05
+1099511627776,2831156,all different,"20,000 runs played out",0.55,0.962,2.67,6.42
+1099511627776,2831156,each value ten times,"20,000 runs played out",0.998,1.0,0.86,2.09
+1125899906842624,90596967,all different,"20,000 runs played out",0.546,0.964,2.68,6.42
+1125899906842624,90596967,each value ten times,"20,000 runs played out",0.999,1.0,0.85,2.08
+1152921504606846976,2899102925,all different,"20,000 runs played out",0.547,0.963,2.68,6.4
+1152921504606846976,2899102925,each value ten times,"20,000 runs played out",0.999,1.0,0.85,2.08
