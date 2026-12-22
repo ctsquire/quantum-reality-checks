@@ -56,5 +56,6 @@ that links the passing run.
 - Chen et al. (2026), *Qute: towards quantum-native database*. [arXiv:2602.14699](https://arxiv.org/abs/2602.14699)
 - Zhang et al. (2026), *QuarkDB: a hybrid database system for quantum data management*. [arXiv:2611.20807](https://arxiv.org/abs/2611.20807)
 - Gidney (2025), *How to factor 2048 bit RSA integers with less than a million noisy qubits*. [arXiv:2505.15917](https://arxiv.org/abs/2505.15917)
+- Beverland et al. (2022), *Assessing requirements to scale to practical quantum advantage*: the method behind the QDK resource estimator. [arXiv:2211.07629](https://arxiv.org/abs/2211.07629)
 - NCSC (2025), [*Timelines for migration to post-quantum cryptography*](https://www.ncsc.gov.uk/guidance/pqc-migration-timelines)
 - Schönberger, Scherzinger & Mauerer (2023), *Ready to leap (by co-design)? Join order optimisation on quantum hardware*, SIGMOD.

@@ -1,0 +1,3 @@
+id,gate_timing,code_distance,factories,physical_qubits,runtime_hours,paper_physical_qubits,paper_runtime_hours,physical_qubits_ratio,runtime_ratio,error_budget,qdk_version,estimator_api
+gidney-ekera-2019-rsa2048,estimator: three logical cycles each,27,16,18906836,60.75,20000000,5.1,0.945,11.912,0.31,1.35.0,qdk.estimator.LogicalCounts.estimate
+gidney-ekera-2019-rsa2048,paper: one reaction time each,27,129,22671996,7.5,20000000,5.1,1.134,1.471,0.31,1.35.0,qdk.estimator.LogicalCounts.estimate
