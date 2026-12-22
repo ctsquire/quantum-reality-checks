@@ -18,7 +18,7 @@ on realistic future hardware, and compares it with a measured result from an ord
 
 | Question | Short answer | Details |
 |---|---|---|
-| Would quantum search speed up SQL queries on a data warehouse? | *In progress* | `experiments/data-warehouse/` |
+| Would quantum search speed up SQL queries on a data warehouse? | **Not at any size we tested, for finding a row or the smallest value.** On a trillion rows, the best quantum method we tried would take about 8.2 days to find one row, on hardware that does not exist yet. An ordinary database would take 5.5 to 9.4 minutes. Free table reads would change that. Counting is different, but a random sample is still quicker. | [experiments/data-warehouse](experiments/data-warehouse/README.md) |
 | Can quantum estimate a KPI to ±1% with fewer reads than sampling? | *In progress* | `experiments/kpi-sampling/` |
 | When does UK data need to be protected against future quantum attacks? | *In progress* | `experiments/uk-quantum-safe/` |
 | Can a quantum optimiser choose better query plans than a real database? | *In progress* | `experiments/query-optimiser/` |
