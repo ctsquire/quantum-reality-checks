@@ -23,8 +23,7 @@ orange lines are a single quantum run. The dark lines are the whole job on an or
 
 ## Why it matters
 
-The answer to a query is the same whichever order you choose, but the work is not. The number of possible orders also
-shoots up: 12 for four tables, but 360 for six. That makes it a natural job to try on a quantum computer.
+Every order gives the same answer, but not the same amount of work. The number of possible orders also shoots up: 12 for four tables, but 360 for six. That makes it a natural job for a quantum computer to try.
 
 Research groups have [already explored this](#what-others-found), and the idea is not ours. We add a version in Q#,
 Microsoft's quantum language, that anyone can run again. We compare it with a real database and with random picks, and
@@ -89,11 +88,11 @@ happen side by side.
 | 18 | 1.33 ms | 986 ms | 11 ms | 6.8 minutes | 37 seconds |
 
 - **The angles are the biggest cost at every size.** We assumed 37,000 runs to find them, based on our five-table query. A
-  real search would probably need more. Reusing angles from a similar query could save most of this, which we did not
-  test.
+  real search would probably need more. Reusing angles from a similar query could save most of this. We did not test
+  that.
 - **Without that cost, there is an opening on paper.** At 18 tables, 89 runs fit in the time of the exact search. QAOA
   would then need a 5% chance of success in each run. With one layer it managed 2% at four tables and 0.066% at five. We
-  do not know its chance at 18. DuckDB, though, finishes before a single run would.
+  do not know its chance at 18. DuckDB leaves time for one run at most, even in the ideal case.
 - **The machine would be large.** For 18 tables the program uses 288 qubits, but needs 406,210 real ones, because of
   **error correction**: fixing the mistakes that real qubits make.
 

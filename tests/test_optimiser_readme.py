@@ -139,7 +139,8 @@ def prose() -> list[str]:
     five = pick(plans, query="Q2")
     measured, large = qaoa("Q10"), timed("18")
     machine = pick(read(COSTS), tables="18", depth="1", profile=FAST, error_budget="0.01")
-    assert float(large["duckdb_ms"]) < float(large["ms_per_run"])  # "before a single run would"
+    # "DuckDB leaves time for one run at most, even in the ideal case"
+    assert (large["runs_in_duckdb_time"], large["runs_in_duckdb_time" + IDEAL]) == ("0", "1")
     needed = 100 * float(large["chance_needed_to_match_exact_search"])
     return [
         "in under 0.3 milliseconds",
