@@ -563,7 +563,7 @@ def note_tables() -> dict[str, list[str]]:
         )
         both = ("", "_if_parallel")
         needed = [fast[f"chance_needed_to_match_exact_search{one}"] for one in both]
-        chances = [one if one == "impossible" else percent(one) for one in needed]
+        odds = [one if one == "impossible" else percent(one) for one in needed]
         search = [waiting(float(fast[f"angle_search_seconds{one}"])) for one in both]
         columns = [
             str(tables_joined),
@@ -574,7 +574,7 @@ def note_tables() -> dict[str, list[str]]:
             milliseconds(float(fast["exact_search_ms"])),
             milliseconds(float(fast["duckdb_ms"])),
             " / ".join(fast[f"runs_in_exact_search_time{one}"] for one in both),
-            " / ".join(chances),
+            " / ".join(odds),
             " / ".join(search),
         ]
         tables["time"].append(f"| {' | '.join(columns)} |")
@@ -625,6 +625,7 @@ def test_the_numbers_in_the_text_of_the_note_match_the_results() -> None:
     big = work["18", "1", FAST, "0.01"]
     rotations, rounds = int(big["rotations"]), int(big["rotation_depth"])
     t_gates = big["t_gates_per_rotation"]
+    step = 1e6 * float(big["runtime_seconds"]) / int(big["steps"])
     first = results["Q10", "QAOA", "log", AVERAGE, "1"], results["Q2", "QAOA", "log", AVERAGE, "1"]
     for phrase in (
         f"was {exactly(q10['log'], share)} for Q10 and {exactly(q21['log'], share)} for Q21",
@@ -656,7 +657,7 @@ def test_the_numbers_in_the_text_of_the_note_match_the_results() -> None:
         f"gates each, that makes {int(big['t_count']):,}",
         f"in {rounds} rounds",
         f"{rotations:,} + {big['measurements']} + {rounds} × {t_gates} = "
-        f"{int(big['steps']):,} steps of {1e6 * float(big['runtime_seconds']) / int(big['steps']):.1f} microseconds",
+        f"{int(big['steps']):,} steps of {step:.1f} microseconds",
         f"own steps are {rotations / int(big['steps']):.0%} of the time",
         f"each round takes {t_gates} + 1 steps",
         f"That is {big['steps_if_parallel']} steps, or "
