@@ -101,7 +101,7 @@ def claims() -> list[str]:
         "in under 0.3 milliseconds",
         f"tables of up to {big(largest)} rows",
         f"tables of up to {max(int(row['rows']) for row in simulated)} rows",
-        f"first estimated {duration(first[seconds])} to find one row",
+        f"first estimated {duration(first[seconds])} to find one row, not {duration(real[seconds])}",
     ]
 
 

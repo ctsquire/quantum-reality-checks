@@ -8,15 +8,15 @@
 **Does a quantum computer actually beat an ordinary computer for real data jobs, and if so, when?**
 
 **Not in practice, for the three data jobs we tested.** In our main comparisons, quantum won only on tables of
-thousands of trillions of rows, or if reading a table cost it nothing, which nobody can do today. Protecting secrets is different: a
-quantum computer may one day break today's encryption, so data that must stay secret for decades probably needs
-protecting now.
+thousands of trillions of rows, or if reading a table cost it nothing, which nobody can do today. Protecting secrets is
+different: a quantum computer may one day break today's encryption, so data that must stay secret for decades probably
+needs protecting now.
 
 | Question | Short answer | Details |
 |---|---|---|
 | Would quantum search speed up SQL queries on a data warehouse? | **Not at any size we tested, for finding a row or the smallest value.** On a trillion rows, the best quantum method we tried would take about 8.2 days to find one row, on hardware that does not exist yet. An ordinary database would take 5.5 to 9.4 minutes. Free table reads would change that. Counting is different, but a random sample is still quicker. | [experiments/data-warehouse](experiments/data-warehouse/README.md) |
 | Can quantum estimate a KPI to within ±1 percentage point with fewer reads than sampling? | **Fewer steps, yes. Sooner, in practice, no.** A KPI is a business figure, such as the share of visits that end in a sale. On a trillion rows, a quick sample would take about 1.1 milliseconds if bigger tables cost nothing extra, or 7.6 seconds if they slow it down as in our timings. The standard quantum method would take about 3.8 days. It could win where sampling is slow, mostly if table reads were free. | [experiments/kpi-sampling](experiments/kpi-sampling/README.md) |
-| When does UK data need to be protected against future quantum attacks? | *In progress* | `experiments/uk-quantum-safe/` |
+| When does UK data need to be protected against future quantum attacks? | **For records that must stay secret for decades, probably already.** Going by experts' average answers, there is at least an 81% chance that a code-breaking quantum computer arrives within 30 years of the start of 2027, and a 5% to 49% chance within 6. Many records must be kept longer than their official period suggests, because the clock starts later. Nobody knows the date. | [`experiments/uk-quantum-safe/`](experiments/uk-quantum-safe/README.md) |
 | Can a quantum optimiser choose better query plans than a real database? | **Not in our tests.** On five small queries, the quantum method QAOA never beat an ordinary database's own plan. Against picking at random, it was better with three tables, about the same with four and about half as good with five. Setting it up would also take longer than ordinary planning. Its success on bigger queries is unknown. | [experiments/query-optimiser](experiments/query-optimiser/README.md) |
 
 Every quantum time here is an estimate for a machine that does not exist yet. New to the words? See the
@@ -49,8 +49,8 @@ little data and very large savings in steps. We add worked examples that you can
 - **Estimated:** every quantum time, and every result for a trillion rows. A better method or machine could change these.
 - **Taken from others:** how long UK records are kept, and the experts' views.
 
-Reviews found mistakes in both directions, now fixed. We were too harsh when we first estimated 14 years to find one row
-([#38](https://github.com/ctsquire/quantum-reality-checks/pull/38)). We were too kind when we undercounted the work to
+Reviews found mistakes in both directions, now fixed. We were too harsh when we first estimated 14 years to find one row,
+not 8.2 days ([#38](https://github.com/ctsquire/quantum-reality-checks/pull/38)). We were too kind when we undercounted the work to
 find the smallest value ([#34](https://github.com/ctsquire/quantum-reality-checks/pull/34)) and to estimate a share
 ([#39](https://github.com/ctsquire/quantum-reality-checks/pull/39)). An independent check that re-runs everything is
 [still to come](https://github.com/ctsquire/quantum-reality-checks/issues/20).
