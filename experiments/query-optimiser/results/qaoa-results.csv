@@ -1,0 +1,76 @@
+query,tables,qubits,method,score,tuned_for,depth,chance_of_best_order,chance_of_valid_order,best_order_share_of_valid,samples_for_99_percent,best_of_10_is_best_order,best_of_10_finds_no_order,best_of_10_median_cost_ratio,chance_of_lowest_score,runs,runs_best_order,runs_valid_order,tens_with_best_order,tens_with_no_order,best_left_deep_cost,duckdb_plan_cost,qdk_version,simulator
+Q3,3,3,random yes/no choices,,,,0.125,0.375,0.333333,35,0.736924,0.00909495,1,0.125,,,,,,139028,139028,1.35.0,qdk.Context sparse state
+Q3,3,3,random valid order,,,,0.333333,1,0.333333,12,0.982658,0,1,0.333333,,,,,,139028,139028,1.35.0,qdk.Context sparse state
+Q3,3,3,QAOA,log,lowest average score,1,0.314231,0.739857,0.424718,13,0.976997,1.41945e-06,1,0.314231,1000,319,736,97,0,139028,139028,1.35.0,qdk.Context sparse state
+Q3,3,3,QAOA,log,lowest average score,2,0.467467,0.955949,0.489009,8,0.998166,2.75335e-14,1,0.467467,1000,462,955,99,0,139028,139028,1.35.0,qdk.Context sparse state
+Q3,3,3,QAOA,log,lowest average score,3,0.511602,0.996705,0.513293,7,0.999228,0,1,0.511602,1000,516,995,100,0,139028,139028,1.35.0,qdk.Context sparse state
+Q3,3,3,QAOA,log,lowest average score,4,0.513525,0.999267,0.513902,7,0.999258,0,1,0.513525,1000,509,1000,100,0,139028,139028,1.35.0,qdk.Context sparse state
+Q3,3,3,QAOA,log,lowest average score,5,0.54589,0.99977,0.546016,6,0.999627,0,1,0.54589,1000,555,1000,100,0,139028,139028,1.35.0,qdk.Context sparse state
+Q3,3,3,QAOA,c_out,lowest average score,1,0.261346,0.676279,0.386446,16,0.951648,1.26387e-05,1,0.261346,1000,271,690,97,0,139028,139028,1.35.0,qdk.Context sparse state
+Q3,3,3,QAOA,c_out,lowest average score,2,0.499956,0.999921,0.499996,7,0.999023,0,1,0.499956,1000,495,1000,100,0,139028,139028,1.35.0,qdk.Context sparse state
+Q3,3,3,QAOA,c_out,lowest average score,3,0.49998,0.999964,0.499999,7,0.999023,0,1,0.49998,1000,495,1000,100,0,139028,139028,1.35.0,qdk.Context sparse state
+Q3,3,3,QAOA,c_out,lowest average score,4,0.500002,1,0.500002,7,0.999023,0,1,0.500002,1000,495,1000,100,0,139028,139028,1.35.0,qdk.Context sparse state
+Q3,3,3,QAOA,c_out,lowest average score,5,0.500002,1,0.500002,7,0.999023,0,1,0.500002,1000,494,1000,100,0,139028,139028,1.35.0,qdk.Context sparse state
+Q3,3,3,QAOA,log,best order (needs the answer),1,0.38822,0.802927,0.483506,10,0.992656,8.83646e-08,1,0.38822,1000,392,807,98,0,139028,139028,1.35.0,qdk.Context sparse state
+Q3,3,3,QAOA,log,best order (needs the answer),2,0.497924,0.890996,0.55884,7,0.998982,2.36825e-10,1,0.497924,1000,486,902,100,0,139028,139028,1.35.0,qdk.Context sparse state
+Q3,3,3,QAOA,log,best order (needs the answer),3,0.573096,0.959228,0.597455,6,0.999799,1.26565e-14,1,0.573096,1000,577,960,100,0,139028,139028,1.35.0,qdk.Context sparse state
+Q3,3,3,QAOA,log,best order (needs the answer),4,0.660265,0.951847,0.693667,5,0.99998,6.70575e-14,1,0.660265,1000,662,954,100,0,139028,139028,1.35.0,qdk.Context sparse state
+Q3,3,3,QAOA,log,best order (needs the answer),5,0.749911,0.97074,0.772515,4,0.999999,4.44089e-16,1,0.749911,1000,742,966,100,0,139028,139028,1.35.0,qdk.Context sparse state
+Q11,3,3,random yes/no choices,,,,0.125,0.375,0.333333,35,0.736924,0.00909495,1,0.125,,,,,,36251,36251,1.35.0,qdk.Context sparse state
+Q11,3,3,random valid order,,,,0.333333,1,0.333333,12,0.982658,0,1,0.333333,,,,,,36251,36251,1.35.0,qdk.Context sparse state
+Q11,3,3,QAOA,log,lowest average score,1,0.250082,0.716057,0.349249,17,0.943748,3.40656e-06,1,0.250082,1000,257,733,94,0,36251,36251,1.35.0,qdk.Context sparse state
+Q11,3,3,QAOA,log,lowest average score,2,0.380005,0.957127,0.397027,10,0.991608,2.09832e-14,1,0.380005,1000,368,951,99,0,36251,36251,1.35.0,qdk.Context sparse state
+Q11,3,3,QAOA,log,lowest average score,3,0.780288,0.977239,0.798462,4,1,0,1,0.780288,1000,792,978,100,0,36251,36251,1.35.0,qdk.Context sparse state
+Q11,3,3,QAOA,log,lowest average score,4,0.910056,0.985377,0.92356,2,1,0,1,0.910056,1000,909,983,100,0,36251,36251,1.35.0,qdk.Context sparse state
+Q11,3,3,QAOA,log,lowest average score,5,0.942837,0.994868,0.947701,2,1,0,1,0.942837,1000,946,996,100,0,36251,36251,1.35.0,qdk.Context sparse state
+Q11,3,3,QAOA,c_out,lowest average score,1,0.490253,0.747239,0.656087,7,0.998815,1.06441e-06,1,0.490253,1000,495,758,100,0,36251,36251,1.35.0,qdk.Context sparse state
+Q11,3,3,QAOA,c_out,lowest average score,2,0.774884,0.782979,0.989662,4,1,2.31752e-07,1,0.774884,1000,790,802,100,0,36251,36251,1.35.0,qdk.Context sparse state
+Q11,3,3,QAOA,c_out,lowest average score,3,0.979266,0.988768,0.99039,2,1,0,1,0.979266,1000,967,984,100,0,36251,36251,1.35.0,qdk.Context sparse state
+Q11,3,3,QAOA,c_out,lowest average score,4,0.98326,0.995893,0.987315,2,1,0,1,0.98326,1000,975,995,100,0,36251,36251,1.35.0,qdk.Context sparse state
+Q11,3,3,QAOA,c_out,lowest average score,5,0.999201,0.999393,0.999808,1,1,0,1,0.999201,1000,1000,1000,100,0,36251,36251,1.35.0,qdk.Context sparse state
+Q11,3,3,QAOA,log,best order (needs the answer),1,0.391298,0.500199,0.782284,10,0.993017,0.000972682,1,0.391298,1000,403,518,99,1,36251,36251,1.35.0,qdk.Context sparse state
+Q11,3,3,QAOA,log,best order (needs the answer),2,0.718391,0.805654,0.891686,4,0.999997,7.68682e-08,1,0.718391,1000,728,814,100,0,36251,36251,1.35.0,qdk.Context sparse state
+Q11,3,3,QAOA,log,best order (needs the answer),3,0.80383,0.948474,0.847499,3,1,1.31894e-13,1,0.80383,1000,804,940,100,0,36251,36251,1.35.0,qdk.Context sparse state
+Q11,3,3,QAOA,log,best order (needs the answer),4,0.950604,0.954756,0.995651,2,1,3.59712e-14,1,0.950604,1000,941,951,100,0,36251,36251,1.35.0,qdk.Context sparse state
+Q11,3,3,QAOA,log,best order (needs the answer),5,0.997733,0.998304,0.999427,1,1,0,1,0.997733,1000,997,998,100,0,36251,36251,1.35.0,qdk.Context sparse state
+Q10,4,8,random yes/no choices,,,,0.00390625,0.046875,0.0833333,1177,0.038383,0.618726,no order,0.00390625,,,,,,837917,837917,1.35.0,qdk.Context sparse state
+Q10,4,8,random valid order,,,,0.0833333,1,0.0833333,53,0.581096,0,1,0.0833333,,,,,,837917,837917,1.35.0,qdk.Context sparse state
+Q10,4,8,QAOA,log,lowest average score,1,0.0204002,0.240371,0.0848696,224,0.186257,0.0639761,1.448,0.0204002,1000,13,243,13,5,837917,837917,1.35.0,qdk.Context sparse state
+Q10,4,8,QAOA,log,lowest average score,2,0.0446369,0.527736,0.0845819,101,0.36659,0.000551886,1.196,0.0446369,1000,44,537,36,0,837917,837917,1.35.0,qdk.Context sparse state
+Q10,4,8,QAOA,log,lowest average score,3,0.0575599,0.738412,0.0779509,78,0.447239,1.50028e-06,1.196,0.0575599,1000,61,737,53,0,837917,837917,1.35.0,qdk.Context sparse state
+Q10,4,8,QAOA,log,lowest average score,4,0.0623928,0.696728,0.0895511,72,0.474939,6.58147e-06,1.196,0.0623928,1000,50,679,43,0,837917,837917,1.35.0,qdk.Context sparse state
+Q10,4,8,QAOA,log,lowest average score,5,0.075647,0.84116,0.0899318,59,0.544615,1.02234e-08,1,0.075647,1000,69,836,57,0,837917,837917,1.35.0,qdk.Context sparse state
+Q10,4,8,QAOA,c_out,lowest average score,1,0.0211277,0.23677,0.0892332,216,0.192281,0.067074,1.448,0.0211277,1000,17,249,17,6,837917,837917,1.35.0,qdk.Context sparse state
+Q10,4,8,QAOA,c_out,lowest average score,2,0.0332718,0.350784,0.0948497,137,0.287075,0.0133012,1.335,0.0332718,1000,36,352,30,0,837917,837917,1.35.0,qdk.Context sparse state
+Q10,4,8,QAOA,c_out,lowest average score,3,0.0570146,0.569898,0.100043,79,0.444032,0.000216626,1.196,0.0570146,1000,48,552,38,0,837917,837917,1.35.0,qdk.Context sparse state
+Q10,4,8,QAOA,c_out,lowest average score,4,0.0673808,0.636006,0.105944,67,0.502213,4.08264e-05,1,0.0673808,1000,62,626,48,0,837917,837917,1.35.0,qdk.Context sparse state
+Q10,4,8,QAOA,c_out,lowest average score,5,0.0837398,0.796883,0.105084,53,0.58295,1.19524e-07,1,0.0837398,1000,73,793,53,0,837917,837917,1.35.0,qdk.Context sparse state
+Q10,4,8,QAOA,log,best order (needs the answer),1,0.0240495,0.284618,0.0844976,190,0.216069,0.0351058,1.335,0.0240495,1000,17,287,16,4,837917,837917,1.35.0,qdk.Context sparse state
+Q10,4,8,QAOA,log,best order (needs the answer),2,0.0506909,0.459836,0.110237,89,0.405603,0.00211472,1.196,0.0506909,1000,52,461,42,1,837917,837917,1.35.0,qdk.Context sparse state
+Q10,4,8,QAOA,log,best order (needs the answer),3,0.0602798,0.47807,0.12609,75,0.462986,0.00150011,1.196,0.0602798,1000,54,473,41,0,837917,837917,1.35.0,qdk.Context sparse state
+Q10,4,8,QAOA,log,best order (needs the answer),4,0.11723,0.608172,0.192759,37,0.712609,8.53011e-05,1,0.11723,1000,114,604,70,0,837917,837917,1.35.0,qdk.Context sparse state
+Q10,4,8,QAOA,log,best order (needs the answer),5,0.116792,0.630771,0.185158,38,0.711178,4.70927e-05,1,0.116792,1000,116,631,73,0,837917,837917,1.35.0,qdk.Context sparse state
+Q21,4,8,random yes/no choices,,,,0.00390625,0.046875,0.0833333,1177,0.038383,0.618726,no order,0.00390625,,,,,,81257,81257,1.35.0,qdk.Context sparse state
+Q21,4,8,random valid order,,,,0.0833333,1,0.0833333,53,0.581096,0,1,0.0833333,,,,,,81257,81257,1.35.0,qdk.Context sparse state
+Q21,4,8,QAOA,log,lowest average score,1,0.0205699,0.240476,0.0855383,222,0.187666,0.0638872,16.43,0.0205699,1000,14,244,14,5,81257,81257,1.35.0,qdk.Context sparse state
+Q21,4,8,QAOA,log,lowest average score,2,0.0450363,0.528664,0.0851889,100,0.369234,0.000541134,15.19,0.0450363,1000,46,539,37,0,81257,81257,1.35.0,qdk.Context sparse state
+Q21,4,8,QAOA,log,lowest average score,3,0.0521032,0.59977,0.0868721,87,0.414387,0.000105462,15.19,0.0521032,1000,52,592,43,0,81257,81257,1.35.0,qdk.Context sparse state
+Q21,4,8,QAOA,log,lowest average score,4,0.0634897,0.709662,0.0894647,71,0.48105,4.25633e-06,15.19,0.0634897,1000,58,705,48,0,81257,81257,1.35.0,qdk.Context sparse state
+Q21,4,8,QAOA,log,lowest average score,5,0.0755682,0.823936,0.091716,59,0.544227,2.86222e-08,1,0.0755682,1000,70,824,59,0,81257,81257,1.35.0,qdk.Context sparse state
+Q21,4,8,QAOA,c_out,lowest average score,1,0.0204058,0.233862,0.0872556,224,0.186304,0.0696739,16.43,0.0204058,1000,18,250,17,5,81257,81257,1.35.0,qdk.Context sparse state
+Q21,4,8,QAOA,c_out,lowest average score,2,0.0306784,0.352555,0.0870172,148,0.267717,0.0129428,15.77,0.0306784,1000,32,350,28,0,81257,81257,1.35.0,qdk.Context sparse state
+Q21,4,8,QAOA,c_out,lowest average score,3,0.0543076,0.601738,0.0902511,83,0.427864,0.000100389,15.19,0.0543076,1000,56,605,39,0,81257,81257,1.35.0,qdk.Context sparse state
+Q21,4,8,QAOA,c_out,lowest average score,4,0.0610447,0.670107,0.0910969,74,0.467341,1.52664e-05,15.19,0.0610447,1000,60,666,46,0,81257,81257,1.35.0,qdk.Context sparse state
+Q21,4,8,QAOA,c_out,lowest average score,5,0.0704532,0.806498,0.0873569,64,0.518371,7.35961e-08,1,0.0704532,1000,69,818,56,0,81257,81257,1.35.0,qdk.Context sparse state
+Q21,4,8,QAOA,log,best order (needs the answer),1,0.0262787,0.215262,0.122078,173,0.233792,0.0885622,15.77,0.0262787,1000,22,219,19,8,81257,81257,1.35.0,qdk.Context sparse state
+Q21,4,8,QAOA,log,best order (needs the answer),2,0.0723147,0.292877,0.246911,62,0.52793,0.0312571,1,0.0723147,1000,67,296,48,2,81257,81257,1.35.0,qdk.Context sparse state
+Q21,4,8,QAOA,log,best order (needs the answer),3,0.157845,0.465837,0.338841,27,0.820559,0.00189121,1,0.157845,1000,145,447,72,0,81257,81257,1.35.0,qdk.Context sparse state
+Q21,4,8,QAOA,log,best order (needs the answer),4,0.227461,0.548688,0.414554,18,0.924281,0.000350564,1,0.227461,1000,238,554,93,0,81257,81257,1.35.0,qdk.Context sparse state
+Q21,4,8,QAOA,log,best order (needs the answer),5,0.312678,0.605184,0.516667,13,0.976471,9.2035e-05,1,0.312678,1000,309,611,98,0,81257,81257,1.35.0,qdk.Context sparse state
+Q2,5,15,random yes/no choices,,,,3.05176e-05,0.00183105,0.0166667,150900,0.000305134,0.98184,no order,3.05176e-05,,,,,,59113,29913,1.35.0,qdk.Context sparse state
+Q2,5,15,random valid order,,,,0.0166667,1,0.0166667,275,0.154706,0,2.396,0.0166667,,,,,,59113,29913,1.35.0,qdk.Context sparse state
+Q2,5,15,QAOA,log,lowest average score,1,0.000660137,0.0392141,0.0168342,6974,0.00658179,0.670295,no order,0.000669365,200,0,7,0,14,59113,29913,1.35.0,qdk.Context sparse state
+Q2,5,15,QAOA,log,lowest average score,2,0.00155394,0.0919958,0.0168914,2962,0.0154312,0.380959,356.7,0.00160299,200,0,12,0,12,59113,29913,1.35.0,qdk.Context sparse state
+Q2,5,15,QAOA,log,lowest average score,3,0.00349235,0.205475,0.0169965,1317,0.0343797,0.100248,16.51,0.00344959,200,0,43,0,2,59113,29913,1.35.0,qdk.Context sparse state
+Q2,5,15,QAOA,log,lowest average score,4,0.00575725,0.332716,0.0173038,798,0.0561036,0.0175029,4.276,0.00601857,200,1,59,1,2,59113,29913,1.35.0,qdk.Context sparse state
+Q2,5,15,QAOA,log,lowest average score,5,0.00827388,0.470743,0.0175762,555,0.0797253,0.0017245,3.158,0.00873308,200,1,94,1,0,59113,29913,1.35.0,qdk.Context sparse state
