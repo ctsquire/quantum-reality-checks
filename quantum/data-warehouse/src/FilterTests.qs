@@ -69,6 +69,56 @@ namespace RealityChecks.DataWarehouse.Tests {
         }
     }
 
+    /// The block oracle must flip the sign of exactly the blocks that hold a match. As above, a wrong or
+    /// missing sign, or a helper qubit left dirty, stops the last step returning to |0…0⟩.
+    /// The tables put no match, one or several in a block, with matches in every position.
+    @Test()
+    operation BlockOracleFlipsExactlyTheMatchingBlocks() : Unit {
+        let several = [3, 3, 7, 0, 1, 4, 6, 4, 0, 0, 1, 2, 7, 7, 7, 7];
+        let single = [0, 1, 2, 7, 3, 2, 1, 0, 6, 0, 3, 3, 1, 1, 1, 1];
+        for (table, below, oneMatch, blockBits, blocks) in [
+            (several, false, false, 1, [1, 2, 3, 6, 7]),
+            (several, false, false, 2, [0, 1, 3]),
+            (several, false, false, 3, [0, 1]),
+            (several, true, false, 2, [0, 1, 2]),
+            (single, false, false, 1, [1, 4]),
+            (single, false, true, 1, [1, 4]),
+            (single, false, true, 2, [0, 2]),
+            (single, false, true, 3, [0, 1])
+        ] {
+            let mark = MarkMatchingBlocks(table, blockBits, 3, 3, below, oneMatch, _, _);
+            use address = Qubit[4 - blockBits];
+            PrepareUniformSuperposition(address);
+            FlipGoodSign(mark, address);
+            FlipListedRows(blocks, address);
+            Adjoint PrepareUniformSuperposition(address);
+            Fact(CheckAllZero(address), $"Wrong blocks of 2^{blockBits} flipped, oneMatch = {oneMatch}.");
+        }
+    }
+
+    /// Why the cheaper oracle needs at most one match in a block: two flips of the flag cancel.
+    @Test()
+    operation TwoMatchesInOneBlockCancelInTheOneMatchOracle() : Unit {
+        for (oneMatch, expected) in [(true, Zero), (false, One)] {
+            use address = Qubit[1];
+            use flag = Qubit();
+            MarkMatchingBlocks([6, 0, 7, 1, 0, 0, 0, 0], 2, 3, 4, false, oneMatch, address, flag);
+            Fact(MResetZ(flag) == expected, $"Unexpected flag with oneMatch = {oneMatch}.");
+        }
+    }
+
+    /// One matching block in four is found with certainty after one Grover step.
+    @Test()
+    operation OneStepFindsOneBlockInFour() : Unit {
+        for row in 0..7 {
+            let table = Std.Arrays.MappedOverRange(index -> if index == row { 6 } else { 2 }, 0..7);
+            for oneMatch in [true, false] {
+                let block = SearchBlocksOnce(table, 1, 3, 4, false, oneMatch, 1);
+                Fact(block == row / 2, $"Missed the block holding row {row}.");
+            }
+        }
+    }
+
     /// Applying the oracle twice must restore the flag and leave no trace of the table.
     @Test()
     operation OracleTwiceLeavesEverythingClean() : Unit {

@@ -10,7 +10,7 @@ https://arxiv.org/abs/quant-ph/9605034.
 from __future__ import annotations
 
 import math
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from random import Random
 
@@ -28,13 +28,15 @@ class SearchResult:
     row: int | None
     #: Each Grover step calls the oracle once, which reads the table and then clears the read.
     oracle_calls: int
-    #: Times the circuit was run. Each run ends with one ordinary look at the measured row.
+    #: Times the circuit was run. Each run ends with an ordinary look at the row or block measured.
     attempts: int
+    #: Rows in each ordinary look: 1, unless the search was over blocks.
+    block_rows: int = 1
 
     @property
     def total_checks(self) -> int:
         """Every time the filter was applied, by the oracle or by an ordinary look at a row."""
-        return self.oracle_calls + self.attempts
+        return self.oracle_calls + self.attempts * self.block_rows
 
 
 def attempts_needed(rows: int, miss_chance: float) -> int:
@@ -82,24 +84,52 @@ def find_match(
     *,
     below: bool = False,
     miss_chance: float = 0.01,
+    block_rows: int = 1,
 ) -> SearchResult:
     """Return one row whose value is above ``bound`` (or below it), chosen by Grover search.
 
     ``row=None`` means no match was found. If a match exists, that happens with probability at most
     ``miss_chance``. Values are unsigned. Load ``quantum/data-warehouse`` into ``context``.
+
+    With ``block_rows`` above 1 (a power of two), the search is over blocks of rows. Each step
+    filters a whole block at once, so there are fewer places to search and fewer steps to take. The
+    block measured is then read through in the ordinary way.
     """
     # The bound itself never passes either filter.
     values, width = padded_table(table, bound)
-    search_once = context.code.RealityChecks.DataWarehouse.SearchOnce
-    largest_limit = math.sqrt(len(values))
+    search_once = block_search(context, values, width, bound, below, block_rows)
+    places = len(values) // block_rows
+    largest_limit = math.sqrt(places)
     limit = 1.0
     oracle_calls = attempts = 0
-    for _ in range(attempts_needed(len(values), miss_chance)):
+    for _ in range(attempts_needed(places, miss_chance)):
         steps = random.randrange(math.ceil(limit))
-        row = int(search_once(values, width, bound, below, steps))
+        block = search_once(steps)
         oracle_calls += steps
         attempts += 1
-        if values[row] < bound if below else values[row] > bound:
-            return SearchResult(row, oracle_calls, attempts)
+        for row in range(block * block_rows, (block + 1) * block_rows):
+            if values[row] < bound if below else values[row] > bound:
+                return SearchResult(row, oracle_calls, attempts, block_rows)
         limit = min(GROWTH * limit, largest_limit)
-    return SearchResult(None, oracle_calls, attempts)
+    return SearchResult(None, oracle_calls, attempts, block_rows)
+
+
+def block_search(
+    context: Context,
+    values: Sequence[int],
+    width: int,
+    bound: int,
+    below: bool,
+    block_rows: int,
+) -> Callable[[int], int]:
+    """A function that runs the circuit once with some number of steps and measures a block.
+
+    Several rows in a block may match. ``values`` must already fill a power of two.
+    """
+    if block_rows < 1 or block_rows & (block_rows - 1) or 2 * block_rows > len(values):
+        raise ValueError("Blocks must hold a power of two rows, and there must be at least two.")
+    code = context.code.RealityChecks.DataWarehouse
+    if block_rows == 1:
+        return lambda steps: int(code.SearchOnce(values, width, bound, below, steps))
+    bits = block_rows.bit_length() - 1
+    return lambda steps: int(code.SearchBlocksOnce(values, bits, width, bound, below, False, steps))

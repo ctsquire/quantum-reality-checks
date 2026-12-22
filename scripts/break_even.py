@@ -8,12 +8,13 @@ and the COUNT schedule use fixed seeds, so results repeat exactly.
 from __future__ import annotations
 
 import math
-from collections.abc import Callable, Iterable, Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
+from functools import cache
 from itertools import product
 from pathlib import Path
 from random import Random
-from typing import Any
+from typing import Any, NamedTuple
 
 from count_estimation import measure_work, whole_run
 from matplotlib.figure import Figure
@@ -30,7 +31,8 @@ from reality_checks.data_warehouse.break_even import (
     reliability_needed,
     rows_within,
     sample_or_count,
-    speed_up_needed,
+    speed_up_to_draw_level,
+    speed_up_to_stay_ahead,
     time_at,
     unknown_match_steps,
 )
@@ -51,6 +53,7 @@ from reality_checks.shared.resource_estimates import (
     LogicalCost,
     break_even,
     estimate,
+    fit_block_costs,
     fit_costs,
     fit_swap_costs,
     improved,
@@ -60,19 +63,24 @@ TIMINGS = RESULTS / "classical-timings.csv"
 CURVES = RESULTS / "break-even-estimates.csv"
 TABLE = RESULTS / "break-even.csv"
 SENSITIVITY = RESULTS / "break-even-sensitivity.csv"
+FAR = RESULTS / "break-even-extrapolated.csv"
 CURVES_CHART = RESULTS / "break-even-curves.png"
 TABLE_CHART = RESULTS / "break-even-gap.png"
 SENSITIVITY_CHART = SENSITIVITY.with_suffix(".png")
 
 FITTED_BITS = range(10, 15)  # tables with real reads that are counted directly
 FITTED_SWAP_BITS = (3, 4, 5)
+FITTED_BLOCK_BITS = (6, 7)
 SIZES = [2**bits for bits in range(10, 61, 2)]  # a thousand rows to a million trillion
+#: Far past any real table, to see whether lines that are closing on each other would ever meet.
+FAR_SIZES = [2**bits for bits in range(62, 121, 2)]
+ALL_SIZES = [*SIZES, *FAR_SIZES]
 CURVE_SIZES = [size for size in SIZES if size <= TRILLION]
-LOADINGS = ("row by row", "select-swap", "free")
+BLOCKS = "block search"
+LOADINGS = ("row by row", "select-swap", BLOCKS, "free")
 
 HOUR = 3600
 DEADLINES = {"working day": 8 * HOUR, "week": 7 * 24 * HOUR, "month": 30 * 24 * HOUR}
-DEADLINE_SIZES = [size for size in SIZES if 2**44 <= size <= 2**54]  # tables DuckDB scans by then
 #: The last is close to never. Only whole powers of ten are tried, because the estimator can take
 #: minutes or more over T gates whose error rate is a few in a hundred.
 MORE_RELIABLE = (1, 10, 100, 1000, 10**4, 10**6, 10**15)
@@ -82,28 +90,57 @@ DIGITS = 5
 # --- What one step costs --------------------------------------------------------------------------
 
 
-@dataclass(frozen=True)
-class Read:
+class Filter(NamedTuple):
+    """What a step has to mark. Only a search over blocks needs to know how many rows may match."""
+
+    below: bool  # for MIN, whose filter is "less than"
+    one_match: bool  # at most one row matches, so no block can hold two
+
+
+ONE, ANY, BELOW = Filter(False, True), Filter(False, False), Filter(True, False)
+
+
+class Read(NamedTuple):
     """One Grover step at one table size, with one way of reading."""
 
     step: LogicalCost
-    step_below: LogicalCost  # for MIN, whose filter is "less than"
-    swap_bits: int | None = None  # the block holds 2^swap_bits rows
+    places: int  # what the search chooses between: rows, or blocks of rows
+    block_rows: int | None = None
 
-    @classmethod
-    def of(cls, costs: Iterable[LogicalCost], swap_bits: int | None = None) -> Read:
-        """Put costs listed in the order of ``UNITS`` in their places."""
-        step, step_below = costs
-        return cls(step, step_below, swap_bits)
+    @property
+    def depth(self) -> float:
+        """How long a whole search takes, up to a constant: its steps grow as √places."""
+        return time_steps(self.step) * math.sqrt(self.places)
+
+
+#: Ways to do a step, by way of reading, filter and rows. The quickest is used on each hardware.
+Reads = Mapping[str, Mapping[Filter, Mapping[int, Sequence[Read]]]]
+
+
+def random_table(bits: int) -> list[int]:
+    """2^bits random values. The first uses every bit, so the lookup cannot be simplified."""
+    random = Random(bits)
+    return [2**VALUE_BITS - 1] + [random.randrange(2**VALUE_BITS) for _ in range(2**bits - 1)]
 
 
 def swap_cost(context: Context, bits: int, swap_bits: int, below: bool = False) -> LogicalCost:
     """Count one Grover step with a select-swap read of a table of 2^bits random 32-bit values."""
-    random = Random(bits)
-    table = [2**VALUE_BITS - 1] + [random.randrange(2**VALUE_BITS) for _ in range(2**bits - 1)]
     operation = context.code.RealityChecks.DataWarehouse.EstimateSwapFilter
     return LogicalCost.from_counts(
-        context.logical_counts(operation, table, swap_bits, VALUE_BITS, ESTIMATE_BOUND, below, True)
+        context.logical_counts(
+            operation, random_table(bits), swap_bits, VALUE_BITS, ESTIMATE_BOUND, below, True
+        )
+    )
+
+
+def block_cost(context: Context, bits: int, block_bits: int, marks: Filter) -> LogicalCost:
+    """Count one Grover step that filters a whole block of 2^block_bits rows at once."""
+    operation = context.code.RealityChecks.DataWarehouse.EstimateBlockFilter
+    table = random_table(bits)
+    return LogicalCost.from_counts(
+        context.logical_counts(
+            operation, table, block_bits, VALUE_BITS, ESTIMATE_BOUND, marks.below, marks.one_match
+        )
     )
 
 
@@ -112,36 +149,82 @@ def time_steps(cost: LogicalCost) -> int:
     return 3 * cost.ccz_gates + cost.measurements
 
 
-UNITS = (False, True)  # is the filter "less than"? MIN's is
+def read_by_row(context: Context, marks: Filter) -> dict[int, list[Read]]:
+    """The QDK's standard read, by fitted growth."""
+    model = fit_costs(
+        {2**b: filter_cost(context, b, False, True, marks.below) for b in FITTED_BITS}
+    )
+    return {rows: [Read(model.predict(rows), rows)] for rows in ALL_SIZES}
 
 
-def reads(context: Context) -> dict[str, dict[int, Read]]:
-    """Cost each way of reading at every size: by fitted growth, or directly when reads are free."""
-    by_row = [
-        fit_costs({2**b: filter_cost(context, b, False, True, unit) for b in FITTED_BITS})
-        for unit in UNITS
-    ]
-    by_swap = [
-        fit_swap_costs(
-            {
-                (2**b, k): swap_cost(context, b, k, unit)
-                for b in FITTED_BITS
-                for k in FITTED_SWAP_BITS
-            }
-        )
-        for unit in UNITS
-    ]
-    found: dict[str, dict[int, Read]] = {loading: {} for loading in LOADINGS}
-    for rows in SIZES:
+def read_by_swap(context: Context, marks: Filter) -> dict[int, list[Read]]:
+    """The select-swap read with its quickest block size, by fitted growth."""
+    model = fit_swap_costs(
+        {
+            (2**b, k): swap_cost(context, b, k, marks.below)
+            for b, k in product(FITTED_BITS, FITTED_SWAP_BITS)
+        }
+    )
+    return {
+        rows: [
+            min(
+                (Read(model.predict(rows, k), rows, 2**k) for k in range(3, rows.bit_length())),
+                key=lambda read: (read.depth, read.step.qubits),
+            )
+        ]
+        for rows in ALL_SIZES
+    }
+
+
+def read_blocks(context: Context, marks: Filter) -> dict[int, list[Read]]:
+    """A search over blocks. The best block size, and half that, which needs half the qubits.
+
+    The smaller one can be quicker, if it needs lighter error correction. Tables no bigger than
+    those in the fit are counted directly.
+    """
+    model = fit_block_costs(
+        {
+            (2**b, k): block_cost(context, b, k, marks)
+            for b, k in product(FITTED_BITS, FITTED_BLOCK_BITS)
+        },
+        VALUE_BITS,
+    )
+    found = {}
+    for rows in ALL_SIZES:
         bits = rows.bit_length() - 1
-        found["row by row"][rows] = Read.of(model.predict(rows) for model in by_row)
-        # Smallest number of time steps, then fewest qubits.
-        options = range(3, bits + 1)
-        best = min(options, key=lambda k: (time_steps(by_swap[0].predict(rows, k)), k))
-        found["select-swap"][rows] = Read.of((m.predict(rows, best) for m in by_swap), best)
-        found["free"][rows] = Read.of(
-            filter_cost(context, bits, True, True, unit) for unit in UNITS
-        )
+        options = {
+            k: Read(model.predict(rows, k), rows >> k, 2**k) for k in range(1, bits - 1)
+        }  # at least four blocks
+        best = min(options, key=lambda k: (options[k].depth, k))
+        chosen = [k for k in (best - 1, best) if k in options]
+        found[rows] = [
+            Read(block_cost(context, bits, k, marks), rows >> k, 2**k)
+            if bits <= max(FITTED_BITS)
+            else options[k]
+            for k in chosen
+        ]
+    return found
+
+
+def read_free(context: Context, marks: Filter) -> dict[int, list[Read]]:
+    """Free reads, counted directly at every size."""
+    return {
+        rows: [Read(filter_cost(context, rows.bit_length() - 1, True, True, marks.below), rows)]
+        for rows in ALL_SIZES
+    }
+
+
+def reads(context: Context) -> Reads:
+    """Cost each way of reading at every size, for each filter."""
+    found: dict[str, dict[Filter, dict[int, list[Read]]]] = {}
+    for loading, cost in (
+        ("row by row", read_by_row),
+        ("select-swap", read_by_swap),
+        ("free", read_free),
+    ):
+        above = cost(context, ANY)
+        found[loading] = {ONE: above, ANY: above, BELOW: cost(context, BELOW)}
+    found[BLOCKS] = {marks: read_blocks(context, marks) for marks in (ONE, ANY, BELOW)}
     return found
 
 
@@ -152,15 +235,25 @@ BEST_CASE = "WHERE, 1 match, number known"
 REALISTIC = "WHERE, 1 match, number unknown"
 NO_MATCH = "WHERE, no match"
 
+_estimated = cache(estimate)
+
+
+def estimated(rows: int, cost: LogicalCost, profile: HardwareProfile) -> Estimate:
+    """Reuse estimates on published hardware, which the table and the sensitivity share."""
+    return estimate(rows, cost, profile) if profile.changes else _estimated(rows, cost, profile)
+
 
 @dataclass(frozen=True)
 class Run:
-    """The Grover steps in one run of a query, which may be split over many separate circuits."""
+    """The Grover steps in one run of a query, which may be split over many separate circuits.
+
+    The steps depend on the number of places searched, which are rows or blocks of rows.
+    """
 
     steps: Callable[[int], int]
     #: The most steps in any one circuit.
     longest_circuit: Callable[[int], int]
-    below: bool = False
+    marks: Filter
     #: Whether only each circuit must stay within the error budget, instead of the whole run.
     sized_per_circuit: bool = False
 
@@ -173,12 +266,18 @@ class Run:
         longest one, as in ``scripts/count_estimation.py``. The other queries are held to the
         stricter rule that nothing in the whole run fails.
         """
-        step = read.step_below if self.below else read.step
-        run = step.repeated(self.steps(rows))
+        run = read.step.repeated(self.steps(read.places))
         if not (self.sized_per_circuit if per_circuit is None else per_circuit):
-            return estimate(rows, run, profile)
-        circuit = step.repeated(self.longest_circuit(rows))
-        return whole_run(estimate(rows, circuit, profile), circuit, run)
+            return estimated(rows, run, profile)
+        circuit = read.step.repeated(self.longest_circuit(read.places))
+        return whole_run(estimated(rows, circuit, profile), circuit, run)
+
+    def quickest(
+        self, rows: int, options: Sequence[Read], profile: HardwareProfile
+    ) -> tuple[Estimate, Read]:
+        """The quickest of several ways to do the same run, or the smallest machine if level."""
+        tried = [(self.estimate(rows, read, profile), read) for read in options]
+        return min(tried, key=lambda pair: (pair[0].runtime_seconds, pair[0].physical_qubits))
 
     def cost_of_strictness(self, rows: int, read: Read, profile: HardwareProfile) -> float:
         """How many times longer a run takes if nothing in it may fail, not just no one circuit."""
@@ -186,26 +285,28 @@ class Run:
         return strict.runtime_seconds / loose.runtime_seconds
 
 
+@cache
 def runs() -> dict[str, Run]:
     """One complete run of each query."""
 
     def counting(precision: float) -> Run:
         work = measure_work(precision)
         return Run(
-            lambda rows: work.grover_steps,
-            lambda rows: work.longest_shot_steps,
+            lambda places: work.grover_steps,
+            lambda places: work.longest_shot_steps,
+            ANY,
             sized_per_circuit=True,
         )
 
-    def one_search(rows: int) -> int:
+    def one_search(places: int) -> int:
         """The limit on the steps in one attempt of a search that does not know the matches."""
-        return math.ceil(math.sqrt(rows))
+        return math.ceil(math.sqrt(places))
 
     return {
-        BEST_CASE: Run(known_match_steps, known_match_steps),
-        REALISTIC: Run(lambda rows: unknown_match_steps(rows, 1), one_search),
-        NO_MATCH: Run(lambda rows: unknown_match_steps(rows, 0), one_search),
-        "MIN": Run(minimum_steps, one_search, below=True),
+        BEST_CASE: Run(known_match_steps, known_match_steps, ONE),
+        REALISTIC: Run(lambda places: unknown_match_steps(places, 1), one_search, ANY),
+        NO_MATCH: Run(lambda places: unknown_match_steps(places, 0), one_search, ANY),
+        "MIN": Run(minimum_steps, one_search, BELOW),
         "COUNT within 1%": counting(0.01),
         "COUNT within 0.1%": counting(0.001),
     }
@@ -219,7 +320,7 @@ class Curve:
     loading: str
     profile: HardwareProfile
     estimates: Sequence[Estimate]
-    swap_bits: Sequence[int | None]
+    reads: Sequence[Read]
     #: See ``Run.cost_of_strictness``. At 2^40 rows.
     strictness: float
 
@@ -228,22 +329,36 @@ class Curve:
         return [one.runtime_seconds for one in self.estimates]
 
 
-def curves(work: Mapping[str, Mapping[int, Read]]) -> list[Curve]:
-    """Estimate every whole run, accepting 1 failure in 1,000."""
-    found = []
-    for (query, run), loading, profile in product(runs().items(), LOADINGS, PROFILES):
-        at = work[loading]
-        found.append(
-            Curve(
-                query,
-                loading,
-                profile,
-                [run.estimate(rows, at[rows], profile) for rows in SIZES],
-                [at[rows].swap_bits for rows in SIZES],
-                run.cost_of_strictness(TRILLION, at[TRILLION], profile),
-            )
-        )
-    return found
+def curve(
+    work: Reads, query: str, loading: str, profile: HardwareProfile, sizes: Sequence[int]
+) -> Curve:
+    """Estimate one query's whole runs, accepting 1 failure in 1,000."""
+    run = runs()[query]
+    options = work[loading][run.marks]
+    chosen = [run.quickest(rows, options[rows], profile) for rows in sizes]
+    trillion = run.quickest(TRILLION, options[TRILLION], profile)[1]
+    return Curve(
+        query,
+        loading,
+        profile,
+        [one for one, _ in chosen],
+        [read for _, read in chosen],
+        run.cost_of_strictness(TRILLION, trillion, profile),
+    )
+
+
+def can_run(query: str, loading: str) -> bool:
+    """COUNT cannot search over blocks: it needs the share of rows that match, not of blocks."""
+    return loading != BLOCKS or "COUNT" not in query
+
+
+def curves(work: Reads) -> list[Curve]:
+    """Every query, way of reading and kind of hardware."""
+    return [
+        curve(work, query, loading, profile, SIZES)
+        for query, loading, profile in product(runs(), LOADINGS, PROFILES)
+        if can_run(query, loading)
+    ]
 
 
 # --- Comparing with DuckDB ------------------------------------------------------------------------
@@ -297,11 +412,11 @@ def curve_records(found: Sequence[Curve]) -> list[dict[str, Any]]:
             "code_distance": one.code_distance,
             "logical_qubits": one.logical_qubits,
             "physical_qubits": one.physical_qubits,
-            "swap_block_rows": "" if swap_bits is None else 2**swap_bits,
+            "block_rows": read.block_rows or "",
             "qdk_version": one.qdk_version,
         }
         for curve in found
-        for one, swap_bits in zip(curve.estimates, curve.swap_bits, strict=True)
+        for one, read in zip(curve.estimates, curve.reads, strict=True)
         if one.rows in CURVE_SIZES
     ]
 
@@ -348,9 +463,7 @@ QUTE_SECONDS, QUTE_ROWS = 219, 2**30
 PHYSICAL_OPERATION_SECONDS = 50e-9  # the QDK's fast gates
 
 
-def table_records(
-    found: Sequence[Curve], work: Mapping[str, Mapping[int, Read]]
-) -> list[dict[str, Any]]:
+def table_records(found: Sequence[Curve], work: Reads) -> list[dict[str, Any]]:
     """The break-even table, then two lines that help to compare with Qute's published result."""
     rivals = classical()
     records = [
@@ -361,7 +474,7 @@ def table_records(
         if curve.query == query
     ]
     bare = [
-        time_steps(work["free"][rows].step.repeated(known_match_steps(rows)))
+        time_steps(work["free"][ONE][rows][0].step.repeated(known_match_steps(rows)))
         * PHYSICAL_OPERATION_SECONDS
         for rows in SIZES
     ]
@@ -393,60 +506,113 @@ def check_that_time_scales(loading: str, profile: HardwareProfile, run: LogicalC
             raise ArithmeticError(f"{loading} on {profile.name} does not scale at {faster}×.")
 
 
-def sensitivity_records(work: Mapping[str, Mapping[int, Read]]) -> list[dict[str, Any]]:
+def sensitivity_records(work: Reads) -> list[dict[str, Any]]:
     """What the best case for quantum needs, by deadline, read, hardware and error rate."""
-    scan = Scan.of([timing for timing in evenly_spread() if timing.query == "first match"])
+    scan = classical()[BEST_CASE, "scan"]
+    assert isinstance(scan, Scan)
+    run = runs()[BEST_CASE]
     records = []
     for loading, profile in product(LOADINGS, PROFILES):
-        jobs = {
-            rows: work[loading][rows].step.repeated(known_match_steps(rows))
-            for rows in DEADLINE_SIZES
-        }
-        check_that_time_scales(loading, profile, jobs[2**50])
+        options = work[loading][ONE]
+        big = options[2**50][0]
+        check_that_time_scales(loading, profile, big.step.repeated(run.steps(big.places)))
         times = {
             factor: [
-                estimate(rows, job, improved(profile, more_reliable=factor)).runtime_seconds
-                for rows, job in jobs.items()
+                run.quickest(
+                    rows,
+                    options[rows],
+                    improved(profile, more_reliable=factor) if factor > 1 else profile,
+                )[0].runtime_seconds
+                for rows in SIZES
             ]
             for factor in MORE_RELIABLE
         }
         for name, deadline in DEADLINES.items():
-            table = rows_within(scan.fast, deadline)
-            on_that_table = {f: time_at(table, DEADLINE_SIZES, t) for f, t in times.items()}
-            records += [
+            lasting = {
+                factor: speed_up_to_stay_ahead(deadline, scan.fast, SIZES, seconds)
+                for factor, seconds in times.items()
+            }
+            for factor, seconds in times.items():
+                level, level_rows = speed_up_to_draw_level(deadline, scan.fast, SIZES, seconds)
+                records.append(
+                    {
+                        "query": BEST_CASE,
+                        "loading": loading,
+                        "profile": profile.name,
+                        "deadline": name,
+                        "deadline_seconds": deadline,
+                        "largest_table_rows": rounded(rows_within(scan.fast, deadline)),
+                        "times_more_reliable": factor,
+                        "speed_up_to_draw_level": rounded(level),
+                        "rows_where_level": rounded(level_rows),
+                        "speed_up_to_stay_ahead": rounded(lasting[factor]),
+                        "speed_up_to_stay_ahead_slow_runner": rounded(
+                            speed_up_to_stay_ahead(deadline, scan.slow, SIZES, seconds)
+                        ),
+                        "reliability_enough_alone": reliability_needed(lasting) or "",
+                        "growth_power": rounded(growth_power(SIZES[-11:], seconds[-11:])),
+                        "qdk_version": QDK_VERSION,
+                        "estimator_api": ESTIMATOR_API,
+                    }
+                )
+    return records
+
+
+# --- Would the lines ever meet? -------------------------------------------------------------------
+
+
+def far_records(work: Reads) -> list[dict[str, Any]]:
+    """Follow the block search past 2^60 rows until it meets DuckDB's line, if it does.
+
+    This only extends formulas. No table is this big and no scan could run this long. It stops
+    where the machine needs more physical qubits than the estimator can count, about 2^64.
+    """
+    records = []
+    scans = classical()
+    for query, profile in product((BEST_CASE, "MIN"), PROFILES):
+        run, options, scan = runs()[query], work[BLOCKS][runs()[query].marks], scans[query, "scan"]
+        line: list[Estimate] = []
+        for rows in ALL_SIZES:
+            try:
+                line.append(run.quickest(rows, options[rows], profile)[0])
+            except OverflowError:
+                break
+            if rows > SIZES[-1] and line[-1].runtime_seconds < scan.fast.seconds(rows):
+                break
+        sizes = ALL_SIZES[: len(line)]
+        seconds = [one.runtime_seconds for one in line]
+        qubits = [float(one.physical_qubits) for one in line]
+        for machine, speed in (("fast", scan.fast), ("slow", scan.slow)):
+            meet = break_even(sizes, seconds, [speed.seconds(rows) for rows in sizes])
+            records.append(
                 {
-                    "query": BEST_CASE,
-                    "loading": loading,
+                    "query": query,
+                    "loading": BLOCKS,
                     "profile": profile.name,
-                    "deadline": name,
-                    "deadline_seconds": deadline,
-                    "table_rows": rounded(table),
-                    "times_more_reliable": factor,
-                    "quantum_seconds": rounded(on_that_table[factor]),
-                    "speed_up_needed": rounded(
-                        speed_up_needed(deadline, scan.fast, DEADLINE_SIZES, seconds)
+                    "duckdb_machine": machine,
+                    "extrapolated_break_even_rows": rounded(meet),
+                    "seconds": rounded(meet and time_at(meet, sizes, seconds)),
+                    "physical_qubits": rounded(meet and time_at(meet, sizes, qubits)),
+                    "times_slower_at_2^60": rounded(
+                        seconds[len(SIZES) - 1] / speed.seconds(SIZES[-1])
                     ),
-                    "speed_up_needed_slow_runner": rounded(
-                        speed_up_needed(deadline, scan.slow, DEADLINE_SIZES, seconds)
-                    ),
-                    "reliability_enough_alone": reliability_needed(on_that_table, deadline) or "",
-                    "growth_power": rounded(growth_power(DEADLINE_SIZES, seconds)),
+                    "largest_rows_checked": sizes[-1],
                     "qdk_version": QDK_VERSION,
                     "estimator_api": ESTIMATOR_API,
                 }
-                for factor, seconds in times.items()
-            ]
+            )
     return records
 
 
 def build() -> dict[Path, list[dict[str, Any]]]:
-    """Everything that goes in the three results files."""
+    """Everything that goes in the four results files."""
     work = reads(Context(project_root=str(ROOT / "quantum/data-warehouse")))
     found = curves(work)
     return {
         CURVES: curve_records(found),
         TABLE: table_records(found, work),
         SENSITIVITY: sensitivity_records(work),
+        FAR: far_records(work),
     }
 
 
@@ -459,11 +625,13 @@ SHOWN = (
     "qubit_maj_ns_e6/floquet_code",
 )
 TYPICAL = "qubit_gate_ns_e4/surface_code"
-PANELS = {
+NAMES = {
     "free": "If reading the table were free",
+    BLOCKS: "Real reads, block search",
     "select-swap": "Real reads, select-swap",
     "row by row": "Real reads, row by row",
 }
+PANELS = ("free", BLOCKS, "select-swap")
 
 
 def draw_curves(records: Sequence[Mapping[str, Any]]) -> None:
@@ -473,7 +641,7 @@ def draw_curves(records: Sequence[Mapping[str, Any]]) -> None:
     figure = Figure(figsize=(12, 5.4), layout="constrained")
     figure.get_layout_engine().set(wspace=0.08)  # type: ignore[union-attr, call-arg]
     panels = figure.subplots(1, 3, sharey=True)
-    for axes, (loading, title) in zip(panels, PANELS.items(), strict=True):
+    for axes, loading in zip(panels, PANELS, strict=True):
         lines = {
             labels[name]: [
                 float(r["quantum_seconds"])
@@ -490,7 +658,7 @@ def draw_curves(records: Sequence[Mapping[str, Any]]) -> None:
             "DuckDB on 4 cores, measured up to 100 million rows",
             [scan.slow.seconds(rows) for rows in CURVE_SIZES],
         )
-        axes.set_title(title)
+        axes.set_title(NAMES[loading])
         axes.tick_params(axis="x", labelsize=8)
     for axes in panels[1:]:
         axes.set_ylabel("")
@@ -508,21 +676,21 @@ def draw_gap(records: Sequence[Mapping[str, Any]]) -> None:
     wording = {"exact count": "\nagainst counting", "scan": ""}
     figure = Figure(figsize=(10, 5.2), layout="constrained")
     axes = figure.subplots()
-    for index, loading in enumerate(PANELS):
+    for index, loading in enumerate(NAMES):
         found = {
             (r["query"], r["ordinary_method"]): float(r[gap])
             for r in rows
             if r["loading"] == loading
         }
         axes.plot(
-            [found[name] for name in names],
-            range(len(names)),
+            [found[name] for name in names if name in found],
+            [place for place, name in enumerate(names) if name in found],
             linestyle="none",
             marker=MARKERS[index],
             color=COLOURS[index],
             markeredgecolor=CLASSICAL,
             markersize=9,
-            label=PANELS[loading],
+            label=NAMES[loading],
         )
     axes.axvline(1, color=CLASSICAL, linewidth=2)
     axes.text(0.6, -0.75, "quantum quicker", ha="right", color=CLASSICAL)
@@ -537,7 +705,7 @@ def draw_gap(records: Sequence[Mapping[str, Any]]) -> None:
     axes.grid(alpha=0.25)
     axes.spines[["top", "right"]].set_visible(False)
     axes.set_title("A trillion rows, fast gates with 1 error in 10,000")
-    figure.legend(loc="outside lower center", ncols=3, frameon=False)
+    figure.legend(loc="outside lower center", ncols=2, frameon=False)
     figure.savefig(TABLE_CHART, dpi=150)
 
 
@@ -545,19 +713,19 @@ POWERS = {-3: "1/1,000", 0: "1", 3: "1,000", 6: "1 million", 9: "1 billion", 12:
 
 
 def draw_sensitivity(records: Sequence[Mapping[str, Any]]) -> None:
-    """The speed-up needed as errors get rarer, for real and free reads."""
+    """The speed-up needed to break even in time as errors get rarer, for real and free reads."""
     figure = Figure(figsize=(9, 5), layout="constrained")
     axes = figure.subplots()
     factors = [factor for factor in MORE_RELIABLE if factor <= 10**6]
     lines = (
-        ("select-swap", "working day", "Real reads (select-swap), within a working day"),
+        (BLOCKS, "working day", "Real reads (block search), within a working day"),
+        (BLOCKS, "week", "Real reads (block search), within a week"),
+        (BLOCKS, "month", "Real reads (block search), within a month"),
         ("free", "working day", "Free reads, within a working day"),
-        ("free", "week", "Free reads, within a week"),
-        ("free", "month", "Free reads, within a month"),
     )
     for index, (loading, deadline, label) in enumerate(lines):
         needed = [
-            float(r["speed_up_needed"])
+            float(r["speed_up_to_stay_ahead"])
             for r in records
             if (r["loading"], r["deadline"], r["profile"]) == (loading, deadline, TYPICAL)
             and int(r["times_more_reliable"]) in factors
@@ -565,17 +733,17 @@ def draw_sensitivity(records: Sequence[Mapping[str, Any]]) -> None:
         line_style(axes, factors, needed, index, label)
         axes.lines[-1].set_markevery(1)
     axes.axhline(1, color=CLASSICAL, linewidth=2)
-    axes.axhspan(1e-3, 1, color=CLASSICAL, alpha=0.1, linewidth=0)
+    axes.axhspan(1e-2, 1, color=CLASSICAL, alpha=0.1, linewidth=0)
     axes.text(10**6, 1.4, "faster hardware needed above this line", ha="right", color=CLASSICAL)
     axes.set(
         xscale="log",
         yscale="log",
-        ylim=(5e-3, 1e7),
+        ylim=(0.05, 3000),
         xlabel="Times rarer that errors become",
         ylabel="Times faster that every operation must be",
     )
     axes.set_xticks(factors, [f"{factor:,}" for factor in factors])
-    axes.set_yticks([0.01, 1, 100, 10**4, 10**6], ["1/100", "1", "100", "10,000", "1 million"])
+    axes.set_yticks([0.1, 1, 10, 100, 1000], ["1/10", "1", "10", "100", "1,000"])
     axes.minorticks_off()
     axes.grid(alpha=0.25)
     axes.spines[["top", "right"]].set_visible(False)
