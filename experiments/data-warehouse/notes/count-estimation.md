@@ -13,7 +13,7 @@ method ran its filter 1,114 times. A random sample that guarantees ±1% needs 9,
 
 [Small-table results](../results/count-comparison.csv) ·
 [Cost estimates](../results/count-estimates.csv) · [DuckDB timings](classical-baseline.md) ·
-[GitHub Actions run that reproduced both files](https://github.com/ctsquire/quantum-reality-checks/actions/runs/RUN_ID)
+[GitHub Actions run that reproduced both files](https://github.com/ctsquire/quantum-reality-checks/actions/runs/50973191326)
 
 ## How it works
 
