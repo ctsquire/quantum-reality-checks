@@ -1,0 +1,7 @@
+id,reason
+gouzien-2023-rsa2048,No gate count in the dataset
+zhou-2025-rsa2048,No logical qubit count or gate count in the dataset
+webster-2026-rsa2048-1us-month,No logical qubit count or gate count in the dataset
+webster-2026-rsa2048-1us-day,No logical qubit count or gate count in the dataset
+webster-2026-rsa2048-1ms-month,No logical qubit count or gate count in the dataset
+gouzien-2023-ecc256,No gate count in the dataset
