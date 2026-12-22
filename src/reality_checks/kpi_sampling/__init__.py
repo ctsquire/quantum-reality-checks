@@ -1,1 +1,1 @@
-"""Experiment: can quantum estimate a KPI to ±1% with fewer reads than sampling? (Not built yet.)"""
+"""Experiment: can quantum estimate a KPI, such as a conversion rate, sooner than sampling can?"""

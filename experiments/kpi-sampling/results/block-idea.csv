@@ -1,0 +1,21 @@
+target_precision,profile,rows,quality,method,block_rows,steps,quantum_seconds,physical_qubits,ordinary_seconds_cheap,ordinary_seconds_as_measured,ordinary_seconds_dear,qdk_version,estimator_api
+0.1,qubit_gate_ns_e4/surface_code,1099511627776,"rough estimate, no circuit built",one block,131072,1,483.25,5155194496,0.001055,7.5894,257.27,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.1,qubit_maj_ns_e6/floquet_code,1099511627776,"rough estimate, no circuit built",one block,131072,1,191.88,3460558976,0.001055,7.5894,257.27,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.05,qubit_gate_ns_e4/surface_code,1099511627776,"rough estimate, no circuit built",one block,131072,1,483.25,5155194496,0.001055,7.5894,257.27,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.05,qubit_maj_ns_e6/floquet_code,1099511627776,"rough estimate, no circuit built",one block,131072,1,191.88,3460558976,0.001055,7.5894,257.27,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.02,qubit_gate_ns_e4/surface_code,1099511627776,"rough estimate, no circuit built",one block,131072,1,483.25,5155194496,0.001055,7.5894,257.27,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.02,qubit_maj_ns_e6/floquet_code,1099511627776,"rough estimate, no circuit built",one block,131072,1,191.88,3460558976,0.001055,7.5894,257.27,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.01,qubit_gate_ns_e4/surface_code,1099511627776,"rough estimate, no circuit built",one block,131072,1,483.25,5155194496,0.001055,7.5894,257.27,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.01,qubit_maj_ns_e6/floquet_code,1099511627776,"rough estimate, no circuit built",one block,131072,1,191.88,3460558976,0.001055,7.5894,257.27,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.005,qubit_gate_ns_e4/surface_code,1099511627776,"rough estimate, no circuit built",one block,131072,1,483.25,5155194496,0.001055,7.5894,257.28,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.005,qubit_maj_ns_e6/floquet_code,1099511627776,"rough estimate, no circuit built",one block,131072,1,191.88,3460558976,0.001055,7.5894,257.28,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.002,qubit_gate_ns_e4/surface_code,1099511627776,"rough estimate, no circuit built",one block,131072,1,483.25,5155194496,0.0010571,7.5894,257.42,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.002,qubit_maj_ns_e6/floquet_code,1099511627776,"rough estimate, no circuit built",one block,131072,1,191.88,3460558976,0.0010571,7.5894,257.42,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.001,qubit_gate_ns_e4/surface_code,1099511627776,"rough estimate, no circuit built",one block,524288,1,1076.8,20613599326,0.0012718,7.5897,257.9,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.001,qubit_maj_ns_e6/floquet_code,1099511627776,"rough estimate, no circuit built",one block,524288,1,427.54,13837485116,0.0012718,7.5897,257.9,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0005,qubit_gate_ns_e4/surface_code,1099511627776,"rough estimate, no circuit built",one block,2097152,1,4574.4,102979097394,0.0021304,7.5905,259.84,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0005,qubit_maj_ns_e6/floquet_code,1099511627776,"rough estimate, no circuit built",one block,2097152,1,1625.1,55340722756,0.0021304,7.5905,259.84,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0002,qubit_gate_ns_e4/surface_code,1099511627776,"rough estimate, no circuit built",one block,16777216,1,40308.0,1006290059904,0.0081409,7.5965,273.37,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0002,qubit_maj_ns_e6/floquet_code,1099511627776,"rough estimate, no circuit built",one block,16777216,1,15835.0,643478088448,0.0081409,7.5965,273.37,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0001,qubit_gate_ns_e4/surface_code,1099511627776,"rough estimate, no circuit built",average of blocks,262144,695,484710.0,12876526160,0.029607,7.618,321.71,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0001,qubit_maj_ns_e6/floquet_code,1099511627776,"rough estimate, no circuit built",average of blocks,262144,695,172200.0,6919916960,0.029607,7.618,321.71,1.35.0,qdk.estimator.LogicalCounts.estimate

@@ -1,0 +1,12 @@
+table,design,target_precision,sample_rows,rows_saved_by_formula,runs,runs_within_target,observed_precision
+similar groups,random rows,0.005,16227,,1000,938,0.0051342
+similar groups,split by size,0.005,16227,0.0017045,1000,947,0.0051211
+similar groups,best split,0.005,16228,0.0038706,1000,934,0.0051546
+different groups,random rows,0.005,16227,,1000,952,0.0049089
+different groups,split by size,0.005,16227,0.16364,1000,968,0.0045561
+different groups,best split,0.005,16227,0.27068,1000,973,0.0044502
+very different groups,random rows,0.005,16227,,1000,949,0.0049298
+very different groups,split by size,0.005,16227,0.4794,1000,993,0.0036168
+very different groups,best split,0.005,16227,0.73261,1000,1000,0.0026839
+random order,blocks of rows,0.005,16384,,1000,950,0.0050917
+date order,blocks of rows,0.005,16384,,1000,250,0.029183
