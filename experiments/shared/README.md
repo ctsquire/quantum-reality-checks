@@ -53,3 +53,60 @@ python -m pip install -e ".[dev]"
 python scripts/amplitude_estimation_accuracy.py
 python -m pytest tests/test_amplitude_estimation.py tests/test_qsharp.py -v -rA
 ```
+
+## How long would it take on real hardware?
+
+A simulator says whether a quantum method works, not how long it would take. For that, this repo
+counts the operations and passes them to the resource estimator in Microsoft's Quantum Development
+Kit (QDK). It adds **error correction**: combining many unreliable *physical* qubits into one
+reliable *logical* qubit. The chart shows the method on a simple search for one row in a table.
+
+![Time to search a table, with free and paid-for reads](results/resource-estimates.png)
+
+**This is a worked example, not a result.** The dashed line assumes an ordinary computer that
+checks one billion rows a second. The data-warehouse experiment will replace it with a measured
+speed and a full filter. [Full results](results/resource-estimates.csv)
+
+The left panel charges almost nothing for reading the table. The right panel charges for the
+circuit that really reads it. A dot marks the **break-even point**, the table size from which the
+quantum computer stays ahead. No dot means it never catches up in the range shown.
+
+### Hardware profiles
+
+The estimates cover the QDK's six built-in qubit types. Four use ordinary quantum gates: slow
+(about 100 microseconds each) or fast (about 50 nanoseconds each), with one error in 1,000 or one
+in 10,000 operations (T gates are assumed to be better than that on the slow types). Two are Majorana qubits, a design still in research. Each is protected by a
+**surface code**, the most studied error-correction scheme. The Majorana types are also paired with
+a **Floquet code**, which needs a type of measurement the other qubits do not offer.
+[QDK qubit types](https://learn.microsoft.com/en-us/azure/quantum/overview-resources-estimator)
+
+### Reaching a trillion rows
+
+A circuit for a trillion rows is too large to build, so the method works in three steps:
+
+1. Count one search step directly at 32 to 4,096 rows.
+2. Find how each count grows. For this circuit the pattern matches every measured count exactly.
+   With the largest size held back, it predicts that size exactly too.
+3. Multiply by the number of steps, then estimate the hardware for the whole run. A longer run
+   needs stronger error correction, so multiplying the time of one step would be too optimistic.
+
+The estimator's clock overflows without warning after about 584 years. Long runs are therefore
+estimated in equal batches that share the allowed chance of failure, and every runtime is checked
+against the number of steps times the length of each step.
+
+### What this does and doesn't show
+
+- The profiles are published assumptions about future hardware, not measurements of a machine.
+- The accepted chance that a whole run fails is 1 in 1,000.
+- The pattern was checked up to 4,096 rows. Beyond that it is an extrapolation.
+- The QDK's table read uses many extra qubits to save time: about two million logical qubits at a
+  trillion rows. Other designs use fewer qubits and more time.
+- The estimator (`qdk.estimator`) is marked as deprecated. Its replacement, `qdk.qre`, does not yet
+  offer the Floquet code or these named profiles. The version is pinned and recorded in the CSV.
+
+### Reproduce
+
+```sh
+python scripts/resource_estimate_example.py
+python -m pytest tests/test_resource_estimates.py -v -rA
+```
