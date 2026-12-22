@@ -311,6 +311,24 @@ def test_recorded_angles_give_the_recorded_scores_and_cannot_be_nudged_lower() -
         assert improve(problem, angles)[0] >= score + 0.005 * lowest, row
 
 
+def test_the_search_counts_every_value_it_asks_for(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The values used to find each slope count too. They are most of the work."""
+    asked = 0
+    plain_average = Problem.mean_energy
+
+    def counted(problem: Problem, angles: Sequence[float] | npt.NDArray[np.float64]) -> float:
+        nonlocal asked
+        asked += 1
+        return plain_average(problem, angles)
+
+    monkeypatch.setattr(Problem, "mean_energy", counted)
+    problem = Problem.from_qubo(encode(QUERIES["Q3"], "log"), 3)
+    for depth in (1, 2):
+        asked = 0
+        evaluations = improve(problem, FIXED[depth])[2]
+        assert evaluations == asked > 2 * depth + 1
+
+
 def test_a_fresh_five_layer_search_for_five_tables_is_no_better_than_the_recorded_one() -> None:
     """The largest search of all, from two new points and the stretched four-layer angles."""
     problem = Problem.from_qubo(encode(QUERIES["Q2"], "log"), 5)

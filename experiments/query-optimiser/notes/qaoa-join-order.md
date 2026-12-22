@@ -204,7 +204,8 @@ the second for the ideal one. "Impossible" means that not even one run fits.
   optimiser would miss "best" there. Judged on the order the score does prefer, QAOA did no better:
   0.87% at five layers, against 1.7% for a random valid order.
 - The angle search can miss better angles. Going on from the recorded angles improved the average
-  score by less than 0.5% of the lowest possible score, but better angles may exist further away.
+  score by less than 0.5% of the lowest possible score. A much wider search, not in the results
+  files, did find slightly better angles for every query, but the conclusions stayed the same.
 - Simulating noise-free circuits flatters QAOA. Real hardware adds errors.
 - Simulation stops at five tables (15 qubits). Six tables need 24 qubits: about 16.8 million numbers,
   updated for every step of the search.
