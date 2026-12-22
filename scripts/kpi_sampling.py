@@ -10,14 +10,15 @@ from __future__ import annotations
 import math
 import statistics
 from collections.abc import Callable, Mapping, Sequence
-from functools import partial
+from dataclasses import dataclass, replace
+from functools import cache, partial
 from itertools import product
 from pathlib import Path
 from random import Random
-from typing import Any
+from typing import Any, NamedTuple
 
 import numpy as np
-from break_even import evenly_spread, rounded, swap_cost, time_steps
+from break_even import ANY, block_cost, evenly_spread, random_table, rounded, time_steps
 from count_estimation import whole_run
 from matplotlib.artist import Artist
 from matplotlib.axes import Axes
@@ -64,6 +65,7 @@ from reality_checks.shared.resource_estimates import (
     HardwareProfile,
     LogicalCost,
     estimate,
+    fit_block_costs,
     fit_costs,
     fit_swap_costs,
 )
@@ -77,6 +79,8 @@ WORK = RESULTS / "quantum-work.csv"
 TIMES = RESULTS / "quantum-times.csv"
 WINNERS = RESULTS / "winners.csv"
 FINER = RESULTS / "finer-targets.csv"
+SIDE_BY_SIDE = RESULTS / "side-by-side.csv"
+BLOCK_IDEA = RESULTS / "block-idea.csv"
 WIDTHS = RESULTS / "column-width.csv"
 CHART = RESULTS / "winners.png"
 
@@ -98,6 +102,7 @@ FAILED_SHOTS = 0.001  # the error correction lets the longest shot fail this oft
 SIZES = [2**bits for bits in range(10, 61, 2)]  # a thousand rows to a million trillion
 FITTED_BITS = range(10, 15)  # tables with real reads that are counted directly
 FITTED_SWAP_BITS = (3, 4, 5)
+FITTED_BLOCK_BITS = (6, 7)
 LOADINGS = ("row by row", "select-swap", "free")
 
 TYPICAL = "qubit_gate_ns_e4/surface_code"
@@ -326,31 +331,64 @@ def work_records(work: Mapping[float, Work]) -> list[dict[str, Any]]:
     return records
 
 
-def step_costs() -> dict[str, dict[int, LogicalCost]]:
-    """One Grover step of COUNT at every table size, with each way of reading the table.
+class Unit(NamedTuple):
+    """The two pieces a run is built from."""
+
+    step: LogicalCost  # one Grover step
+    #: The filter on its own. Run at the end of a shot, it says whether the row being measured
+    #: converted, so nobody has to look that row up. It is charged for tidying up, though that could
+    #: be skipped.
+    check: LogicalCost
+
+
+def step_costs() -> dict[str, dict[int, Unit]]:
+    """The work at every table size, with each way of reading the table.
 
     Real reads are counted on small tables and extended by the growth formulas, which must fit
     exactly. Select-swap uses the block size that needs the fewest time steps. Free reads are
     counted at every size.
     """
     context = Context(project_root=str(ROOT / "quantum/data-warehouse"))
-    by_row = fit_costs({2**b: filter_cost(context, b, False, True) for b in FITTED_BITS})
-    by_swap = fit_swap_costs(
-        {(2**b, k): swap_cost(context, b, k) for b in FITTED_BITS for k in FITTED_SWAP_BITS}
-    )
+    whole = (True, False)
+    by_row = [
+        fit_costs({2**b: filter_cost(context, b, False, one) for b in FITTED_BITS}) for one in whole
+    ]
+    by_swap = [
+        fit_swap_costs(
+            {
+                (2**b, k): swap_filter_cost(context, b, k, one)
+                for b, k in product(FITTED_BITS, FITTED_SWAP_BITS)
+            }
+        )
+        for one in whole
+    ]
 
-    def quickest_swap(rows: int) -> LogicalCost:
+    def quickest_swap(rows: int) -> Unit:
         blocks = range(3, rows.bit_length())
-        return min((by_swap.predict(rows, k) for k in blocks), key=time_steps)
+        options = [Unit(*(model.predict(rows, k) for model in by_swap)) for k in blocks]
+        return min(options, key=lambda unit: time_steps(unit.step))
 
-    ways: tuple[Callable[[int], LogicalCost], ...] = (
-        by_row.predict,
+    ways: tuple[Callable[[int], Unit], ...] = (
+        lambda rows: Unit(*(model.predict(rows) for model in by_row)),
         quickest_swap,
-        lambda rows: filter_cost(context, rows.bit_length() - 1, True, True),
+        lambda rows: Unit(
+            *(filter_cost(context, rows.bit_length() - 1, True, one) for one in whole)
+        ),
     )
     return {
         name: {rows: way(rows) for rows in SIZES} for name, way in zip(LOADINGS, ways, strict=True)
     }
+
+
+def swap_filter_cost(context: Context, bits: int, swap_bits: int, whole_step: bool) -> LogicalCost:
+    """Count one Grover step, or only its filter, with a select-swap read."""
+    operation = context.code.RealityChecks.DataWarehouse.EstimateSwapFilter
+    table = random_table(bits)
+    return LogicalCost.from_counts(
+        context.logical_counts(
+            operation, table, swap_bits, VALUE_BITS, ESTIMATE_BOUND, False, whole_step
+        )
+    )
 
 
 def width_records(bits: int = 12) -> list[dict[str, Any]]:
@@ -373,7 +411,7 @@ def width_records(bits: int = 12) -> list[dict[str, Any]]:
             steps(code.EstimateSwapFilter, flags, k, 1, 0) for k in range(bits - 1)
         ),
         ("select-swap", VALUE_BITS): min(
-            time_steps(swap_cost(context, bits, k)) for k in range(bits - 3)
+            time_steps(swap_filter_cost(context, bits, k, True)) for k in range(bits - 3)
         ),
         ("free", 1): steps(code.EstimateFreeFilter, bits, 1, 0),
         ("free", VALUE_BITS): steps(code.EstimateFreeFilter, bits, VALUE_BITS, ESTIMATE_BOUND),
@@ -391,20 +429,149 @@ def width_records(bits: int = 12) -> list[dict[str, Any]]:
     ]
 
 
+@dataclass(frozen=True)
+class Quantum:
+    """One KPI estimate at every table size, on one kind of hardware.
+
+    Every shot gives one row, and somebody has to see whether it converted. There are two ways, and
+    the quicker is used: look the rows up in the ordinary way, for the price of a sample of that
+    many rows, or run the filter once more in each shot.
+    """
+
+    shots: int
+    #: Time in Grover steps alone. The rows measured still have to be looked up.
+    unchecked: Sequence[Estimate]
+    #: Time with the filter run once more in each shot.
+    checked: Sequence[Estimate]
+
+    def seconds(self, rows: float, rival: Ordinary) -> float:
+        """The time for the quicker way. ``rival`` sets the price of looking up a row."""
+        lookup = rival.best(round(rows), self.shots)[1]
+        steps, checked = (
+            time_at(rows, SIZES, [one.runtime_seconds for one in way])
+            for way in (self.unchecked, self.checked)
+        )
+        return min(steps + lookup, checked)
+
+
 def whole_runs(
-    work: Work, step: Mapping[int, LogicalCost], profile: HardwareProfile
-) -> list[Estimate]:
+    work: Work, units: Mapping[int, Unit], profile: HardwareProfile, side_by_side: bool = False
+) -> Quantum:
     """One KPI estimate at every table size.
 
-    The machine is sized for the longest shot, which may fail 1 time in 1,000. The time covers the
-    filter runs of every shot, one after another.
+    The machine is sized for the longest shot, which may fail 1 time in 1,000. The shots run one
+    after another, or ``side_by_side`` with a machine for every shot in a batch.
     """
-    found = []
+    unchecked, checked = [], []
     for rows in SIZES:
-        longest = step[rows].repeated(work.longest_shot_steps)
-        every = step[rows].repeated(work.grover_steps)
-        found.append(whole_run(estimate(rows, longest, profile), longest, every))
-    return found
+        step, check = units[rows]
+        longest = step.repeated(work.longest_shot_steps)
+        every = step.repeated(work.grover_steps)
+        sized = whole_run(estimate(rows, longest, profile), longest, every)
+        checked_shot = longest.then(check)
+        checked_run = every.then(check.repeated(work.shots))
+        sized_checked = whole_run(estimate(rows, checked_shot, profile), checked_shot, checked_run)
+        if side_by_side:
+            in_a_row = work.steps_in_a_row * time_steps(step)
+            checks = work.batches * time_steps(check)
+            sized = shortened(sized, in_a_row / time_steps(every), work.largest_batch)
+            sized_checked = shortened(
+                sized_checked, (in_a_row + checks) / time_steps(checked_run), work.largest_batch
+            )
+        unchecked.append(sized)
+        checked.append(sized_checked)
+    return Quantum(work.shots, unchecked, checked)
+
+
+def shortened(run: Estimate, share: float, machines: int) -> Estimate:
+    """The same run on many machines at once, which takes only this share of the time."""
+    return replace(
+        run,
+        runtime_seconds=run.runtime_seconds * share,
+        physical_qubits=run.physical_qubits * machines,
+    )
+
+
+# --- Reading whole blocks: a rough estimate -------------------------------------------------------
+
+#: Room left either side of a first guess, in standard deviations of a block's rate. The guess and
+#: the other blocks are each within about half of it.
+WINDOW = 6
+
+
+def block_idea_records() -> list[dict[str, Any]]:
+    """A rough estimate of using every row in a block, not just one. No circuit was built for it.
+
+    A real read already loads a block of rows side by side. There are two ways to use them all.
+
+    - *One block*: count every row in one random block with at least as many rows as a sample needs.
+    - *Average of blocks*: estimate the average rate of the blocks. If rows are in random order,
+      blocks of K rows have rates within about √(p(1 - p)/K) of each other. So stretch that narrow
+      range to fill 0 to 1 and estimate the average there, where a much looser target will do.
+
+    Both are charged the block search step from ``quantum/data-warehouse``. It loads a block, tests
+    every row and combines the answers. Counting them instead takes about as many operations. The
+    first guess, from one block, is charged one step, and each shot one more to see its result.
+    """
+    context = Context(project_root=str(ROOT / "quantum/data-warehouse"))
+    model = fit_block_costs(
+        {
+            (2**b, k): block_cost(context, b, k, ANY)
+            for b, k in product(FITTED_BITS, FITTED_BLOCK_BITS)
+        },
+        VALUE_BITS,
+    )
+    spread = math.sqrt(RATE * (1 - RATE))
+    rivals = ordinary()
+    records = []
+    for precision, profile in product(PRECISIONS, PROFILES):
+        if profile.name not in (TYPICAL, BEST):
+            continue
+        usual = expected_sample_size(precision, RATE, ALPHA)
+        tried = []
+        for bits in range(10, 26):
+            step = model.predict(TRILLION, bits)
+            if 2**bits >= usual:
+                method, steps = "one block", 1
+                shot = run = step
+            else:
+                target = precision / (2 * WINDOW * spread / math.sqrt(2**bits))
+                work = _stretched_work(target) if target < 0.5 else None
+                if work is None:
+                    continue
+                method, steps = "average of blocks", 1 + work.grover_steps + work.shots
+                shot, run = step.repeated(work.longest_shot_steps + 1), step.repeated(steps)
+            sized = whole_run(estimate(TRILLION, shot, profile), shot, run)
+            tried.append((sized.runtime_seconds, bits, method, steps, sized))
+        seconds, bits, method, steps, sized = min(tried, key=lambda one: one[:2])
+        records.append(
+            {
+                "target_precision": precision,
+                "profile": profile.name,
+                "rows": TRILLION,
+                "quality": "rough estimate, no circuit built",
+                "method": method,
+                "block_rows": 2**bits,
+                "steps": steps,
+                "quantum_seconds": rounded(seconds),
+                "physical_qubits": sized.physical_qubits,
+                **{
+                    f"ordinary_seconds_{name.replace(' ', '_')}": rounded(
+                        rival.best(TRILLION, usual)[1]
+                    )
+                    for name, rival in rivals.items()
+                },
+                "qdk_version": QDK_VERSION,
+                "estimator_api": ESTIMATOR_API,
+            }
+        )
+    return records
+
+
+@cache
+def _stretched_work(target: float) -> Work:
+    """The work to estimate an average near the middle of its range."""
+    return measure_work(exact_chances(0.5, np.random.default_rng(SEED)), 0.5, target, FINER_RUNS)
 
 
 # --- Who wins? ------------------------------------------------------------------------------------
@@ -425,26 +592,27 @@ def win_cells(prefix: str, quantum: Sequence[float], best: Sequence[float]) -> d
     }
 
 
-def compare(
-    precision: float, seconds: Sequence[float], sampling: str, rival: Ordinary
-) -> dict[str, Any]:
+def compare(precision: float, run: Quantum, sampling: str, rival: Ordinary) -> dict[str, Any]:
     """One target, one kind of read and hardware, and one assumption about sampling."""
     usual = expected_sample_size(precision, RATE, ALPHA)
     guaranteed = sample_size(precision, ALPHA)
-    quantum = [time_at(rows, SIZES, seconds) for rows in FINE_SIZES]
+    slower = rival.slower()
+    quantum = [run.seconds(rows, rival) for rows in FINE_SIZES]
+    beside_slow = [run.seconds(rows, slower) for rows in FINE_SIZES]
     best = [rival.best(rows, usual)[1] for rows in FINE_SIZES]
     behind = [q / c for q, c in zip(quantum, best, strict=True)]
     closest = min(range(len(behind)), key=behind.__getitem__)
     method, trillion = rival.best(TRILLION, usual)
-    at_trillion = seconds[SIZES.index(TRILLION)]
-    slow = [rival.slower().best(rows, usual)[1] for rows in FINE_SIZES]
+    at_trillion = run.seconds(TRILLION, rival)
+    slow = [slower.best(rows, usual)[1] for rows in FINE_SIZES]
     sure = [rival.best(rows, guaranteed)[1] for rows in FINE_SIZES]
     return {
         "sampling": sampling,
         "usual_sample_rows": usual,
         **win_cells("", quantum, best),
-        **win_cells("slow_machine_", quantum, slow),
+        **win_cells("slow_machine_", beside_slow, slow),
         **win_cells("guaranteed_sample_", quantum, sure),
+        "measured_rows": run.shots,
         "quantum_seconds_at_2^40": rounded(at_trillion),
         "ordinary_method_at_2^40": method,
         "ordinary_seconds_at_2^40": rounded(trillion),
@@ -463,30 +631,42 @@ def build() -> dict[Path, list[dict[str, Any]]]:
     times: list[dict[str, Any]] = []
     winners: list[dict[str, Any]] = []
     further: list[dict[str, Any]] = []
+    at_once: list[dict[str, Any]] = []
     for precision, loading, profile in product((*work, *finer), LOADINGS, PROFILES):
         normal = precision in work
         if not normal and profile.name not in (TYPICAL, BEST):
             continue
-        estimates = whole_runs((work if normal else finer)[precision], steps[loading], profile)
-        seconds = [one.runtime_seconds for one in estimates]
+        amount = (work if normal else finer)[precision]
+        run = whole_runs(amount, steps[loading], profile)
         case = {"target_precision": precision, "loading": loading, "profile": profile.name}
         source = {"qdk_version": QDK_VERSION, "estimator_api": ESTIMATOR_API}
         (winners if normal else further).extend(
-            case | compare(precision, seconds, name, rival) | source
-            for name, rival in rivals.items()
+            case | compare(precision, run, name, rival) | source for name, rival in rivals.items()
         )
         if normal and profile.name in (TYPICAL, BEST):
+            if loading != "row by row":
+                many = whole_runs(amount, steps[loading], profile, side_by_side=True)
+                machine = many.checked[SIZES.index(TRILLION)]
+                at_once += [
+                    case
+                    | {"machines": amount.largest_batch, "physical_qubits": machine.physical_qubits}
+                    | compare(precision, many, name, rival)
+                    | source
+                    for name, rival in rivals.items()
+                ]
             times += [
                 case
                 | {
                     "rows": one.rows,
-                    "quantum_seconds": rounded(one.runtime_seconds),
+                    "measured_rows": run.shots,
+                    "seconds_before_lookups": rounded(before.runtime_seconds),
+                    "seconds_checking_itself": rounded(one.runtime_seconds),
                     "code_distance": one.code_distance,
                     "logical_qubits": one.logical_qubits,
                     "physical_qubits": one.physical_qubits,
                 }
                 | source
-                for one in estimates
+                for before, one in zip(run.unchecked, run.checked, strict=True)
             ]
     return {
         SAMPLES: sample_records(),
@@ -497,6 +677,8 @@ def build() -> dict[Path, list[dict[str, Any]]]:
         TIMES: times,
         WINNERS: winners,
         FINER: further,
+        SIDE_BY_SIDE: at_once,
+        BLOCK_IDEA: block_idea_records(),
         WIDTHS: width_records(),
     }
 
@@ -532,7 +714,11 @@ def winners_at(
     """Who wins in each square of one panel: table sizes down, targets across."""
     rival = ordinary()[sampling]
     seconds = {
-        (float(r["target_precision"]), int(r["rows"])): float(r["quantum_seconds"])
+        (float(r["target_precision"]), int(r["rows"])): min(
+            float(r["seconds_before_lookups"])
+            + rival.best(int(r["rows"]), int(r["measured_rows"]))[1],
+            float(r["seconds_checking_itself"]),
+        )
         for r in records
         if (r["profile"], r["loading"]) == (profile, loading)
     }
@@ -583,7 +769,7 @@ def draw(records: Sequence[Mapping[str, Any]]) -> None:
             axes.text(
                 4.5,
                 len(CHART_SIZES) - 4,
-                "No quantum win here",
+                "No win on fast gates" if any(map(any, best)) else "No quantum win here",
                 ha="center",
                 bbox={"facecolor": "white", "edgecolor": CLASSICAL, "boxstyle": "round,pad=0.4"},
             )

@@ -39,13 +39,13 @@ from reality_checks.kpi_sampling.winner import (
     fit_sampling,
     quantum_wins,
 )
-from reality_checks.shared.resource_estimates import PROFILES, LogicalCost
+from reality_checks.shared.resource_estimates import PROFILES, LogicalCost, estimate
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
-from break_even import swap_cost
 from kpi_sampling import (
     BEST,
+    BLOCK_IDEA,
     CHART_SIZES,
     CHEAP,
     DEAR,
@@ -54,6 +54,7 @@ from kpi_sampling import (
     MEASURED,
     PRECISIONS,
     SAMPLES,
+    SIDE_BY_SIDE,
     SIZES,
     SMALL,
     SPEEDS,
@@ -62,9 +63,11 @@ from kpi_sampling import (
     WIDTHS,
     WINNERS,
     WORK,
+    Unit,
     build,
     ordinary,
     step_costs,
+    swap_filter_cost,
     whole_runs,
     winners_at,
 )
@@ -210,23 +213,89 @@ def test_step_costs_match_a_larger_table_counted_directly() -> None:
     """16 times the fitted tables' smallest, and four times their biggest."""
     context = Context(project_root=str(ROOT / "quantum/data-warehouse"))
     steps = step_costs()
-    assert steps["row by row"][2**16] == filter_cost(context, 16, False, True)
-    direct = [swap_cost(context, 16, k) for k in (4, 5, 6)]
+    whole = (True, False)  # a whole step, and only its filter
+    assert steps["row by row"][2**16] == tuple(filter_cost(context, 16, False, w) for w in whole)
+    direct = [tuple(swap_filter_cost(context, 16, k, w) for w in whole) for k in (4, 5, 6)]
     assert steps["select-swap"][2**16] in direct
-    assert steps["free"][2**12] == filter_cost(context, 12, True, True)
+    assert steps["free"][2**12] == tuple(filter_cost(context, 12, True, w) for w in whole)
+
+
+def test_work_counts_every_batch() -> None:
+    """100 shots with no steps, then batches with more, as the method asks for them."""
+    work = measure_work(exact_chances(0.12, np.random.default_rng(1)), 0.12, 0.05, 40)
+    assert work.largest_batch == 100
+    assert 1 < work.batches < work.shots / 50
+    # Side by side, a batch takes one shot's steps, so far fewer pass in a row.
+    assert 0 < work.steps_in_a_row < work.grover_steps / 20
+
+
+# A fast-gate cycle at distance d takes (4 × 50 + 2 × 100) × d nanoseconds.
+CYCLE = 400e-9
 
 
 def test_error_correction_is_sized_for_the_longest_shot() -> None:
     """The time covers every filter run, at the strength the longest single shot needs."""
     work = measure_work(exact_chances(0.12, np.random.default_rng(1)), 0.12, 0.01, 20)
-    step = dict.fromkeys(SIZES, LogicalCost(100, ccz_gates=1000, measurements=1000))
+    step = LogicalCost(100, ccz_gates=1000, measurements=1000)
+    check = LogicalCost(100, ccz_gates=400, measurements=400)
     profile = next(p for p in PROFILES if p.name == TYPICAL)
-    one = whole_runs(work, step, profile)[0]
-    assert one.error_budget == 0.001
-    assert one.t_count == 4 * 1000 * work.grover_steps
-    # A fast-gate cycle at distance d takes (4 × 50 + 2 × 100) × d nanoseconds.
-    expected = 4000 * work.grover_steps * 400e-9 * one.code_distance
-    assert one.runtime_seconds == pytest.approx(expected, rel=0.01)
+    run = whole_runs(work, dict.fromkeys(SIZES, Unit(step, check)), profile)
+    for one, shot, everything in (
+        (run.unchecked[0], work.longest_shot_steps * 1000, work.grover_steps * 1000),
+        (
+            run.checked[0],
+            work.longest_shot_steps * 1000 + 400,
+            work.grover_steps * 1000 + work.shots * 400,
+        ),
+    ):
+        for_shot, for_all = (
+            estimate(SIZES[0], LogicalCost(100, ccz_gates=n, measurements=n), profile)
+            for n in (shot, everything)
+        )
+        # Protecting the whole run would need stronger error correction, so the two are told apart.
+        assert for_shot.code_distance < for_all.code_distance
+        assert one.code_distance == for_shot.code_distance
+        assert one.physical_qubits == for_shot.physical_qubits
+        assert one.t_count == 4 * everything
+        assert one.runtime_seconds == pytest.approx(
+            4 * everything * CYCLE * one.code_distance, rel=0.01
+        )
+
+
+def test_shots_side_by_side_take_less_time_and_more_machines() -> None:
+    work = measure_work(exact_chances(0.12, np.random.default_rng(1)), 0.12, 0.01, 20)
+    step = LogicalCost(100, ccz_gates=1000, measurements=1000)
+    units = dict.fromkeys(SIZES, Unit(step, LogicalCost(100, ccz_gates=400, measurements=400)))
+    profile = next(p for p in PROFILES if p.name == TYPICAL)
+    turns, at_once = (whole_runs(work, units, profile, together) for together in (False, True))
+    for before, after, units_in_a_row in (
+        (turns.unchecked[0], at_once.unchecked[0], 1000 * work.steps_in_a_row),
+        (
+            turns.checked[0],
+            at_once.checked[0],
+            1000 * work.steps_in_a_row + 400 * work.batches,
+        ),
+    ):
+        assert after.physical_qubits == 100 * before.physical_qubits
+        assert after.runtime_seconds == pytest.approx(
+            4 * units_in_a_row * CYCLE * before.code_distance, rel=0.01
+        )
+
+
+def test_measured_rows_cost_as_much_as_sampled_ones() -> None:
+    """Or one more filter run in each shot, if that is quicker."""
+    work = measure_work(exact_chances(0.12, np.random.default_rng(1)), 0.12, 0.1, 20)
+    step = LogicalCost(100, ccz_gates=1000, measurements=1000)
+    profile = next(p for p in PROFILES if p.name == TYPICAL)
+    run = whole_runs(work, dict.fromkeys(SIZES, Unit(step, step)), profile)
+    before, checked = run.unchecked[0].runtime_seconds, run.checked[0].runtime_seconds
+    assert before < checked < 100
+    assert work.shots > 100
+    for price in (0.0, 1e-3, 100.0):
+        rival = Ordinary(SamplingSpeed(price, 0, 0, 1000), Speed("count", 1e9, 1e-9))
+        assert run.seconds(2**20, rival) == pytest.approx(min(before + price, checked))
+    # So a sample no bigger than the rows measured can only lose to a run that checks itself.
+    assert run.seconds(2**20, Ordinary(SamplingSpeed(0.001, 0, 0, 1000), rival.count)) > 0.001
 
 
 # --- Who wins, on made-up curves ------------------------------------------------------------------
@@ -306,7 +375,10 @@ def test_the_real_speeds_agree_with_the_timings_they_came_from() -> None:
 
 # --- Results --------------------------------------------------------------------------------------
 
-FILES = [SAMPLES, DESIGNS, SPEEDS, SMALL, WORK, TIMES, WINNERS, FINER, WIDTHS]
+FILES = [
+    *(SAMPLES, DESIGNS, SPEEDS, SMALL, WORK, TIMES),
+    *(WINNERS, FINER, SIDE_BY_SIDE, BLOCK_IDEA, WIDTHS),
+]
 
 
 @pytest.mark.parametrize("path", FILES, ids=lambda p: p.stem)
@@ -364,7 +436,8 @@ def duration(seconds: float | str) -> str:
     """Two significant figures in the biggest unit that gives at least 1."""
     for size, name in UNITS:
         if float(f"{float(seconds) / size:.2g}") >= 1:
-            return f"{big(float(seconds) / size)} {name}"
+            amount = big(float(seconds) / size)
+            return f"{amount} {name[:-1] if amount == '1' else name}"
     raise ValueError(f"{seconds} seconds is too short.")
 
 
@@ -510,7 +583,6 @@ def prose() -> list[str]:
     ]
     real, free = at(0.01, "select-swap", CHEAP), at(0.01, "free", CHEAP)
     measured = at(0.01, "free", MEASURED)
-    creeping = at(0.1, "select-swap", MEASURED, BEST)
     coarse, sizes = at(0.1, "select-swap", DEAR), pick(samples, target_precision=0.01)
     assert not any(
         row[f"{who}wins_from_rows"]
@@ -525,7 +597,7 @@ def prose() -> list[str]:
         )
         for profile in (TYPICAL, BEST)
     }
-    # With real reads, nothing is won up to a trillion rows, whatever a sample costs.
+    # With real reads, nothing is won up to a trillion rows at any of the three sample prices.
     assert all(
         float(row[f"{who}wins_from_rows"] or math.inf) > 2**40
         for row in table
@@ -535,7 +607,7 @@ def prose() -> list[str]:
     seconds = {
         rows: float(
             pick(times, target_precision=0.01, loading="select-swap", profile=TYPICAL, rows=rows)[
-                "quantum_seconds"
+                "seconds_before_lookups"
             ]
         )
         for rows in (2**40, 2**60)
@@ -551,6 +623,50 @@ def prose() -> list[str]:
     assert first_real == at(0.1, "select-swap", DEAR, BEST)
     earliest_real = first_real["slow_machine_wins_from_rows"]
     by_row = at(0.01, "row by row", CHEAP)
+    # The bigger the sample's price, the earlier the win, and only the dearest gives one.
+    assert not any(
+        row[f"{who}wins_from_rows"]
+        for row in table
+        if row["loading"] != "free" and row["sampling"] != DEAR
+        for who in ("", "slow_machine_", "guaranteed_sample_")
+    )
+    together = committed(SIDE_BY_SIDE)
+
+    def at_once(precision: float, loading: str, profile: str = BEST) -> Row:
+        return pick(
+            together, target_precision=precision, loading=loading, profile=profile, sampling=CHEAP
+        )
+
+    tie, coarsest = at_once(0.05, "free"), at_once(0.1, "free")
+    ahead = float(tie["wins_from_rows"]), float(tie["wins_to_rows"])
+    assert [r for r in together if r["sampling"] == CHEAP and r["wins_from_rows"]] == [tie]
+    assert all(float(r["times_slower_at_2^40"]) > 1 for r in together if r["sampling"] == CHEAP)
+    assert not coarsest["wins_from_rows"]
+    assert float(coarsest["slow_machine_wins_to_rows"]) < 2**40
+    in_batches = at_once(0.01, "select-swap", TYPICAL)
+    real_together = min(
+        float(r["slow_machine_wins_from_rows"] or math.inf)
+        for r in together
+        if r["loading"] != "free"
+    )
+    assert real_together > 2**40
+    blocks = committed(BLOCK_IDEA)
+    assert all("rough estimate" in row["quality"] for row in blocks)
+
+    def whole_block(precision: float, profile: str) -> Row:
+        return pick(blocks, target_precision=precision, profile=profile)
+
+    one_read, best_read = (whole_block(0.002, name) for name in (TYPICAL, BEST))
+    for precision in (0.1, 0.05, 0.02, 0.01, 0.005, 0.002):
+        for row in (whole_block(precision, TYPICAL), whole_block(precision, BEST)):
+            assert (row["method"], row["block_rows"]) == ("one block", "131072")
+    # The standard read already holds a block of the same size, with 32 qubits for each row.
+    held = pick(times, target_precision=0.01, loading="select-swap", profile=TYPICAL, rows=2**40)
+    assert 0 <= int(held["logical_qubits"]) - 32 * 131072 < 200
+    dear_time = float(best_read["ordinary_seconds_dear"])
+    assert float(best_read["quantum_seconds"]) < dear_time < float(one_read["quantum_seconds"])
+    averaged = whole_block(0.0001, TYPICAL)
+    assert averaged["method"] == "average of blocks"
     drawn = [int(row["runs_within_target"]) for row in samples]
     right = [int(row["runs_containing_truth"]) for row in work]
     failing = [int(row["runs_containing_truth_with_failed_shots"]) for row in work]
@@ -581,15 +697,34 @@ def prose() -> list[str]:
         f"wins 0, {squares_won(times, MEASURED)} or {squares_won(times, DEAR)} of the 160 squares",
         f"only {int(pick(work, target_precision=0.01)['mean_filter_runs']):,} steps",
         f"still leaves it {big(finest_gap)} times slower",
-        f"from {big(creeping['wins_from_rows'])} rows on the best hardware, or "
-        f"{big(creeping['slow_machine_wins_from_rows'])} against that slowest computer",
         f"from about {big(coarse['wins_from_rows'])} rows",
         f"both would take {duration(coarse['seconds_there'])}",
-        f"in order to pick {coarse['usual_sample_rows']} rows",
         f"the sample needs {coarse['usual_sample_rows']} rows",
         f"from {big(min(dear_rows))} rows on the best hardware, or {big(earliest_real)} if the",
         f"(±10 points) from {big(earliest_real)} rows",
         f"to pick {coarse['usual_sample_rows']} rows. ",
+        f"that is {coarse['measured_rows']} rows, more than the {coarse['usual_sample_rows']}",
+        f"±5 points would take {1000 * float(tie['quantum_seconds_at_2^40']):.4g} milliseconds, "
+        f"against {1000 * float(tie['ordinary_seconds_at_2^40']):.4g} for",
+        f"needs {big(tie['physical_qubits'])} physical qubits",
+        f"from {big(ahead[0])} to {big(ahead[1])} rows it is slightly ahead, by "
+        f"{figure(1 / float(tie['least_times_slower']))} times at most",
+        f"when {tie['usual_sample_rows']} would do",
+        f"it is {figure(float(coarsest['times_slower_at_2^40']))} times quicker than the best",
+        f"at ±1 point {figure(float(at_once(0.01, 'free')['times_slower_at_2^40']))} times",
+        f"still takes {duration(in_batches['quantum_seconds_at_2^40'])} on fast gates, "
+        f"{big(in_batches['times_slower_at_2^40'])} times as long",
+        f"moves down to {big(real_together)} rows",
+        f"loads {int(one_read['block_rows']):,} rows",
+        f"one block of {int(one_read['block_rows']):,} is",
+        f"needs {int(pick(samples, target_precision=0.002)['usual_sample_rows']):,} rows for",
+        f"roughly {duration(one_read['quantum_seconds'])} on fast gates, or "
+        f"{duration(best_read['quantum_seconds'])} on the best hardware",
+        f"Dear sampling takes {duration(dear_time)}",
+        f"cuts {duration(at(0.0001, 'select-swap', CHEAP)['quantum_seconds_at_2^40'])} to roughly "
+        f"{duration(averaged['quantum_seconds'])} on fast gates",
+        f"takes {duration(one_read['ordinary_seconds_cheap'])} where the quantum read",
+        f"{duration(averaged['ordinary_seconds_cheap'])} where averaging",
         f"would take about {duration(by_row['quantum_seconds_at_2^40'])}",
         f"{nearest[0]} times slower on fast gates",
         f"{nearest[1]} times slower on the best hardware",
@@ -635,6 +770,10 @@ NOT_OUR_RESULTS = (
     "2^60 rows",
     "10 times finer costs it about 10 times the steps, against 100 times",
     "10 times finer than the last",
+    "up to 100",
+    "With 100 machines",
+    "for 100 times the qubits",
+    "±0.2",
     "±0.01 points",
     "±10 points",
     "±10 to",

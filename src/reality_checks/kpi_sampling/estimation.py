@@ -46,7 +46,7 @@ class Work:
 
     runs: int
     #: Averages over the runs, rounded up. Each Grover step runs the filter, and so reads the whole
-    #: table, once. Each shot then gives one row to look at in the ordinary way.
+    #: table, once. Each shot then gives one row, which still has to be looked up.
     grover_steps: int
     shots: int
     #: The most steps that any run put in one shot.
@@ -55,10 +55,17 @@ class Work:
     right: int
     #: The widest half-range, which must not be more than the target.
     widest: float
+    #: Shots come in batches, and only the next batch has to wait for the last one's results. With a
+    #: machine for each shot of a batch, a run takes this many steps in a row, in this many batches.
+    steps_in_a_row: float
+    batches: float
+    largest_batch: int
 
     @classmethod
-    def of(cls, results: list[AmplitudeEstimate], rate: float) -> Work:
-        """Summarise the runs."""
+    def of(
+        cls, results: list[AmplitudeEstimate], rate: float, batches: list[tuple[int, int]]
+    ) -> Work:
+        """Summarise the runs. ``batches`` has the steps and shots of every batch they ran."""
         runs = len(results)
         return cls(
             runs,
@@ -67,9 +74,19 @@ class Work:
             max(result.largest_power for result in results),
             sum(result.low <= rate <= result.high for result in results),
             max(result.high - result.low for result in results) / 2,
+            sum(steps for steps, _ in batches) / runs,
+            len(batches) / runs,
+            max(shots for _, shots in batches),
         )
 
 
 def measure_work(count_good: CountGood, rate: float, precision: float, runs: int) -> Work:
     """Run the method ``runs`` times at one target."""
-    return Work.of([estimate_amplitude(count_good, precision, ALPHA) for _ in range(runs)], rate)
+    batches: list[tuple[int, int]] = []
+
+    def noted(power: int, shots: int) -> int:
+        batches.append((power, shots))
+        return count_good(power, shots)
+
+    results = [estimate_amplitude(noted, precision, ALPHA) for _ in range(runs)]
+    return Work.of(results, rate, batches)

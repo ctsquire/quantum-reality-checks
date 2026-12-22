@@ -172,6 +172,13 @@ def test_rejects_invalid_requests() -> None:
         LogicalCost(1).repeated(0)
 
 
+def test_work_done_in_turn_adds_up_but_shares_its_qubits() -> None:
+    first = LogicalCost(5, t_gates=1, rotation_depth=2, ccz_gates=3)
+    second = LogicalCost(7, t_gates=10, measurements=4)
+    both = LogicalCost(7, t_gates=11, rotation_depth=2, ccz_gates=3, measurements=4)
+    assert first.then(second) == second.then(first) == both
+
+
 SIZES = [10, 100, 1000, 10000]
 
 
