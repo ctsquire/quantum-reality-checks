@@ -26,7 +26,8 @@ At ±0.01 points that still leaves it 1.4 billion times slower with real reads.
 
 [Who wins, and from what size](../results/winners.csv) · [Quantum times](../results/quantum-times.csv) ·
 [Sample sizes](../results/sample-sizes.csv) · [Quantum work](../results/quantum-work.csv) ·
-[DuckDB timings](../../data-warehouse/notes/classical-baseline.md)
+[DuckDB timings](../../data-warehouse/notes/classical-baseline.md) ·
+[GitHub Actions run that reproduced the results files](https://github.com/ctsquire/quantum-reality-checks/actions/runs/51087725904)
 
 ![Who estimates the rate first, at each table size and precision](../results/winners.png)
 
