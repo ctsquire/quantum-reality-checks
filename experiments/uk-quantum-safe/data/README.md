@@ -108,6 +108,12 @@ Four things to watch:
 - **Most papers from 2025 and 2026 are preprints**, meaning other experts may not have formally
   checked them yet.
 
+**To compare these rows fairly**, see [the same estimates on common
+hardware](../notes/common-hardware.md). It takes only the logical qubits and gate counts from this
+table and works out the physical qubits and time again on the same machine models. That reuses an
+established Microsoft method, the QDK resource estimator's `AccountForEstimates`. The comparison is
+ours.
+
 ## `expert_timelines.csv`
 
 These come from one survey of 26 experts: the Global Risk Institute's *Quantum Threat Timeline
