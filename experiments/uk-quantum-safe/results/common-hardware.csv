@@ -1,0 +1,193 @@
+id,target,logical_qubits,gate_count,gate_type,estimator_input,gate_count_basis,counts_bound,profile,error_budget,code_distance,physical_qubits,runtime_hours,runtime_covers,qdk_version,estimator_api
+gidney-ekera-2019-rsa2048,RSA-2048,6189,2700000000,Toffoli+T/2,cczCount,per_run,estimate,qubit_gate_us_e3/surface_code,0.001,31,24571044,41850.0,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+gidney-ekera-2019-rsa2048,RSA-2048,6189,2700000000,Toffoli+T/2,cczCount,per_run,estimate,qubit_gate_us_e4/surface_code,0.001,15,5779060,20250.0,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+gidney-ekera-2019-rsa2048,RSA-2048,6189,2700000000,Toffoli+T/2,cczCount,per_run,estimate,qubit_gate_ns_e3/surface_code,0.001,31,25157404,27.9,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+gidney-ekera-2019-rsa2048,RSA-2048,6189,2700000000,Toffoli+T/2,cczCount,per_run,estimate,qubit_gate_ns_e4/surface_code,0.001,15,5974900,13.5,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+gidney-ekera-2019-rsa2048,RSA-2048,6189,2700000000,Toffoli+T/2,cczCount,per_run,estimate,qubit_maj_ns_e4/surface_code,0.001,27,48088716,121.5,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+gidney-ekera-2019-rsa2048,RSA-2048,6189,2700000000,Toffoli+T/2,cczCount,per_run,estimate,qubit_maj_ns_e4/floquet_code,0.001,17,17078568,11.475,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+gidney-ekera-2019-rsa2048,RSA-2048,6189,2700000000,Toffoli+T/2,cczCount,per_run,estimate,qubit_maj_ns_e6/surface_code,0.001,11,3153364,49.5,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+gidney-ekera-2019-rsa2048,RSA-2048,6189,2700000000,Toffoli+T/2,cczCount,per_run,estimate,qubit_maj_ns_e6/floquet_code,0.001,9,5205736,6.075,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+gidney-2025-rsa2048,RSA-2048,1399,6500000000,Toffoli,cczCount,expected,estimate,qubit_gate_us_e3/surface_code,0.001,31,6049970,100750.0000465,average total including failed runs,1.35.0,qdk.estimator.LogicalCounts.estimate
+gidney-2025-rsa2048,RSA-2048,1399,6500000000,Toffoli,cczCount,expected,estimate,qubit_gate_us_e4/surface_code,0.001,15,1415410,48750.0000225,average total including failed runs,1.35.0,qdk.estimator.LogicalCounts.estimate
+gidney-2025-rsa2048,RSA-2048,1399,6500000000,Toffoli,cczCount,expected,estimate,qubit_gate_ns_e3/surface_code,0.001,31,6574850,67.16666669766667,average total including failed runs,1.35.0,qdk.estimator.LogicalCounts.estimate
+gidney-2025-rsa2048,RSA-2048,1399,6500000000,Toffoli,cczCount,expected,estimate,qubit_gate_ns_e4/surface_code,0.001,15,1611250,32.500000015,average total including failed runs,1.35.0,qdk.estimator.LogicalCounts.estimate
+gidney-2025-rsa2048,RSA-2048,1399,6500000000,Toffoli,cczCount,expected,estimate,qubit_maj_ns_e4/surface_code,0.001,27,33950490,292.500000135,average total including failed runs,1.35.0,qdk.estimator.LogicalCounts.estimate
+gidney-2025-rsa2048,RSA-2048,1399,6500000000,Toffoli,cczCount,expected,estimate,qubit_maj_ns_e4/floquet_code,0.001,15,3995860,24.375000011250002,average total including failed runs,1.35.0,qdk.estimator.LogicalCounts.estimate
+gidney-2025-rsa2048,RSA-2048,1399,6500000000,Toffoli,cczCount,expected,estimate,qubit_maj_ns_e6/surface_code,0.001,11,806690,119.16666672166666,average total including failed runs,1.35.0,qdk.estimator.LogicalCounts.estimate
+gidney-2025-rsa2048,RSA-2048,1399,6500000000,Toffoli,cczCount,expected,estimate,qubit_maj_ns_e6/floquet_code,0.001,7,1108180,11.37500000525,average total including failed runs,1.35.0,qdk.estimator.LogicalCounts.estimate
+cain-2026-rsa2048-space,RSA-2048,1399,6500000000,Toffoli,cczCount,expected,estimate,qubit_gate_us_e3/surface_code,0.001,31,6049970,100750.0000465,average total including failed runs,1.35.0,qdk.estimator.LogicalCounts.estimate
+cain-2026-rsa2048-space,RSA-2048,1399,6500000000,Toffoli,cczCount,expected,estimate,qubit_gate_us_e4/surface_code,0.001,15,1415410,48750.0000225,average total including failed runs,1.35.0,qdk.estimator.LogicalCounts.estimate
+cain-2026-rsa2048-space,RSA-2048,1399,6500000000,Toffoli,cczCount,expected,estimate,qubit_gate_ns_e3/surface_code,0.001,31,6574850,67.16666669766667,average total including failed runs,1.35.0,qdk.estimator.LogicalCounts.estimate
+cain-2026-rsa2048-space,RSA-2048,1399,6500000000,Toffoli,cczCount,expected,estimate,qubit_gate_ns_e4/surface_code,0.001,15,1611250,32.500000015,average total including failed runs,1.35.0,qdk.estimator.LogicalCounts.estimate
+cain-2026-rsa2048-space,RSA-2048,1399,6500000000,Toffoli,cczCount,expected,estimate,qubit_maj_ns_e4/surface_code,0.001,27,33950490,292.500000135,average total including failed runs,1.35.0,qdk.estimator.LogicalCounts.estimate
+cain-2026-rsa2048-space,RSA-2048,1399,6500000000,Toffoli,cczCount,expected,estimate,qubit_maj_ns_e4/floquet_code,0.001,15,3995860,24.375000011250002,average total including failed runs,1.35.0,qdk.estimator.LogicalCounts.estimate
+cain-2026-rsa2048-space,RSA-2048,1399,6500000000,Toffoli,cczCount,expected,estimate,qubit_maj_ns_e6/surface_code,0.001,11,806690,119.16666672166666,average total including failed runs,1.35.0,qdk.estimator.LogicalCounts.estimate
+cain-2026-rsa2048-space,RSA-2048,1399,6500000000,Toffoli,cczCount,expected,estimate,qubit_maj_ns_e6/floquet_code,0.001,7,1108180,11.37500000525,average total including failed runs,1.35.0,qdk.estimator.LogicalCounts.estimate
+cain-2026-rsa2048-balanced,RSA-2048,1399,6500000000,Toffoli,cczCount,expected,estimate,qubit_gate_us_e3/surface_code,0.001,31,6049970,100750.0000465,average total including failed runs,1.35.0,qdk.estimator.LogicalCounts.estimate
+cain-2026-rsa2048-balanced,RSA-2048,1399,6500000000,Toffoli,cczCount,expected,estimate,qubit_gate_us_e4/surface_code,0.001,15,1415410,48750.0000225,average total including failed runs,1.35.0,qdk.estimator.LogicalCounts.estimate
+cain-2026-rsa2048-balanced,RSA-2048,1399,6500000000,Toffoli,cczCount,expected,estimate,qubit_gate_ns_e3/surface_code,0.001,31,6574850,67.16666669766667,average total including failed runs,1.35.0,qdk.estimator.LogicalCounts.estimate
+cain-2026-rsa2048-balanced,RSA-2048,1399,6500000000,Toffoli,cczCount,expected,estimate,qubit_gate_ns_e4/surface_code,0.001,15,1611250,32.500000015,average total including failed runs,1.35.0,qdk.estimator.LogicalCounts.estimate
+cain-2026-rsa2048-balanced,RSA-2048,1399,6500000000,Toffoli,cczCount,expected,estimate,qubit_maj_ns_e4/surface_code,0.001,27,33950490,292.500000135,average total including failed runs,1.35.0,qdk.estimator.LogicalCounts.estimate
+cain-2026-rsa2048-balanced,RSA-2048,1399,6500000000,Toffoli,cczCount,expected,estimate,qubit_maj_ns_e4/floquet_code,0.001,15,3995860,24.375000011250002,average total including failed runs,1.35.0,qdk.estimator.LogicalCounts.estimate
+cain-2026-rsa2048-balanced,RSA-2048,1399,6500000000,Toffoli,cczCount,expected,estimate,qubit_maj_ns_e6/surface_code,0.001,11,806690,119.16666672166666,average total including failed runs,1.35.0,qdk.estimator.LogicalCounts.estimate
+cain-2026-rsa2048-balanced,RSA-2048,1399,6500000000,Toffoli,cczCount,expected,estimate,qubit_maj_ns_e6/floquet_code,0.001,7,1108180,11.37500000525,average total including failed runs,1.35.0,qdk.estimator.LogicalCounts.estimate
+cain-2026-rsa2048-time,RSA-2048,6144,5300000000,Toffoli,cczCount,per_run,estimate,qubit_gate_us_e3/surface_code,0.001,33,27598958,87450.00006600001,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+cain-2026-rsa2048-time,RSA-2048,6144,5300000000,Toffoli,cczCount,per_run,estimate,qubit_gate_us_e4/surface_code,0.001,17,7325998,45050.000034,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+cain-2026-rsa2048-time,RSA-2048,6144,5300000000,Toffoli,cczCount,per_run,estimate,qubit_gate_ns_e3/surface_code,0.001,33,28130238,58.300000044,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+cain-2026-rsa2048-time,RSA-2048,6144,5300000000,Toffoli,cczCount,per_run,estimate,qubit_gate_ns_e4/surface_code,0.001,17,7503358,30.033333356,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+cain-2026-rsa2048-time,RSA-2048,6144,5300000000,Toffoli,cczCount,per_run,estimate,qubit_maj_ns_e4/surface_code,0.001,29,49343502,256.16666685999996,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+cain-2026-rsa2048-time,RSA-2048,6144,5300000000,Toffoli,cczCount,per_run,estimate,qubit_maj_ns_e4/floquet_code,0.001,17,16961724,22.525000017,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+cain-2026-rsa2048-time,RSA-2048,6144,5300000000,Toffoli,cczCount,per_run,estimate,qubit_maj_ns_e6/surface_code,0.001,11,3131342,97.16666674,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+cain-2026-rsa2048-time,RSA-2048,6144,5300000000,Toffoli,cczCount,per_run,estimate,qubit_maj_ns_e6/floquet_code,0.001,9,5170428,11.925000009,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+cain-2026-ecc256-space,ECC-256,1200,90000000,Toffoli,cczCount,per_run,estimate,qubit_gate_us_e3/surface_code,0.001,27,3960942,1215.0,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+cain-2026-ecc256-space,ECC-256,1200,90000000,Toffoli,cczCount,per_run,estimate,qubit_gate_us_e4/surface_code,0.001,13,917262,585.0,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+cain-2026-ecc256-space,ECC-256,1200,90000000,Toffoli,cczCount,per_run,estimate,qubit_gate_ns_e3/surface_code,0.001,27,4209982,0.81,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+cain-2026-ecc256-space,ECC-256,1200,90000000,Toffoli,cczCount,per_run,estimate,qubit_gate_ns_e4/surface_code,0.001,13,954102,0.39,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+cain-2026-ecc256-space,ECC-256,1200,90000000,Toffoli,cczCount,per_run,estimate,qubit_maj_ns_e4/surface_code,0.001,23,3349542,3.45,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+cain-2026-ecc256-space,ECC-256,1200,90000000,Toffoli,cczCount,per_run,estimate,qubit_maj_ns_e4/floquet_code,0.001,13,2985228,0.2925,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+cain-2026-ecc256-space,ECC-256,1200,90000000,Toffoli,cczCount,per_run,estimate,qubit_maj_ns_e6/surface_code,0.001,9,508518,1.35,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+cain-2026-ecc256-space,ECC-256,1200,90000000,Toffoli,cczCount,per_run,estimate,qubit_maj_ns_e6/floquet_code,0.001,7,942556,0.1575,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+cain-2026-ecc256-balanced,ECC-256,1200,90000000,Toffoli,cczCount,per_run,estimate,qubit_gate_us_e3/surface_code,0.001,27,3960942,1215.0,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+cain-2026-ecc256-balanced,ECC-256,1200,90000000,Toffoli,cczCount,per_run,estimate,qubit_gate_us_e4/surface_code,0.001,13,917262,585.0,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+cain-2026-ecc256-balanced,ECC-256,1200,90000000,Toffoli,cczCount,per_run,estimate,qubit_gate_ns_e3/surface_code,0.001,27,4209982,0.81,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+cain-2026-ecc256-balanced,ECC-256,1200,90000000,Toffoli,cczCount,per_run,estimate,qubit_gate_ns_e4/surface_code,0.001,13,954102,0.39,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+cain-2026-ecc256-balanced,ECC-256,1200,90000000,Toffoli,cczCount,per_run,estimate,qubit_maj_ns_e4/surface_code,0.001,23,3349542,3.45,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+cain-2026-ecc256-balanced,ECC-256,1200,90000000,Toffoli,cczCount,per_run,estimate,qubit_maj_ns_e4/floquet_code,0.001,13,2985228,0.2925,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+cain-2026-ecc256-balanced,ECC-256,1200,90000000,Toffoli,cczCount,per_run,estimate,qubit_maj_ns_e6/surface_code,0.001,9,508518,1.35,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+cain-2026-ecc256-balanced,ECC-256,1200,90000000,Toffoli,cczCount,per_run,estimate,qubit_maj_ns_e6/floquet_code,0.001,7,942556,0.1575,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+cain-2026-ecc256-time,ECC-256,1450,70000000,Toffoli,cczCount,per_run,estimate,qubit_gate_us_e3/surface_code,0.001,27,4704522,945.0,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+cain-2026-ecc256-time,ECC-256,1450,70000000,Toffoli,cczCount,per_run,estimate,qubit_gate_us_e4/surface_code,0.001,13,1089642,455.0,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+cain-2026-ecc256-time,ECC-256,1450,70000000,Toffoli,cczCount,per_run,estimate,qubit_gate_ns_e3/surface_code,0.001,27,4953562,0.63,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+cain-2026-ecc256-time,ECC-256,1450,70000000,Toffoli,cczCount,per_run,estimate,qubit_gate_ns_e4/surface_code,0.001,13,1126482,0.30333333333333334,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+cain-2026-ecc256-time,ECC-256,1450,70000000,Toffoli,cczCount,per_run,estimate,qubit_maj_ns_e4/surface_code,0.001,23,3889122,2.683333333333333,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+cain-2026-ecc256-time,ECC-256,1450,70000000,Toffoli,cczCount,per_run,estimate,qubit_maj_ns_e4/floquet_code,0.001,13,3378948,0.2275,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+cain-2026-ecc256-time,ECC-256,1450,70000000,Toffoli,cczCount,per_run,estimate,qubit_maj_ns_e6/surface_code,0.001,9,591138,1.05,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+cain-2026-ecc256-time,ECC-256,1450,70000000,Toffoli,cczCount,per_run,estimate,qubit_maj_ns_e6/floquet_code,0.001,7,1066996,0.1225,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+roetteler-2017-p256,ECC-256,2330,126000000000,Toffoli,cczCount,per_run,estimate,qubit_gate_us_e3/surface_code,0.001,35,12259700,2205000.0,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+roetteler-2017-p256,ECC-256,2330,126000000000,Toffoli,cczCount,per_run,estimate,qubit_gate_us_e4/surface_code,0.001,17,2917244,1071000.0,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+roetteler-2017-p256,ECC-256,2330,126000000000,Toffoli,cczCount,per_run,estimate,qubit_gate_ns_e3/surface_code,0.001,35,12691460,1470.0,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+roetteler-2017-p256,ECC-256,2330,126000000000,Toffoli,cczCount,per_run,estimate,qubit_gate_ns_e4/surface_code,0.001,17,3077244,714.0,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+roetteler-2017-p256,ECC-256,2330,126000000000,Toffoli,cczCount,per_run,estimate,qubit_maj_ns_e4/surface_code,0.001,29,72515036,6090.0,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+roetteler-2017-p256,ECC-256,2330,126000000000,Toffoli,cczCount,per_run,estimate,qubit_maj_ns_e4/floquet_code,0.001,17,40605432,535.5,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+roetteler-2017-p256,ECC-256,2330,126000000000,Toffoli,cczCount,per_run,estimate,qubit_maj_ns_e6/surface_code,0.001,11,1264796,2310.0,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+roetteler-2017-p256,ECC-256,2330,126000000000,Toffoli,cczCount,per_run,estimate,qubit_maj_ns_e6/floquet_code,0.001,9,2177784,283.5,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+haner-2020-p256-lowwidth,ECC-256,2124,7387343749,T,tCount,per_run,estimate,qubit_gate_us_e3/surface_code,0.001,31,8693360,38167.942718666665,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+haner-2020-p256-lowwidth,ECC-256,2124,7387343749,T,tCount,per_run,estimate,qubit_gate_us_e4/surface_code,0.001,15,2052120,18468.359379999998,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+haner-2020-p256-lowwidth,ECC-256,2124,7387343749,T,tCount,per_run,estimate,qubit_gate_ns_e3/surface_code,0.001,31,9134400,25.445295145777777,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+haner-2020-p256-lowwidth,ECC-256,2124,7387343749,T,tCount,per_run,estimate,qubit_gate_ns_e4/surface_code,0.001,15,2195000,12.312239586666665,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+haner-2020-p256-lowwidth,ECC-256,2124,7387343749,T,tCount,per_run,estimate,qubit_maj_ns_e4/surface_code,0.001,27,7293240,110.81015628,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+haner-2020-p256-lowwidth,ECC-256,2124,7387343749,T,tCount,per_run,estimate,qubit_maj_ns_e4/floquet_code,0.001,15,5224560,9.234179690000001,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+haner-2020-p256-lowwidth,ECC-256,2124,7387343749,T,tCount,per_run,estimate,qubit_maj_ns_e6/surface_code,0.001,9,801720,36.936718760000005,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+haner-2020-p256-lowwidth,ECC-256,2124,7387343749,T,tCount,per_run,estimate,qubit_maj_ns_e6/floquet_code,0.001,7,1368240,4.309283855333333,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+haner-2020-p256-lowt,ECC-256,2619,2319282340,T,tCount,per_run,estimate,qubit_gate_us_e3/surface_code,0.001,29,9288648,11209.864652999999,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+haner-2020-p256-lowt,ECC-256,2619,2319282340,T,tCount,per_run,estimate,qubit_gate_us_e4/surface_code,0.001,15,2471200,5798.205855,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+haner-2020-p256-lowt,ECC-256,2619,2319282340,T,tCount,per_run,estimate,qubit_gate_ns_e3/surface_code,0.001,29,9771928,7.473243102,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+haner-2020-p256-lowt,ECC-256,2619,2319282340,T,tCount,per_run,estimate,qubit_gate_ns_e4/surface_code,0.001,15,2630800,3.8654705700000003,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+haner-2020-p256-lowt,ECC-256,2619,2319282340,T,tCount,per_run,estimate,qubit_maj_ns_e4/surface_code,0.001,27,8359472,34.78923513,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+haner-2020-p256-lowt,ECC-256,2619,2319282340,T,tCount,per_run,estimate,qubit_maj_ns_e4/floquet_code,0.001,15,6240608,2.8991029275,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+haner-2020-p256-lowt,ECC-256,2619,2319282340,T,tCount,per_run,estimate,qubit_maj_ns_e6/surface_code,0.001,9,952848,11.59641171,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+haner-2020-p256-lowt,ECC-256,2619,2319282340,T,tCount,per_run,estimate,qubit_maj_ns_e6/floquet_code,0.001,7,1613216,1.3529146994999999,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+haner-2020-p256-lowdepth,ECC-256,2871,5755256177,T,tCount,per_run,estimate,qubit_gate_us_e3/surface_code,0.001,31,11605190,29735.490253,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+haner-2020-p256-lowdepth,ECC-256,2871,5755256177,T,tCount,per_run,estimate,qubit_gate_us_e4/surface_code,0.001,15,2733870,14388.140444999999,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+haner-2020-p256-lowdepth,ECC-256,2871,5755256177,T,tCount,per_run,estimate,qubit_gate_ns_e3/surface_code,0.001,31,12046230,19.823660168666667,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+haner-2020-p256-lowdepth,ECC-256,2871,5755256177,T,tCount,per_run,estimate,qubit_gate_ns_e4/surface_code,0.001,15,2876750,9.592093629999999,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+haner-2020-p256-lowdepth,ECC-256,2871,5755256177,T,tCount,per_run,estimate,qubit_maj_ns_e4/surface_code,0.001,27,9437310,86.32884267,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+haner-2020-p256-lowdepth,ECC-256,2871,5755256177,T,tCount,per_run,estimate,qubit_maj_ns_e4/floquet_code,0.001,15,6757740,7.1940702225,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+haner-2020-p256-lowdepth,ECC-256,2871,5755256177,T,tCount,per_run,estimate,qubit_maj_ns_e6/surface_code,0.001,9,1047150,28.77628089,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+haner-2020-p256-lowdepth,ECC-256,2871,5755256177,T,tCount,per_run,estimate,qubit_maj_ns_e6/floquet_code,0.001,7,1737900,3.3572327704999996,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+litinski-2023-ecc256-single-key,ECC-256,3000,218000000,Toffoli,cczCount,per_run,estimate,qubit_gate_us_e3/surface_code,0.001,29,10650632,3161.0,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+litinski-2023-ecc256-single-key,ECC-256,3000,218000000,Toffoli,cczCount,per_run,estimate,qubit_gate_us_e4/surface_code,0.001,15,2833120,1635.0,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+litinski-2023-ecc256-single-key,ECC-256,3000,218000000,Toffoli,cczCount,per_run,estimate,qubit_gate_ns_e3/surface_code,0.001,29,10887512,2.107333333333333,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+litinski-2023-ecc256-single-key,ECC-256,3000,218000000,Toffoli,cczCount,per_run,estimate,qubit_gate_ns_e4/surface_code,0.001,15,2868120,1.09,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+litinski-2023-ecc256-single-key,ECC-256,3000,218000000,Toffoli,cczCount,per_run,estimate,qubit_maj_ns_e4/surface_code,0.001,25,8400600,9.083333333333334,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+litinski-2023-ecc256-single-key,ECC-256,3000,218000000,Toffoli,cczCount,per_run,estimate,qubit_maj_ns_e4/floquet_code,0.001,15,7180272,0.8175,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+litinski-2023-ecc256-single-key,ECC-256,3000,218000000,Toffoli,cczCount,per_run,estimate,qubit_maj_ns_e6/surface_code,0.001,9,1100952,3.27,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+litinski-2023-ecc256-single-key,ECC-256,3000,218000000,Toffoli,cczCount,per_run,estimate,qubit_maj_ns_e6/floquet_code,0.001,7,1834864,0.3815,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+litinski-2023-ecc256-grid-1us,ECC-256,3000,109000000,Toffoli,cczCount,per_block,estimate,qubit_gate_us_e3/surface_code,0.001,29,10650632,1580.5,one block (half of a run),1.35.0,qdk.estimator.LogicalCounts.estimate
+litinski-2023-ecc256-grid-1us,ECC-256,3000,109000000,Toffoli,cczCount,per_block,estimate,qubit_gate_us_e4/surface_code,0.001,15,2833120,817.5,one block (half of a run),1.35.0,qdk.estimator.LogicalCounts.estimate
+litinski-2023-ecc256-grid-1us,ECC-256,3000,109000000,Toffoli,cczCount,per_block,estimate,qubit_gate_ns_e3/surface_code,0.001,29,10887512,1.0536666666666665,one block (half of a run),1.35.0,qdk.estimator.LogicalCounts.estimate
+litinski-2023-ecc256-grid-1us,ECC-256,3000,109000000,Toffoli,cczCount,per_block,estimate,qubit_gate_ns_e4/surface_code,0.001,15,2868120,0.545,one block (half of a run),1.35.0,qdk.estimator.LogicalCounts.estimate
+litinski-2023-ecc256-grid-1us,ECC-256,3000,109000000,Toffoli,cczCount,per_block,estimate,qubit_maj_ns_e4/surface_code,0.001,25,8361400,4.541666666666667,one block (half of a run),1.35.0,qdk.estimator.LogicalCounts.estimate
+litinski-2023-ecc256-grid-1us,ECC-256,3000,109000000,Toffoli,cczCount,per_block,estimate,qubit_maj_ns_e4/floquet_code,0.001,15,7180272,0.40875,one block (half of a run),1.35.0,qdk.estimator.LogicalCounts.estimate
+litinski-2023-ecc256-grid-1us,ECC-256,3000,109000000,Toffoli,cczCount,per_block,estimate,qubit_maj_ns_e6/surface_code,0.001,9,1100952,1.635,one block (half of a run),1.35.0,qdk.estimator.LogicalCounts.estimate
+litinski-2023-ecc256-grid-1us,ECC-256,3000,109000000,Toffoli,cczCount,per_block,estimate,qubit_maj_ns_e6/floquet_code,0.001,7,1834864,0.19075,one block (half of a run),1.35.0,qdk.estimator.LogicalCounts.estimate
+litinski-2023-ecc256-grid-1ms,ECC-256,3000,109000000,Toffoli,cczCount,per_block,estimate,qubit_gate_us_e3/surface_code,0.001,29,10650632,1580.5,one block (half of a run),1.35.0,qdk.estimator.LogicalCounts.estimate
+litinski-2023-ecc256-grid-1ms,ECC-256,3000,109000000,Toffoli,cczCount,per_block,estimate,qubit_gate_us_e4/surface_code,0.001,15,2833120,817.5,one block (half of a run),1.35.0,qdk.estimator.LogicalCounts.estimate
+litinski-2023-ecc256-grid-1ms,ECC-256,3000,109000000,Toffoli,cczCount,per_block,estimate,qubit_gate_ns_e3/surface_code,0.001,29,10887512,1.0536666666666665,one block (half of a run),1.35.0,qdk.estimator.LogicalCounts.estimate
+litinski-2023-ecc256-grid-1ms,ECC-256,3000,109000000,Toffoli,cczCount,per_block,estimate,qubit_gate_ns_e4/surface_code,0.001,15,2868120,0.545,one block (half of a run),1.35.0,qdk.estimator.LogicalCounts.estimate
+litinski-2023-ecc256-grid-1ms,ECC-256,3000,109000000,Toffoli,cczCount,per_block,estimate,qubit_maj_ns_e4/surface_code,0.001,25,8361400,4.541666666666667,one block (half of a run),1.35.0,qdk.estimator.LogicalCounts.estimate
+litinski-2023-ecc256-grid-1ms,ECC-256,3000,109000000,Toffoli,cczCount,per_block,estimate,qubit_maj_ns_e4/floquet_code,0.001,15,7180272,0.40875,one block (half of a run),1.35.0,qdk.estimator.LogicalCounts.estimate
+litinski-2023-ecc256-grid-1ms,ECC-256,3000,109000000,Toffoli,cczCount,per_block,estimate,qubit_maj_ns_e6/surface_code,0.001,9,1100952,1.635,one block (half of a run),1.35.0,qdk.estimator.LogicalCounts.estimate
+litinski-2023-ecc256-grid-1ms,ECC-256,3000,109000000,Toffoli,cczCount,per_block,estimate,qubit_maj_ns_e6/floquet_code,0.001,7,1834864,0.19075,one block (half of a run),1.35.0,qdk.estimator.LogicalCounts.estimate
+litinski-2023-ecc256-av-1ms,ECC-256,3000,109000000,Toffoli,cczCount,per_block,estimate,qubit_gate_us_e3/surface_code,0.001,29,10650632,1580.5,one block (half of a run),1.35.0,qdk.estimator.LogicalCounts.estimate
+litinski-2023-ecc256-av-1ms,ECC-256,3000,109000000,Toffoli,cczCount,per_block,estimate,qubit_gate_us_e4/surface_code,0.001,15,2833120,817.5,one block (half of a run),1.35.0,qdk.estimator.LogicalCounts.estimate
+litinski-2023-ecc256-av-1ms,ECC-256,3000,109000000,Toffoli,cczCount,per_block,estimate,qubit_gate_ns_e3/surface_code,0.001,29,10887512,1.0536666666666665,one block (half of a run),1.35.0,qdk.estimator.LogicalCounts.estimate
+litinski-2023-ecc256-av-1ms,ECC-256,3000,109000000,Toffoli,cczCount,per_block,estimate,qubit_gate_ns_e4/surface_code,0.001,15,2868120,0.545,one block (half of a run),1.35.0,qdk.estimator.LogicalCounts.estimate
+litinski-2023-ecc256-av-1ms,ECC-256,3000,109000000,Toffoli,cczCount,per_block,estimate,qubit_maj_ns_e4/surface_code,0.001,25,8361400,4.541666666666667,one block (half of a run),1.35.0,qdk.estimator.LogicalCounts.estimate
+litinski-2023-ecc256-av-1ms,ECC-256,3000,109000000,Toffoli,cczCount,per_block,estimate,qubit_maj_ns_e4/floquet_code,0.001,15,7180272,0.40875,one block (half of a run),1.35.0,qdk.estimator.LogicalCounts.estimate
+litinski-2023-ecc256-av-1ms,ECC-256,3000,109000000,Toffoli,cczCount,per_block,estimate,qubit_maj_ns_e6/surface_code,0.001,9,1100952,1.635,one block (half of a run),1.35.0,qdk.estimator.LogicalCounts.estimate
+litinski-2023-ecc256-av-1ms,ECC-256,3000,109000000,Toffoli,cczCount,per_block,estimate,qubit_maj_ns_e6/floquet_code,0.001,7,1834864,0.19075,one block (half of a run),1.35.0,qdk.estimator.LogicalCounts.estimate
+gu-2025-p256,ECC-256,4352,1330000000,Toffoli,cczCount,per_run,estimate,qubit_gate_us_e3/surface_code,0.001,31,17440424,20615.0,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+gu-2025-p256,ECC-256,4352,1330000000,Toffoli,cczCount,per_run,estimate,qubit_gate_us_e4/surface_code,0.001,15,4109560,9975.0,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+gu-2025-p256,ECC-256,4352,1330000000,Toffoli,cczCount,per_run,estimate,qubit_gate_ns_e3/surface_code,0.001,31,18026784,13.743333333333334,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+gu-2025-p256,ECC-256,4352,1330000000,Toffoli,cczCount,per_run,estimate,qubit_gate_ns_e4/surface_code,0.001,15,4305400,6.65,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+gu-2025-p256,ECC-256,4352,1330000000,Toffoli,cczCount,per_run,estimate,qubit_maj_ns_e4/surface_code,0.001,27,14130936,59.85,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+gu-2025-p256,ECC-256,4352,1330000000,Toffoli,cczCount,per_run,estimate,qubit_maj_ns_e4/floquet_code,0.001,15,10054704,4.9875,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+gu-2025-p256,ECC-256,4352,1330000000,Toffoli,cczCount,per_run,estimate,qubit_maj_ns_e6/surface_code,0.001,9,1561464,19.95,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+gu-2025-p256,ECC-256,4352,1330000000,Toffoli,cczCount,per_run,estimate,qubit_maj_ns_e6/floquet_code,0.001,7,2569008,2.3275,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+babbush-2026-ecc256-fewqubits,ECC-256,1200,90000000,Toffoli,cczCount,per_run,upper_bound,qubit_gate_us_e3/surface_code,0.001,27,3960942,1215.0,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+babbush-2026-ecc256-fewqubits,ECC-256,1200,90000000,Toffoli,cczCount,per_run,upper_bound,qubit_gate_us_e4/surface_code,0.001,13,917262,585.0,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+babbush-2026-ecc256-fewqubits,ECC-256,1200,90000000,Toffoli,cczCount,per_run,upper_bound,qubit_gate_ns_e3/surface_code,0.001,27,4209982,0.81,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+babbush-2026-ecc256-fewqubits,ECC-256,1200,90000000,Toffoli,cczCount,per_run,upper_bound,qubit_gate_ns_e4/surface_code,0.001,13,954102,0.39,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+babbush-2026-ecc256-fewqubits,ECC-256,1200,90000000,Toffoli,cczCount,per_run,upper_bound,qubit_maj_ns_e4/surface_code,0.001,23,3349542,3.45,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+babbush-2026-ecc256-fewqubits,ECC-256,1200,90000000,Toffoli,cczCount,per_run,upper_bound,qubit_maj_ns_e4/floquet_code,0.001,13,2985228,0.2925,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+babbush-2026-ecc256-fewqubits,ECC-256,1200,90000000,Toffoli,cczCount,per_run,upper_bound,qubit_maj_ns_e6/surface_code,0.001,9,508518,1.35,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+babbush-2026-ecc256-fewqubits,ECC-256,1200,90000000,Toffoli,cczCount,per_run,upper_bound,qubit_maj_ns_e6/floquet_code,0.001,7,942556,0.1575,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+babbush-2026-ecc256-fewgates,ECC-256,1450,70000000,Toffoli,cczCount,per_run,upper_bound,qubit_gate_us_e3/surface_code,0.001,27,4704522,945.0,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+babbush-2026-ecc256-fewgates,ECC-256,1450,70000000,Toffoli,cczCount,per_run,upper_bound,qubit_gate_us_e4/surface_code,0.001,13,1089642,455.0,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+babbush-2026-ecc256-fewgates,ECC-256,1450,70000000,Toffoli,cczCount,per_run,upper_bound,qubit_gate_ns_e3/surface_code,0.001,27,4953562,0.63,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+babbush-2026-ecc256-fewgates,ECC-256,1450,70000000,Toffoli,cczCount,per_run,upper_bound,qubit_gate_ns_e4/surface_code,0.001,13,1126482,0.30333333333333334,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+babbush-2026-ecc256-fewgates,ECC-256,1450,70000000,Toffoli,cczCount,per_run,upper_bound,qubit_maj_ns_e4/surface_code,0.001,23,3889122,2.683333333333333,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+babbush-2026-ecc256-fewgates,ECC-256,1450,70000000,Toffoli,cczCount,per_run,upper_bound,qubit_maj_ns_e4/floquet_code,0.001,13,3378948,0.2275,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+babbush-2026-ecc256-fewgates,ECC-256,1450,70000000,Toffoli,cczCount,per_run,upper_bound,qubit_maj_ns_e6/surface_code,0.001,9,591138,1.05,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+babbush-2026-ecc256-fewgates,ECC-256,1450,70000000,Toffoli,cczCount,per_run,upper_bound,qubit_maj_ns_e6/floquet_code,0.001,7,1066996,0.1225,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+schrottenloher-2026-secp256k1-1208,ECC-256,1208,72425781,Toffoli,cczCount,per_run,estimate,qubit_gate_us_e3/surface_code,0.001,27,3985728,977.7480435,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+schrottenloher-2026-secp256k1-1208,ECC-256,1208,72425781,Toffoli,cczCount,per_run,estimate,qubit_gate_us_e4/surface_code,0.001,13,923008,470.76757649999996,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+schrottenloher-2026-secp256k1-1208,ECC-256,1208,72425781,Toffoli,cczCount,per_run,estimate,qubit_gate_ns_e3/surface_code,0.001,27,4234768,0.6518320289999999,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+schrottenloher-2026-secp256k1-1208,ECC-256,1208,72425781,Toffoli,cczCount,per_run,estimate,qubit_gate_ns_e4/surface_code,0.001,13,959848,0.313845051,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+schrottenloher-2026-secp256k1-1208,ECC-256,1208,72425781,Toffoli,cczCount,per_run,estimate,qubit_maj_ns_e4/surface_code,0.001,23,3367528,2.7763216049999997,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+schrottenloher-2026-secp256k1-1208,ECC-256,1208,72425781,Toffoli,cczCount,per_run,estimate,qubit_maj_ns_e4/floquet_code,0.001,13,2998352,0.23538378825,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+schrottenloher-2026-secp256k1-1208,ECC-256,1208,72425781,Toffoli,cczCount,per_run,estimate,qubit_maj_ns_e6/surface_code,0.001,9,511272,1.086386715,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+schrottenloher-2026-secp256k1-1208,ECC-256,1208,72425781,Toffoli,cczCount,per_run,estimate,qubit_maj_ns_e6/floquet_code,0.001,7,946704,0.12674511675,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+schrottenloher-2026-secp256k1-1462,ECC-256,1462,57617351,Toffoli,cczCount,per_run,estimate,qubit_gate_us_e3/surface_code,0.001,27,4670532,777.8342385,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+schrottenloher-2026-secp256k1-1462,ECC-256,1462,57617351,Toffoli,cczCount,per_run,estimate,qubit_gate_us_e4/surface_code,0.001,13,1098092,374.5127815,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+schrottenloher-2026-secp256k1-1462,ECC-256,1462,57617351,Toffoli,cczCount,per_run,estimate,qubit_gate_ns_e3/surface_code,0.001,27,4990012,0.518556159,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+schrottenloher-2026-secp256k1-1462,ECC-256,1462,57617351,Toffoli,cczCount,per_run,estimate,qubit_gate_ns_e4/surface_code,0.001,13,1134932,0.24967518766666666,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+schrottenloher-2026-secp256k1-1462,ECC-256,1462,57617351,Toffoli,cczCount,per_run,estimate,qubit_maj_ns_e4/surface_code,0.001,23,3915572,2.208665121666667,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+schrottenloher-2026-secp256k1-1462,ECC-256,1462,57617351,Toffoli,cczCount,per_run,estimate,qubit_maj_ns_e4/floquet_code,0.001,13,3398248,0.18725639075,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+schrottenloher-2026-secp256k1-1462,ECC-256,1462,57617351,Toffoli,cczCount,per_run,estimate,qubit_maj_ns_e6/surface_code,0.001,9,595188,0.864260265,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+schrottenloher-2026-secp256k1-1462,ECC-256,1462,57617351,Toffoli,cczCount,per_run,estimate,qubit_maj_ns_e6/floquet_code,0.001,7,1073096,0.10083036425,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+schrottenloher-2026-anyprime-1208,ECC-256,1208,106037550,Toffoli,cczCount,per_run,estimate,qubit_gate_us_e3/surface_code,0.001,27,3985728,1431.506925,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+schrottenloher-2026-anyprime-1208,ECC-256,1208,106037550,Toffoli,cczCount,per_run,estimate,qubit_gate_us_e4/surface_code,0.001,13,923008,689.244075,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+schrottenloher-2026-anyprime-1208,ECC-256,1208,106037550,Toffoli,cczCount,per_run,estimate,qubit_gate_ns_e3/surface_code,0.001,27,4234768,0.95433795,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+schrottenloher-2026-anyprime-1208,ECC-256,1208,106037550,Toffoli,cczCount,per_run,estimate,qubit_gate_ns_e4/surface_code,0.001,13,959848,0.45949605,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+schrottenloher-2026-anyprime-1208,ECC-256,1208,106037550,Toffoli,cczCount,per_run,estimate,qubit_maj_ns_e4/surface_code,0.001,23,3367528,4.0647727499999995,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+schrottenloher-2026-anyprime-1208,ECC-256,1208,106037550,Toffoli,cczCount,per_run,estimate,qubit_maj_ns_e4/floquet_code,0.001,15,3496592,0.3976408125,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+schrottenloher-2026-anyprime-1208,ECC-256,1208,106037550,Toffoli,cczCount,per_run,estimate,qubit_maj_ns_e6/surface_code,0.001,9,511272,1.59056325,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+schrottenloher-2026-anyprime-1208,ECC-256,1208,106037550,Toffoli,cczCount,per_run,estimate,qubit_maj_ns_e6/floquet_code,0.001,7,946704,0.1855657125,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+schrottenloher-2026-anyprime-1462,ECC-256,1462,84356740,Toffoli,cczCount,per_run,estimate,qubit_gate_us_e3/surface_code,0.001,27,4740972,1138.8159899999998,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+schrottenloher-2026-anyprime-1462,ECC-256,1462,84356740,Toffoli,cczCount,per_run,estimate,qubit_gate_us_e4/surface_code,0.001,13,1098092,548.31881,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+schrottenloher-2026-anyprime-1462,ECC-256,1462,84356740,Toffoli,cczCount,per_run,estimate,qubit_gate_ns_e3/surface_code,0.001,27,4990012,0.7592106599999999,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+schrottenloher-2026-anyprime-1462,ECC-256,1462,84356740,Toffoli,cczCount,per_run,estimate,qubit_gate_ns_e4/surface_code,0.001,13,1134932,0.3655458733333333,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+schrottenloher-2026-anyprime-1462,ECC-256,1462,84356740,Toffoli,cczCount,per_run,estimate,qubit_maj_ns_e4/surface_code,0.001,23,3915572,3.2336750333333333,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+schrottenloher-2026-anyprime-1462,ECC-256,1462,84356740,Toffoli,cczCount,per_run,estimate,qubit_maj_ns_e4/floquet_code,0.001,15,4020808,0.31633777500000004,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+schrottenloher-2026-anyprime-1462,ECC-256,1462,84356740,Toffoli,cczCount,per_run,estimate,qubit_maj_ns_e6/surface_code,0.001,9,595188,1.2653511000000002,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+schrottenloher-2026-anyprime-1462,ECC-256,1462,84356740,Toffoli,cczCount,per_run,estimate,qubit_maj_ns_e6/floquet_code,0.001,7,1073096,0.147624295,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+haner-2026-ecc256,ECC-256,1450,40000000,Toffoli,cczCount,per_run,estimate,qubit_gate_us_e3/surface_code,0.001,27,4634082,540.0,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+haner-2026-ecc256,ECC-256,1450,40000000,Toffoli,cczCount,per_run,estimate,qubit_gate_us_e4/surface_code,0.001,13,1089642,260.0,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+haner-2026-ecc256,ECC-256,1450,40000000,Toffoli,cczCount,per_run,estimate,qubit_gate_ns_e3/surface_code,0.001,27,4920242,0.36,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+haner-2026-ecc256,ECC-256,1450,40000000,Toffoli,cczCount,per_run,estimate,qubit_gate_ns_e4/surface_code,0.001,13,1126482,0.17333333333333334,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+haner-2026-ecc256,ECC-256,1450,40000000,Toffoli,cczCount,per_run,estimate,qubit_maj_ns_e4/surface_code,0.001,23,3889122,1.5333333333333334,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+haner-2026-ecc256,ECC-256,1450,40000000,Toffoli,cczCount,per_run,estimate,qubit_maj_ns_e4/floquet_code,0.001,13,3378948,0.13,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+haner-2026-ecc256,ECC-256,1450,40000000,Toffoli,cczCount,per_run,estimate,qubit_maj_ns_e6/surface_code,0.001,9,514898,0.6,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
+haner-2026-ecc256,ECC-256,1450,40000000,Toffoli,cczCount,per_run,estimate,qubit_maj_ns_e6/floquet_code,0.001,7,771156,0.07,one run,1.35.0,qdk.estimator.LogicalCounts.estimate
