@@ -150,6 +150,11 @@ Neither date meets the cautious year for any data, because both fall after 2030.
 matters as much as the final date: move the systems that carry long-lived secrets first. To find
 your start date, take the finish year and subtract how long migration will take you.
 
+A sister project, the [UK Post-Quantum Readiness Tracker](https://ctsquire.github.io/uk-post-quantum-readiness-tracker/),
+checks which UK banks, NHS trusts and central government bodies already accept quantum-safe
+connections to their public websites and email. That can be the work of a hosting company, and it
+does not show how data is protected inside an organisation's own systems.
+
 ## What this does and doesn't show
 
 ### The main limit: keeping is not the same as secrecy

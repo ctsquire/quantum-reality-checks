@@ -35,6 +35,8 @@ don't assume.
   not 8.2 days.
 - **Ordinary methods are hard to beat.** The database chose its plan for each of seven queries in under 0.3 milliseconds.
 - **Encryption is the exception.** Breaking it means a long calculation on a short key, not reading a huge table.
+  A sister project, the [UK Post-Quantum Readiness Tracker](https://ctsquire.github.io/uk-post-quantum-readiness-tracker/),
+  checks which banks, NHS trusts and central government bodies already accept quantum-safe connections.
 
 This fits [earlier research](https://arxiv.org/abs/2307.00523), which found that quantum computers best suit problems with
 little data and very large savings in steps.
