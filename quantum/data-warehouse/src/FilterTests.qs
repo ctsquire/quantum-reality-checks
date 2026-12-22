@@ -40,7 +40,8 @@ namespace RealityChecks.DataWarehouse.Tests {
 
     /// The oracle must flip the sign of exactly the matching rows. Undoing the expected flips on
     /// a superposition of every row leaves |0…0⟩ only if no row has a wrong or missing sign and
-    /// every helper qubit is clean. Rows past the end of the five-row table must never match.
+    /// every helper qubit is clean. Both ways of reading are checked. Rows past the end of the
+    /// five-row table must never match.
     @Test()
     operation OracleFlipsExactlyTheMatchingRows() : Unit {
         let five = [7, 2, 5, 0, 6];
@@ -52,12 +53,70 @@ namespace RealityChecks.DataWarehouse.Tests {
             (eight, 3, [2, 5, 6, 7]),
             (eight, 6, [2])
         ] {
-            use address = Qubit[BitSizeI(Length(table) - 1)];
+            let addressBits = BitSizeI(Length(table) - 1);
+            let ordinary = MarkMatchingRows(LoadTable(table, _, _), 3, bound, false, _, _);
+            let bySwap = Std.Arrays.MappedOverRange(
+                swapBits -> MarkMatchingRowsBySwap(table, swapBits, 3, bound, false, _, _),
+                0..addressBits
+            );
+            for mark in [ordinary] + bySwap {
+                use address = Qubit[addressBits];
+                PrepareUniformSuperposition(address);
+                FlipGoodSign(mark, address);
+                FlipListedRows(matches, address);
+                Adjoint PrepareUniformSuperposition(address);
+                Fact(CheckAllZero(address), $"Wrong rows flipped for bound {bound}.");
+            }
+        }
+    }
+
+    /// The block oracle must flip the sign of exactly the blocks that hold a match. As above, a wrong or
+    /// missing sign, or a helper qubit left dirty, stops the last step returning to |0…0⟩.
+    /// The tables put no match, one or several in a block, with matches in every position.
+    @Test()
+    operation BlockOracleFlipsExactlyTheMatchingBlocks() : Unit {
+        let several = [3, 3, 7, 0, 1, 4, 6, 4, 0, 0, 1, 2, 7, 7, 7, 7];
+        let single = [0, 1, 2, 7, 3, 2, 1, 0, 6, 0, 3, 3, 1, 1, 1, 1];
+        for (table, below, oneMatch, blockBits, blocks) in [
+            (several, false, false, 1, [1, 2, 3, 6, 7]),
+            (several, false, false, 2, [0, 1, 3]),
+            (several, false, false, 3, [0, 1]),
+            (several, true, false, 2, [0, 1, 2]),
+            (single, false, false, 1, [1, 4]),
+            (single, false, true, 1, [1, 4]),
+            (single, false, true, 2, [0, 2]),
+            (single, false, true, 3, [0, 1])
+        ] {
+            let mark = MarkMatchingBlocks(table, blockBits, 3, 3, below, oneMatch, _, _);
+            use address = Qubit[4 - blockBits];
             PrepareUniformSuperposition(address);
-            FlipGoodSign(MarkMatchingRows(LoadTable(table, _, _), 3, bound, false, _, _), address);
-            FlipListedRows(matches, address);
+            FlipGoodSign(mark, address);
+            FlipListedRows(blocks, address);
             Adjoint PrepareUniformSuperposition(address);
-            Fact(CheckAllZero(address), $"Wrong rows flipped for bound {bound}.");
+            Fact(CheckAllZero(address), $"Wrong blocks of 2^{blockBits} flipped, oneMatch = {oneMatch}.");
+        }
+    }
+
+    /// Why the cheaper oracle needs at most one match in a block: two flips of the flag cancel.
+    @Test()
+    operation TwoMatchesInOneBlockCancelInTheOneMatchOracle() : Unit {
+        for (oneMatch, expected) in [(true, Zero), (false, One)] {
+            use address = Qubit[1];
+            use flag = Qubit();
+            MarkMatchingBlocks([6, 0, 7, 1, 0, 0, 0, 0], 2, 3, 4, false, oneMatch, address, flag);
+            Fact(MResetZ(flag) == expected, $"Unexpected flag with oneMatch = {oneMatch}.");
+        }
+    }
+
+    /// One matching block in four is found with certainty after one Grover step.
+    @Test()
+    operation OneStepFindsOneBlockInFour() : Unit {
+        for row in 0..7 {
+            let table = Std.Arrays.MappedOverRange(index -> if index == row { 6 } else { 2 }, 0..7);
+            for oneMatch in [true, false] {
+                let block = SearchBlocksOnce(table, 1, 3, 4, false, oneMatch, 1);
+                Fact(block == row / 2, $"Missed the block holding row {row}.");
+            }
         }
     }
 

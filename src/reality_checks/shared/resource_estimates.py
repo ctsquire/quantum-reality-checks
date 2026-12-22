@@ -21,13 +21,17 @@ from __future__ import annotations
 
 import math
 from collections.abc import Iterable, Mapping, Sequence
-from dataclasses import dataclass, fields
+from dataclasses import dataclass, fields, replace
+from functools import cache
 from importlib.metadata import version
 from itertools import pairwise
+from typing import Any
 
 import numpy as np
+import numpy.typing as npt
 from qdk.estimator import LogicalCounts
 
+QDK_VERSION = version("qdk")
 ESTIMATOR_API = "qdk.estimator.LogicalCounts.estimate"
 
 # The estimator holds the runtime in a 64-bit count of nanoseconds, which silently wraps round
@@ -47,6 +51,8 @@ class HardwareProfile:
     label: str  # plain-English chart label
     qubit: str  # the QDK's name for the qubit type
     code: str  # the QDK's name for the error-correction scheme
+    #: Estimator parameters that replace the published ones, as (name, value). See ``improved``.
+    changes: tuple[tuple[str, Any], ...] = ()
 
 
 def _profile(qubit: str, code: str, label: str) -> HardwareProfile:
@@ -152,7 +158,7 @@ def estimate(
     batches = max(1, -(-cost.operations // BATCH_OPERATIONS))
     result = LogicalCounts(cost.split(batches).to_counts()).estimate(
         {
-            "qubitParams": {"name": profile.qubit},
+            "qubitParams": {"name": profile.qubit, **dict(profile.changes)},
             "qecScheme": {"name": profile.code, "maxCodeDistance": MAX_CODE_DISTANCE},
             "errorBudget": error_budget / batches,
         }
@@ -164,6 +170,12 @@ def estimate(
         raise OverflowError(
             f"The estimator returned {nanoseconds} ns but its depth × cycle time is {expected} ns."
         )
+    # The number of physical qubits is a 64-bit count too, and wraps round in the same way.
+    needed = float(breakdown["algorithmicLogicalQubits"]) * float(
+        result["logicalQubit"]["physicalQubits"]
+    )
+    if float(physical["physicalQubits"]) < 0.999 * needed:
+        raise OverflowError(f"The program needs {needed:.3g} physical qubits, too many to count.")
     return Estimate(
         rows=rows,
         profile=profile.name,
@@ -178,7 +190,7 @@ def estimate(
         code_distance=int(result["logicalQubit"]["codeDistance"]),
         physical_qubits=int(physical["physicalQubits"]),
         runtime_seconds=nanoseconds * batches / 1e9,
-        qdk_version=version("qdk"),
+        qdk_version=QDK_VERSION,
         estimator_api=ESTIMATOR_API,
     )
 
@@ -197,6 +209,42 @@ def sweep(
     ]
 
 
+# --- Better hardware ----------------------------------------------------------------------------
+
+
+@cache
+def published_parameters(profile: HardwareProfile) -> dict[str, Any]:
+    """The operation times and error rates the QDK uses for this qubit type."""
+    result = LogicalCounts(LogicalCost(1, t_gates=1).to_counts()).estimate(
+        {"qubitParams": {"name": profile.qubit}, "qecScheme": {"name": profile.code}}
+    )
+    return dict(result["jobParams"]["qubitParams"])
+
+
+def improved(
+    profile: HardwareProfile, *, faster: int = 1, more_reliable: float = 1
+) -> HardwareProfile:
+    """The same qubits with every operation time and every error rate divided by a factor.
+
+    The estimator keeps times as whole nanoseconds and silently rounds anything finer, so a factor
+    that does not divide them exactly is refused.
+    """
+    if faster < 1 or more_reliable < 1:
+        raise ValueError("The factors must be at least 1.")
+    changes: list[tuple[str, Any]] = []
+    for name, value in published_parameters(profile).items():
+        if name.endswith("Time"):
+            nanoseconds, unit = value.split()
+            if unit != "ns" or int(nanoseconds) % faster:
+                raise ValueError(f"{value} divided by {faster} is not a whole number of ns.")
+            changes.append((name, f"{int(nanoseconds) // faster} ns"))
+        elif isinstance(value, dict):  # measurements have two error rates
+            changes.append((name, {part: rate / more_reliable for part, rate in value.items()}))
+        elif name.endswith("ErrorRate"):
+            changes.append((name, value / more_reliable))
+    return replace(profile, changes=tuple(changes))
+
+
 # --- Growing a cost beyond the sizes that compile ---------------------------------------------
 
 
@@ -212,6 +260,29 @@ def _growth_terms(rows: int) -> list[float]:
     return [1, bits, 2 ** (bits // 2) + 2 ** (bits - bits // 2), rows]
 
 
+def _swap_growth_terms(rows: int, swap_bits: int) -> list[float]:
+    """The shapes a select-swap read's cost is built from, for blocks of 2^k rows out of 2^b.
+
+    As above, plus the number of blocks, which are visited one at a time, and the size of a block,
+    whose rows are held and swapped side by side.
+    """
+    constant, bits, clearing, _ = _growth_terms(rows)
+    if not 0 <= swap_bits <= bits:
+        raise ValueError("A block cannot be larger than the table.")
+    return [constant, bits, clearing, rows // 2**swap_bits, 2**swap_bits]
+
+
+def _block_growth_terms(rows: int, block_bits: int) -> list[float]:
+    """The shapes a block search step's cost is built from, for blocks of 2^k rows out of 2^b.
+
+    The circuit only ever looks up a block, so it costs the same as reading a table with one row for
+    each block, plus work for every row of the block.
+    """
+    if not 0 <= block_bits < rows.bit_length() - 1:
+        raise ValueError("A block search needs at least two blocks.")
+    return [*_growth_terms(rows // 2**block_bits), 2**block_bits]
+
+
 @dataclass(frozen=True)
 class CostModel:
     """How each logical count of one repeated step grows with the number of rows."""
@@ -221,13 +292,67 @@ class CostModel:
 
     def predict(self, rows: int) -> LogicalCost:
         """The step's cost at ``rows``, rounded to whole operations."""
-        terms = _growth_terms(rows)
-        counts = [
-            round(sum(c * t for c, t in zip(row, terms, strict=True))) for row in self.coefficients
-        ]
-        if min(counts) < 0:
-            raise ValueError(f"The fitted costs are negative at {rows} rows: {counts}.")
-        return LogicalCost(*counts)
+        return _evaluate(self.coefficients, _growth_terms(rows))
+
+
+@dataclass(frozen=True)
+class SwapCostModel:
+    """The same for a step that uses the select-swap read, which also has a block size to choose."""
+
+    coefficients: tuple[tuple[float, ...], ...]
+
+    def predict(self, rows: int, swap_bits: int) -> LogicalCost:
+        """The step's cost at ``rows`` with blocks of 2^``swap_bits`` rows.
+
+        Clearing the read borrows the qubits that held the block. This model is for blocks big
+        enough to supply them, which the cheapest block sizes for wide values are.
+        """
+        return _evaluate(self.coefficients, _swap_growth_terms(rows, swap_bits))
+
+
+@dataclass(frozen=True)
+class BlockCostModel:
+    """The same for a step that loads a block of rows and runs the filter on all of them."""
+
+    coefficients: tuple[tuple[float, ...], ...]
+    value_bits: int
+
+    def predict(self, rows: int, block_bits: int) -> LogicalCost:
+        """The step's cost at ``rows`` with blocks of 2^``block_bits`` rows.
+
+        The filter and the clearing of the read each need workspace beside the block, one after the
+        other. The fit is made where the filter needs more, so the clearing is checked here.
+        """
+        terms = _block_growth_terms(rows, block_bits)
+        cost = _evaluate(self.coefficients, terms)
+        while_clearing = self.value_bits * 2**block_bits + round(terms[2]) - 1
+        return replace(cost, qubits=max(cost.qubits, while_clearing))
+
+
+def _evaluate(coefficients: Iterable[Sequence[float]], terms: Sequence[float]) -> LogicalCost:
+    # Python 3.12 made sum() more exact for floats. fsum() gives the same answer on every version.
+    counts = [
+        round(math.fsum(c * t for c, t in zip(row, terms, strict=True))) for row in coefficients
+    ]
+    if min(counts) < 0:
+        raise ValueError(f"The fitted costs are negative: {counts}.")
+    return LogicalCost(*counts)
+
+
+def _solve(
+    terms: npt.NDArray[np.float64], costs: Iterable[LogicalCost]
+) -> tuple[tuple[float, ...], ...]:
+    counts = np.array([tuple(cost.to_counts().values()) for cost in costs], dtype=float)
+    scale = np.abs(terms).max(axis=0)
+    solution = np.linalg.lstsq(terms / scale, counts, rcond=None)[0] / scale[:, None]
+    # These circuits do a whole number of operations per row, block or address qubit. Remove the
+    # rounding noise around those whole numbers, or a trillion rows would magnify it.
+    whole = np.round(solution)
+    solution = np.where(np.abs(solution - whole) < 1e-6, whole, solution)
+    worst = np.abs(terms @ solution - counts).max()
+    if worst > 0.5:
+        raise ValueError(f"The costs do not follow the expected growth (off by {worst:.2f}).")
+    return tuple(tuple(float(v) for v in row) for row in solution.T)
 
 
 def fit_costs(costs: Mapping[int, LogicalCost]) -> CostModel:
@@ -241,17 +366,25 @@ def fit_costs(costs: Mapping[int, LogicalCost]) -> CostModel:
     if len(costs) < 5:
         raise ValueError("Fit the four growth terms to at least five table sizes.")
     terms = np.array([_growth_terms(rows) for rows in costs], dtype=float)
-    counts = np.array([tuple(cost.to_counts().values()) for cost in costs.values()], dtype=float)
-    scale = np.abs(terms).max(axis=0)
-    solution = np.linalg.lstsq(terms / scale, counts, rcond=None)[0] / scale[:, None]
-    # These circuits do a whole number of operations per row, block or address qubit. Remove the
-    # rounding noise around those whole numbers, or a trillion rows would magnify it.
-    whole = np.round(solution)
-    solution = np.where(np.abs(solution - whole) < 1e-6, whole, solution)
-    worst = np.abs(terms @ solution - counts).max()
-    if worst > 0.5:
-        raise ValueError(f"The costs do not follow the expected growth (off by {worst:.2f}).")
-    return CostModel(tuple(tuple(float(v) for v in row) for row in solution.T))
+    return CostModel(_solve(terms, costs.values()))
+
+
+def fit_swap_costs(costs: Mapping[tuple[int, int], LogicalCost]) -> SwapCostModel:
+    """The same fit for the select-swap read, from counts at (rows, swap bits)."""
+    if len({rows for rows, _ in costs}) < 4 or len(costs) < 6:
+        raise ValueError("Fit the five growth terms to at least six counts at four table sizes.")
+    terms = np.array([_swap_growth_terms(*size) for size in costs], dtype=float)
+    return SwapCostModel(_solve(terms, costs.values()))
+
+
+def fit_block_costs(
+    costs: Mapping[tuple[int, int], LogicalCost], value_bits: int
+) -> BlockCostModel:
+    """The same fit for a block search, from counts at (rows, block bits)."""
+    if len({rows for rows, _ in costs}) < 4 or len(costs) < 6:
+        raise ValueError("Fit the five growth terms to at least six counts at four table sizes.")
+    terms = np.array([_block_growth_terms(*size) for size in costs], dtype=float)
+    return BlockCostModel(_solve(terms, costs.values()), value_bits)
 
 
 # --- Comparing with a classical time ------------------------------------------------------------

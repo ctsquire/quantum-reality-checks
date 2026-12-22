@@ -14,7 +14,7 @@ from random import Random
 
 from qdk import Context
 
-from reality_checks.data_warehouse.search import GROWTH, padded_table
+from reality_checks.data_warehouse.search import GROWTH, block_search, padded_table
 
 
 @dataclass(frozen=True)
@@ -28,7 +28,7 @@ class MinimumResult:
     #: Oracle calls used when this value was first reached. The algorithm cannot know it is done,
     #: so a real run pays for the whole budget.
     calls_to_reach: int
-    #: Measured rows, each followed by one ordinary look at the row.
+    #: Measured rows or blocks, each followed by one ordinary look at it.
     attempts: int
 
 
@@ -42,22 +42,36 @@ def step_budget(rows: int) -> float:
 
 
 def find_minimum(
-    context: Context, table: Sequence[int], random: Random, *, budget: float | None = None
+    context: Context,
+    table: Sequence[int],
+    random: Random,
+    *,
+    budget: float | None = None,
+    block_rows: int = 1,
 ) -> MinimumResult:
     """Return the smallest value found within the budget of steps.
 
     With the paper's budget (the default) this is the true minimum with probability at least 1/2.
     Run it again and keep the smaller answer to be surer. Values are unsigned. Load
     ``quantum/data-warehouse`` into ``context``.
+
+    With ``block_rows`` above 1, this is the same algorithm on a shorter list: the smallest value in
+    each block. A block's smallest value is below the best so far exactly when some row in it is,
+    which is what the quantum filter marks. Each block measured is read in the ordinary way to find
+    its smallest value. The paper's promise covers any list, so it holds with N as the number of
+    blocks.
     """
     # Spare addresses hold the largest value, which is never below the current best.
     values, width = padded_table(table, max(table, default=0))
-    search_once = context.code.RealityChecks.DataWarehouse.SearchOnce
-    largest_limit = math.sqrt(len(values))
-    remaining = step_budget(len(values)) if budget is None else budget
+    places = len(values) // block_rows
+    largest_limit = math.sqrt(places)
+    remaining = step_budget(places) if budget is None else budget
 
-    row = random.randrange(len(table))
-    remaining -= math.log2(len(values))
+    def smallest_in(block: int) -> int:
+        return min(range(block * block_rows, (block + 1) * block_rows), key=values.__getitem__)
+
+    row = smallest_in(random.randrange(len(table)) // block_rows)
+    remaining -= math.log2(places)
     oracle_calls = calls_to_reach = attempts = 0
     limit = 1.0
     while True:
@@ -65,12 +79,13 @@ def find_minimum(
         remaining -= steps
         if remaining < 0:
             break
-        found = int(search_once(values, width, values[row], True, steps))
+        search_once = block_search(context, values, width, values[row], True, block_rows)
+        found = smallest_in(search_once(steps))
         oracle_calls += steps
         attempts += 1
         if values[found] < values[row]:
             row, calls_to_reach, limit = found, oracle_calls, 1.0
-            remaining -= math.log2(len(values))
+            remaining -= math.log2(places)
         else:
             limit = min(GROWTH * limit, largest_limit)
     return MinimumResult(row, values[row], oracle_calls, calls_to_reach, attempts)
