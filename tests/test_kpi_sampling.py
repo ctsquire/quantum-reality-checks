@@ -549,9 +549,12 @@ def prose() -> list[str]:
     finest = pick(work, target_precision=0.0001)
     dated = pick(designs, table="date order", design="blocks of rows")
     mixed = pick(designs, table="random order", design="blocks of rows")
+    more = (float(dated["observed_precision"]) / float(mixed["observed_precision"])) ** 2
     speed = {row["method"]: row for row in speeds}
     quick, slow = speed["sample, cheap"], speed["sample, dear"]
     creep = speed["sample, as measured"]
+    extra_rows = (more - 1) * int(dated["sample_rows"])
+    assert extra_rows * float(quick["nanoseconds_per_sampled_row"]) < 0.5e6
     crossing = at(1e-8, "free", CHEAP)
     assert not at(1e-7, "free", CHEAP)["wins_from_rows"]
     chasing = [
@@ -586,6 +589,7 @@ def prose() -> list[str]:
         f"{int(dated['runs_within_target'])} of 1,000",
         f"{int(mixed['runs_within_target'])} of 1,000",
         f"{figure(float(dated['observed_precision']) * 100)} points",
+        f"about {figure(more)} times as many blocks",
         f"100,000 rows took {duration(float(quick['milliseconds_fixed']) / 1000)}, and each extra "
         f"one {figure(float(quick['nanoseconds_per_sampled_row']))} nanoseconds",
         f"{figure(float(slow['nanoseconds_per_sampled_row']))} nanoseconds",
