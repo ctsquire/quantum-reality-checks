@@ -4,17 +4,24 @@
 few years, there is still time, but not much slack.**
 
 A future quantum computer could break the encryption that protects most data sent today. Nobody
-knows when, and experts disagree widely. Going by the average answers in a 2025 survey of 26
-experts:
+knows when, and experts disagree widely. Take data sent at the start of 2027. Going by the average
+answers in a 2025 survey of 26 experts, the chance that such a computer arrives while the data still
+needs to be secret is:
 
-- Data sent at the start of 2027 that must stay secret for **30 years** has **at least an 81%**
-  chance of outlasting its encryption.
-- For **6 years**, a common period for tax records, the chance is **between 5% and 49%**.
-- For **3 years**, it is **at most 15%**.
+- **at least 81%** if it must stay secret for **30 years**;
+- **between 5% and 49%** for **6 years**, a common period for tax records;
+- **at most 15%** for **3 years**.
 
-The ranges are wide because the experts are unsure, and we show that instead of hiding it.
+Count the years from when the data is sent. Many official periods start later, such as when a job or
+a treatment ends, so the real time is longer and the chance is higher.
 
-![Bar chart of 31 kinds of UK data, showing how long each would need to stay secret from the start of 2027, against the NCSC's 2028, 2031 and 2035 milestones and the experts' chances for 2030 to 2055](results/uk-data-exposure.png)
+The ranges are wide mainly because the survey skipped years and took its answers in bands. They do
+not show how far apart the experts were: single answers differed much more than this.
+
+![Bar chart of 31 kinds of UK data, showing how long each would need to stay secret from the start of 2027, against the official target dates of 2028, 2031 and 2035 and the experts' chances for 2030 to 2055](results/uk-data-exposure.png)
+
+*Dashed lines are the target dates set by the National Cyber Security Centre (NCSC), the UK
+government's cyber security adviser. Dotted lines are the years the survey asked about.*
 
 > **This is an illustration built from public estimates. It is not security or legal advice.** It
 > also treats how long a record is *kept* as a stand-in for how long it must stay *secret*. Those
@@ -114,19 +121,22 @@ In the second column, "or more" means the clock starts at a future event, such a
 We count as if it happened at the start of 2027. If it happens later, the chance is higher and the
 finish date earlier.
 
-Of the 31 kinds of data, **10 have already passed both years**, 18 have passed only the cautious one,
-and 3 have passed neither. The full lists are in [chances](results/chance-by-data-type.csv) and
-[finish dates](results/finish-by.csv).
+Of the 31 kinds of data, **at least 10 have already passed both years**. On our assumptions, 18 more
+have passed only the cautious one and 3 have passed neither. **Those last two counts may be too
+hopeful.** Of these 21 kinds, 11 could need keeping for longer than we count. Most of them start
+their clock at a future event, and we assume it happens at the start of 2027. GP records, for example,
+are kept for the patient's whole life plus 10 years. The full lists are in
+[chances](results/chance-by-data-type.csv) and [finish dates](results/finish-by.csv).
 
 **A date in the past does not mean it is too late to bother.** It means data sent the old way is
 already at risk, and each further year adds more. Migrating stops the pile growing.
 
 ### Next to the official milestones
 
-The National Cyber Security Centre (NCSC), the UK government's cyber security adviser, has set
-[three milestones](https://www.ncsc.gov.uk/guidance/pqc-migration-timelines) for large organisations
-and critical services. They are guidance, not law. The last column shows which data would meet its
-*later* "finish by" year.
+The NCSC has set [three milestones](https://www.ncsc.gov.uk/guidance/pqc-migration-timelines). They
+are guidance, not law. They are aimed mainly at large organisations and critical services, but the
+NCSC says the core timelines are relevant to all organisations. The last column shows which data
+would meet its *later* "finish by" year.
 
 | By | What the NCSC asks for | Early enough for the later year if data must stay secret for |
 |---|---|---|
@@ -143,7 +153,9 @@ your start date, take the finish year and subtract how long migration will take 
 ### The main limit: keeping is not the same as secrecy
 
 Almost all the periods here say how long a record must be **kept**. Of the 31, only the census rule
-says how long something must stay **secret**. Some data stops being sensitive long before it can be
+says how long something must stay **secret**. The rule for [children in
+care](https://www.legislation.gov.uk/uksi/2010/959/regulation/50) also says their records must be
+treated as confidential, but gives no end date for that. Some data stops being sensitive long before it can be
 deleted. Some, such as a medical diagnosis, can stay sensitive long after. Use the look-up table with
 your own judgement of how long your data matters.
 

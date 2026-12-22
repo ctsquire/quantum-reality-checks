@@ -284,6 +284,9 @@ def test_every_other_readme_number_is_accounted_for() -> None:
     passed = [row["already_passed"] for row in committed(FINISH_BY)]
     assert [row["measures"] for row in committed(FINISH_BY)].count("confidentiality") == 1
     assert len(RECORDS) - len(passed) == 5
+    not_both = [
+        row["could_be_longer"] for row in committed(FINISH_BY) if row["already_passed"] != "both"
+    ]
 
     # Appendix A.4 of the survey: how many experts chose each band for 15 years ahead, from "under
     # 1%" to "over 99%". The same counts rebuild the published averages in test_uk_evidence.py.
@@ -303,13 +306,12 @@ def test_every_other_readme_number_is_accounted_for() -> None:
     first, even_odds = POINTS[0], next(p for p in POINTS if p.low_percent >= 50)
     phrases = [
         "a 2025 survey of 26 experts",
-        "Data sent at the start of 2027 that must stay secret for 30 years has "
-        f"{as_range(today['30']).replace('least', 'least an')} chance",
-        "For 6 years, a common period for tax records, the chance is between "
-        f"{as_range(today['6']).replace('to', 'and')}.",
-        f"For 3 years, it is at most {today['3']['chance_high_percent']}%.",
+        "Take data sent at the start of 2027.",
+        f"{as_range(today['30'])} if it must stay secret for 30 years",
+        f"between {as_range(today['6']).replace('to', 'and')} for 6 years, a common period for tax",
+        f"at most {today['3']['chance_high_percent']}% for 3 years",
         f"Bar chart of {len(passed)} kinds of UK data",
-        "from the start of 2027, against the NCSC's 2028, 2031 and 2035 milestones and the "
+        "from the start of 2027, against the official target dates of 2028, 2031 and 2035 and the "
         f"experts' chances for {first.year} to {POINTS[-1].year}",
         "secret for 6 years, at an organisation that finishes migrating in 8. The last data sent "
         f"the old way stays sensitive until {6 + 8} years from now",
@@ -325,9 +327,12 @@ def test_every_other_readme_number_is_accounted_for() -> None:
         f"gives a {even_odds.low_percent:g}% chance by {even_odds.year}. Finishing then is not "
         f"safe: the chance is still {chance(0, even_odds.year - START_YEAR)}",
         "happened at the start of 2027",
-        f"Of the {len(passed)} kinds of data, {passed.count('both')} have already passed both "
-        f"years, {passed.count('cautious year')} have passed only the cautious one, and "
-        f"{passed.count('neither')} have passed neither",
+        f"Of the {len(passed)} kinds of data, at least {passed.count('both')} have already passed "
+        f"both years. On our assumptions, {passed.count('cautious year')} more have passed only "
+        f"the cautious one and {passed.count('neither')} have passed neither",
+        f"Of these {len(not_both)} kinds, {not_both.count('true')} could need keeping for longer",
+        "it happens at the start of 2027",
+        f"whole life plus {RECORDS['nhs-gp-patient'].minimum_years:g} years",
         f"both fall after {first.year}",
         f"Of the {len(passed)}, only the census rule",
         "for 2040, three of the 26 said 5% or less and two said 99% or more",
@@ -390,7 +395,7 @@ def test_top_level_readme_row_matches_the_results() -> None:
         if item["migration_years"] == "0"
     }
     assert f"{today['30'].replace('least', 'least an')} chance" in row
-    assert "for 30 years" in row
-    assert f"a {today['6']} chance if for 6" in row
-    assert re.findall(r"\d+", row) == ["2027", "81", "30", "5", "49", "6"]
+    assert "within 30 years of the start of 2027" in row
+    assert f"a {today['6']} chance within 6." in row
+    assert re.findall(r"\d+", row) == ["81", "30", "2027", "5", "49", "6"]
     assert "](experiments/uk-quantum-safe/README.md)" in row
