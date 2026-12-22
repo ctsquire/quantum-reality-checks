@@ -16,11 +16,14 @@ built a machine like that yet, and this is the search that suits quantum best.
 quantum computer. ("Majorana" and "Floquet code" are parts of one design's name.) The left panel pretends that
 reading the table is free. "Block search" and "select-swap" are two ways of really reading it.*
 
-- **Finding a row: quantum catches up in theory, but only at absurd sizes.** If we stretch our formulas far
-  beyond what we tested, our main hardware model meets the ordinary database at about 210 trillion trillion
-  rows, a number with 27 digits. Both would then take 2 billion years. Only 5 of our 8 hardware models catch
-  up at all within the range our tool can handle.
-- **Finding the smallest value:** quantum catches up on none of them in that range.
+- **Finding a row: quantum catches up in theory, but only at absurd sizes.** Most results on this page are for
+  one design of future quantum computer, with fast operations that go wrong 1 time in 10,000. We call it our main
+  hardware model. If we stretch our formulas far beyond what we tested, it meets the ordinary database at about
+  210 trillion trillion rows, a number with 27 digits. Both would then take 2 billion years. Only 5 of our
+  8 hardware models catch up at all within the range our tool can handle.
+- **Finding the smallest value: quantum catches up even later, if at all.** Only 1 of the 8 models does so within
+  that range, at about 7,000 trillion trillion rows, where both take 57 billion years. Against the slowest
+  ordinary machine we measured, 3 of the 8 do.
 - **Free reading would change the answer.** If our main model could read the table at no cost, it would find a
   row sooner from about 27 trillion rows, where both take 2.2 hours.
 - **Counting is different.** On some future machines, a quantum estimate of a count could overtake an exact
@@ -85,7 +88,7 @@ within 1% of the table's rows. The first row is the best case for quantum.
 |---|---|---|---|---|---|
 | WHERE, 1 match, number known | 5.5 to 9.4 minutes | 8.2 days | none | 25 minutes | 8.7 to 27 trillion |
 | WHERE, 1 match, number unknown | 5.5 to 9.4 minutes | 26 days | none | 46 minutes | 30 to 100 trillion |
-| MIN | 4.7 to 8 minutes | 1.1 years | none | 14 hours | 23,000 to 69,000 trillion |
+| MIN | 4.7 to 8 minutes | 48 days | none | 1.4 hours | 210 to 640 trillion |
 | COUNT within 1%, against an exact count | 6.2 to 11 minutes | 4.1 days | 530,000 trillion, or none | 990 milliseconds | 1.4 to 2.5 billion |
 | COUNT within 1%, against a sample | 1.1 milliseconds to 13 seconds | 4.1 days | none | 990 milliseconds | 79 billion, or none |
 
@@ -95,6 +98,9 @@ within 1% of the table's rows. The first row is the best case for quantum.
   time assumes that sampling stays as quick as it was on 100 million rows, and the long time assumes that DuckDB's
   sampler keeps slowing down as the table grows.
 - "Or none" means that quantum catches up only with the longer time.
+- `MIN` stops after a number of steps fixed in advance, which is enough to be right at least half the time.
+  `WHERE` is charged its average number of steps, and misses a match at most 1% of the time. To be right 99% of the
+  time, `MIN` would need about 2.4 times as many steps.
 
 **On other hardware**, `WHERE` and `MIN` with real reads still lose at every size we tested. The most favourable
 of the eight models takes 3.5 days in the best case, or 930 times as long as DuckDB. `COUNT` with real reads
@@ -124,7 +130,7 @@ operation would have to be about 850 times faster. If errors were also 1,000 tim
   run on up to 32. [How we extended them](notes/break-even.md#what-this-does-and-doesnt-show)
 - **The sizes where quantum catches up are extrapolations.** On the most favourable model, the best case of `WHERE`
   meets our faster DuckDB machine at about 4.5 trillion trillion rows, after 43 million years. On 3 of the 8 models
-  `WHERE` had not caught up by the largest size the estimator can handle, and `MIN` had not on any.
+  `WHERE` had not caught up by the largest size the estimator can handle, and `MIN` had not on 7 of them.
 - **DuckDB ran on one machine.** Real warehouses use many. Ten ordinary machines scan about ten times faster.
   Splitting a trillion rows across ten quantum computers makes our main model's best case about 5.6 times faster
   with real reads, or 3.7 times with free reads.
@@ -136,8 +142,9 @@ operation would have to be about 850 times faster. If errors were also 1,000 tim
 ## What others found
 
 - **[Hoefler, Häner and Troyer (2023)](https://arxiv.org/abs/2307.00523)** conclude that quantum is unlikely to
-  speed up database search, because reading the data takes too long, and that Grover-sized savings are too small to
-  be practical. Our results agree.
+  speed up database search, because reading the data takes too long. They also find the saving from Grover search
+  too small to be practical. A table 100 times bigger needs about 10 times as many steps, not 100, which is called a
+  **Grover-sized saving**. Our results agree.
 - **[Babbush et al. (2021)](https://arxiv.org/abs/2011.04149)** say much the same of Grover-sized savings on early
   error-corrected machines, unless error correction improves a lot. They do not cover the cost of loading a table.
 - **[Krol et al. (2024)](https://arxiv.org/abs/2408.02587)** study a Grover-based method for planning factory
@@ -159,9 +166,9 @@ Here N is the number of rows and M is the number that match.
 - **Grover steps.** With M known, the best number is about (π/4) × √(N/M). With M unknown, the search tries random
   numbers and needs at most 4.5 × √(N/M) on average, if M is not a large share of N
   ([Boyer et al.](https://arxiv.org/abs/quant-ph/9605034)). [WHERE note](notes/where-search.md)
-- **Finding the minimum.** 22.5 × √N + 1.4 × (log₂ N)² steps are enough to be right at least half the time
-  ([Dürr and Høyer](https://arxiv.org/abs/quant-ph/9607014)). We charge the first part.
-  [MIN note](notes/minimum-finding.md)
+- **Finding the minimum.** We charge 2.7 × √N steps, which is enough to be right at least half the time. The
+  [original paper](https://arxiv.org/abs/quant-ph/9607014) proves that 22.5 × √N + 1.4 × (log₂ N)² are enough, but
+  its proof leaves a lot of room. We worked out what the search really needs. [MIN note](notes/minimum-finding.md)
 - **Amplitude estimation.** Being 10 times more precise takes about 10 times as many steps, or about 100 times as
   many rows in a random sample. When 1 row in 10 matches, ±1% took 787 steps and ±0.1% took 8,026. A sample
   usually needs 3,458 and 345,732 rows. [COUNT note](notes/count-estimation.md)

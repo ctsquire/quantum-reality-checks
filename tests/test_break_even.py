@@ -20,7 +20,6 @@ from reality_checks.data_warehouse.break_even import (
     attempts_on_a_large_table,
     growth_power,
     known_match_steps,
-    minimum_steps,
     reliability_needed,
     rows_within,
     sample_or_count,
@@ -31,7 +30,7 @@ from reality_checks.data_warehouse.break_even import (
 )
 from reality_checks.data_warehouse.classical import Speed, Timing
 from reality_checks.data_warehouse.count import expected_sample_size, sample_size
-from reality_checks.data_warehouse.minimum import find_minimum, step_budget
+from reality_checks.data_warehouse.minimum import STEPS_PER_ROOT, find_minimum, step_budget
 from reality_checks.data_warehouse.search import attempts_needed, find_match
 from reality_checks.shared.resource_estimates import (
     PROFILES,
@@ -71,9 +70,11 @@ from break_even import (
     classical,
     read_blocks,
     read_by_swap,
+    runs,
     swap_cost,
     time_steps,
 )
+from minimum_finding import LIMITS
 from where_search import ROOT, VALUE_BITS, filter_cost
 
 SIZES = [2**bits for bits in range(10, 61, 2)]
@@ -173,13 +174,24 @@ def test_average_steps_agree_with_playing_out_the_search(matches: int) -> None:
 
 def test_steps_have_the_published_growth() -> None:
     assert known_match_steps(2**40) == math.floor(math.pi / 4 * 2**20)
-    assert minimum_steps(2**40) == 22.5 * 2**20
     # Boyer et al. promise at most 4.5·√N steps on average when one row matches.
     assert known_match_steps(2**40) < unknown_match_steps(2**40, 1) < 4.5 * 2**20
     with pytest.raises(ValueError, match="four rows"):
         known_match_steps(2)
     with pytest.raises(ValueError, match="no matching row"):
         unknown_match_steps(16, 2)
+
+
+def test_the_minimum_is_charged_what_the_search_runs() -> None:
+    """The charge is the running search's own limit, and is close to the average it needs.
+
+    Dürr & Høyer's 22.5·√N, charged at first, is about eight times too much.
+    """
+    charged = runs()["MIN"].steps
+    for places in (8, 2**10, 2**22, 2**40, 2**60):
+        assert charged(places) == step_budget(places)
+    assert 2.68 * 2**20 < charged(2**40) < 3 * 2**20
+    assert charged(2**40) < 2 * unknown_match_steps(2**40, 1)
 
 
 # --- Ordinary times -------------------------------------------------------------------------------
@@ -428,7 +440,7 @@ def test_blocks_give_the_true_minimum_as_often_as_promised(context: Context) -> 
             right += result.value == min(table)
             runs += 1
     print(f"The true minimum in {right} of {runs} runs")
-    # The paper promises half. On lists this short the budget is generous, so nearly all succeed.
+    # The promise is half. On lists this short, luck alone does much better, so nearly all succeed.
     # Reading only the first row of each measured block gets about half right, and must fail here.
     assert right >= 18
 
@@ -454,6 +466,11 @@ def test_results_reproduce_the_committed_csv(
     rebuilt = [{key: str(value) for key, value in row.items()} for row in results[path]]
     print(f"{path.name}: {len(rebuilt)} rows rebuilt")
     assert rebuilt == committed(path)
+
+
+@pytest.mark.parametrize("path", [CURVES, TABLE, SENSITIVITY, FAR], ids=lambda p: p.stem)
+def test_every_result_names_its_versions(path: Path) -> None:
+    assert all(row["qdk_version"] and row["estimator_api"] for row in committed(path))
 
 
 # --- The note -------------------------------------------------------------------------------------
@@ -592,6 +609,24 @@ def power_of_two(rows: str) -> str:
     return f"2^{math.log2(float(rows)):.0f} rows"
 
 
+def met_by_minimum(far: list[Row], machine: str) -> list[Row]:
+    """The hardware on which MIN catches up with DuckDB past 2^60 rows, soonest first."""
+    rows = [row for row in far if (row["query"], row["duckdb_machine"]) == ("MIN", machine)]
+    assert len(rows) == len(PROFILES)
+    met = [row for row in rows if row["extrapolated_break_even_rows"]]
+    return sorted(met, key=lambda row: float(row["extrapolated_break_even_rows"]))
+
+
+def times_the_steps_to_be_surer() -> str:
+    """How many times its step limit MIN would need to be right 99% of the time."""
+    (row,) = [
+        row
+        for row in committed(LIMITS)
+        if (row["places"], row["table"]) == (str(2**40), "all different")
+    ]
+    return figure(float(row["steps_per_root_to_be_right_99%"]) / STEPS_PER_ROOT)
+
+
 def prose(table: list[Row], needs: list[Row], estimates: list[Row], far: list[Row]) -> list[str]:
     """Every sentence in the note that quotes a result, filled in from the results files."""
 
@@ -650,6 +685,8 @@ def prose(table: list[Row], needs: list[Row], estimates: list[Row], far: list[Ro
         )
         for query in ("MIN", "COUNT")
     }
+    met, met_slow = met_by_minimum(far, "fast"), met_by_minimum(far, "slow")
+    assert [row["profile"] for row in met] == [BEST]
     # No WHERE or MIN line with real reads crosses, against either machine, by 2^60 rows.
     assert not any(
         row["break_even_rows"] or row["break_even_rows_slow_runner"]
@@ -669,7 +706,6 @@ def prose(table: list[Row], needs: list[Row], estimates: list[Row], far: list[Ro
         for row in needs
         if row["loading"] in ("select-swap", "row by row")
     )
-    assert not any(row["extrapolated_break_even_rows"] for row in far if row["query"] == "MIN")
     assert {
         row["times_more_reliable"]
         for row in needs
@@ -737,6 +773,13 @@ def prose(table: list[Row], needs: list[Row], estimates: list[Row], far: list[Ro
         f"{int(float(level['rows_where_level'])):,} rows",
         f"still {big(float(need(10**6)['speed_up_to_stay_ahead']))} times too slow",
         f"it is {big(float(need(10**15)['speed_up_to_stay_ahead']))} times too slow",
+        f"{len(met)} of the {len(PROFILES)} models, the most favourable, at about "
+        f"{power_of_two(met[0]['extrapolated_break_even_rows'])} and after "
+        f"{duration(float(met[0]['seconds']))}",
+        f"caught up on {len(met_slow)} of them, from about "
+        f"{power_of_two(met_slow[0]['extrapolated_break_even_rows'])} and "
+        f"{duration(float(met_slow[0]['seconds']))}",
+        f"about {times_the_steps_to_be_surer()} times as many steps",
         f"up to {ratios['MIN']:.1f} times as long",
         f"up to {ratios['COUNT']:.1f} times as long",
         f"{big(float(bare['break_even_rows']))} rows",
@@ -768,7 +811,9 @@ NOT_OUR_RESULTS = (
     "1 time in 1,000",
     "8 hours",
     "30 days",
-    "22.5 × √N",
+    "2.7 × √N",
+    "about 8 times higher",
+    "99% of the time",
     "50 nanoseconds",
     "1,000 times",
     "a million times",

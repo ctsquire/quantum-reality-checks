@@ -32,11 +32,6 @@ def known_match_steps(rows: int) -> int:
     return math.floor(math.pi / 4 * math.sqrt(rows))
 
 
-def minimum_steps(rows: int) -> int:
-    """The leading term of Dürr & Høyer's budget, 22.5·√N: a proven upper bound, not an average."""
-    return math.ceil(22.5 * math.sqrt(rows))
-
-
 #: Up to this many matching rows are checked one by one on tables too big to check every number.
 _CHECKED_MATCHES = 4096
 
