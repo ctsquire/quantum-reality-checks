@@ -1,6 +1,6 @@
 ---
 name: Task
-about: One self-contained piece of work (a new session should be able to do it from this alone)
+about: One self-contained piece of work (everything needed to do it should be written here)
 title: ""
 labels: []
 ---
