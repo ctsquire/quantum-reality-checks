@@ -8,12 +8,12 @@ from pathlib import Path
 
 import pytest
 
-from reality_checks.data_warehouse.break_even import known_match_steps
+from reality_checks.data_warehouse.break_even import known_match_steps, time_at
 from reality_checks.shared.resource_estimates import PROFILES
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
-from break_even import BEST_CASE, BLOCKS, QUTE_SECONDS
+from break_even import BEST_CASE, BLOCKS, CURVE_SIZES, QUTE_SECONDS
 from test_break_even import (
     BEST,
     TYPICAL,
@@ -24,6 +24,7 @@ from test_break_even import (
     compared,
     crossing,
     duration,
+    figure,
     one,
     span,
 )
@@ -43,12 +44,13 @@ NOT_OUR_RESULTS = (
     "a mix of 0 and 1",
     "about 1,000 rows to more than",
     "1 error in 10,000 operations",
+    "means 2^40, about 1.1 trillion",
+    "1 error in 10,000, to win",
     "1 match, number",
     "within 1%, against",
     "within 1% of the table's rows",
     "8 hours",
     "1,000 times rarer",
-    "about 3.2 times faster",
     "up to 1% of the time",
     "about 95% of the time",
     "simulated on up to 32",
@@ -67,9 +69,7 @@ NOT_OUR_RESULTS = (
     "±1% took",
     "±0.1% took",
     "4 × (N − 2)",
-    "about 1 |",
     "N^0.5",
-    "N^0.25",
     "N^0.75",
     "N^1.5",
     "Python 3.10 to 3.13",
@@ -111,21 +111,18 @@ def results_table(table: list[Row]) -> list[str]:
     return lines
 
 
-def growth(table: list[Row], read: str) -> str:
-    """How fast a WHERE or MIN search grows, over every kind of hardware."""
-    names = {profile.name for profile in PROFILES}
-    powers = [
-        float(row["growth_power"])
-        for row in table
-        if row["loading"] == read and row["profile"] in names and "COUNT" not in row["query"]
-    ]
-    return f"| N^{min(powers):.2f} to {max(powers):.2f} |"
-
-
 def headline(table: list[Row]) -> list[str]:
     """The short answer, which the README and the top-level README both give."""
     row = one(table, query=BEST_CASE, loading=BLOCKS, profile=TYPICAL)
     return [f"{ordinary(row)}", f"would take about {quantum(row)}"]
+
+
+def split_ten_ways(read: str) -> str:
+    """How much quicker the best case is when ten quantum computers share a trillion rows."""
+    at = {"query": BEST_CASE, "loading": read, "profile": TYPICAL}
+    estimates = results("break-even-estimates")
+    times = [float(one(estimates, **at, rows=n)["quantum_seconds"]) for n in CURVE_SIZES]
+    return figure(times[-1] / time_at(CURVE_SIZES[-1] / 10, CURVE_SIZES, times))
 
 
 def comparison_claims(table: list[Row]) -> list[str]:
@@ -177,25 +174,40 @@ def comparison_claims(table: list[Row]) -> list[str]:
         for profile in PROFILES
     )
 
+    never = sum(
+        not one(
+            results("break-even-extrapolated"),
+            query=BEST_CASE,
+            profile=profile.name,
+            duckdb_machine="fast",
+        )["extrapolated_break_even_rows"]
+        for profile in PROFILES
+    )
+
     def far_rows(row: Row) -> str:
         return f"{big(float(row['extrapolated_break_even_rows']) / 1e12)} trillion rows"
 
     return [
         f"or {quantum(best)} on the most favourable hardware",
         f"still takes {quantum(best)}, or {compared(best).removesuffix(' slower')} as long",
-        f"the two meet at about {far_rows(typical_far)}. "
+        f"meets the ordinary database at about {far_rows(typical_far)}, a number with "
+        f"{len(str(int(float(typical_far['extrapolated_break_even_rows']))))} digits. "
         f"Both would then take {duration(float(typical_far['seconds']))}",
         f"meeting point at {far_rows(typical_far)}",
         f"it is about {far_rows(best_far)}, after {duration(float(best_far['seconds']))}",
         f"from about {big(float(free['break_even_rows']))} rows, "
         f"where both take {duration(float(free['break_even_seconds']))}",
-        f"from about {big(min(crossed))} rows",
-        f"on {len(crossed)} of the eight models, or on {len(crossed_slow)} if",
+        f"from about {big(min(crossed))} rows. "
+        f"That is like {figure(min(crossed) / 1e12)} tables of a trillion rows each",
+        f"Only {len(PROFILES) - never} of our {len(PROFILES)} hardware models catch up",
+        f"On {never} of the {len(PROFILES)} models `WHERE` had not caught up",
+        f"on {len(crossed)} of the eight models, or on {len(crossed_slow)} against",
         f"win on {won_free} of the eight models",
         f"about {big(float(size['physical_qubits']))} physical qubits",
         f"about {big(float(level['speed_up_to_stay_ahead']))} times faster",
         f"still need to be {big(float(rarer['speed_up_to_stay_ahead']))} times faster",
-        *(growth(table, read) for read in ("free", *REAL_READS)),
+        f"about {split_ten_ways(BLOCKS)} times faster with real reads, or "
+        f"{split_ten_ways('free')} times with free reads",
     ]
 
 
