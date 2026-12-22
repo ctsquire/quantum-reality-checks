@@ -15,7 +15,7 @@ advantage shrinks on smaller tables, and the ordinary scan did better on 8 rows 
 
 These are counts of checks, not time. The break-even analysis will compare time.
 [Search results](../results/where-search.csv) · [Cost estimates](../results/where-estimates.csv) ·
-[GitHub Actions run that reproduced both](https://github.com/ctsquire/quantum-reality-checks/actions/runs/RUN_ID)
+[GitHub Actions run that reproduced both](https://github.com/ctsquire/quantum-reality-checks/actions/runs/50968635399)
 
 ## How it works
 
