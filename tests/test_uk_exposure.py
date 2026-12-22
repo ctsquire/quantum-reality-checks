@@ -383,7 +383,8 @@ def test_readme_explains_the_required_terms_and_limits() -> None:
     prose = plain(README)
     assert "It is not security or legal advice." in prose
     assert "they cannot be compared like for like, because each paper assumes" in prose
-    assert "It is on hold." in prose
+    assert "These sums do not use it. They still rest on expert opinion about dates" in prose
+    assert "](notes/common-hardware.md)" in README
 
 
 def test_top_level_readme_row_matches_the_results() -> None:

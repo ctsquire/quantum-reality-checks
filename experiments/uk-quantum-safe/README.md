@@ -186,9 +186,9 @@ because each paper assumes different hardware. One RSA design needs 20 million q
 (qubits) and about 7 hours. Another needs about 11,000 and more than 100 years. The smaller number is
 not simply "better".
 
-A [planned piece of work](https://github.com/ctsquire/quantum-reality-checks/issues/14) would have
-put those estimates on the same footing. It is on hold. Without it, this experiment rests on expert
-opinion about dates, and cannot say whether the engineering supports that opinion.
+[A separate note](notes/common-hardware.md) now puts those estimates on the same footing. These sums
+do not use it. They still rest on expert opinion about dates, and do not test whether the engineering
+supports that opinion.
 
 ## What others found
 
