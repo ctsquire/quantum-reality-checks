@@ -9,7 +9,7 @@ For the eight-bit tables in this experiment, doubling the row count roughly doub
 work of one read. At 16 rows the circuit used the equivalent of 56 T gates. At 4,096
 rows it used 16,376. A **T gate** is a quantum operation that can be expensive to run with
 error correction. A search that makes fewer reads must still pay this cost on every read.
-[Full results](../results/data-loading.csv) · [GitHub Actions run that regenerated the table](https://github.com/ctsquire/quantum-reality-checks/actions/runs/47393890659)
+[Full results](../results/data-loading.csv) · [GitHub Actions run that regenerated the table](https://github.com/ctsquire/quantum-reality-checks/actions/runs/50937372580)
 
 ## Two ways to count a read
 
