@@ -12,8 +12,9 @@ license-files = ["LICENSE"]
 authors = [{ name = "Callum Squire" }]
 requires-python = ">=3.10"
 # Pinned exactly (latest on 2026-12-17). Dependabot proposes upgrades weekly, and every test
-# run prints the QDK version at the top of its log.
-dependencies = ["qdk==1.35.0"]
+# run prints the QDK version at the top of its log. SciPy 1.15, NumPy 2.2
+# and Matplotlib 3.10 are the last releases that support Python 3.10.
+dependencies = ["qdk==1.35.0", "scipy==1.15.3"]
 keywords = ["quantum computing", "qsharp", "resource estimation", "databases"]
 classifiers = [
     "Programming Language :: Python :: 3",
@@ -31,6 +32,8 @@ dev = [
     "mypy==2.4.1",
     "ruff==0.17.7",
     "build==1.6.1",
+    "matplotlib==3.10.8",
+    "numpy==2.2.6",
 ]
 # Schema checks for the Dependabot and workflow files; only the lint job (Python 3.12) needs
 # them, and check-jsonschema 0.40 requires Python 3.11 or newer.
@@ -60,8 +63,8 @@ files = ["src", "tests", "scripts"]
 mypy_path = ["src", "scripts"]
 
 [[tool.mypy.overrides]]
-# The QDK ships without complete type information.
-module = ["qdk", "qdk.*", "qsharp", "qsharp.*"]
+# The QDK and SciPy ship without complete type information.
+module = ["qdk", "qdk.*", "qsharp", "qsharp.*", "scipy.*"]
 ignore_missing_imports = true
 follow_imports = "skip"
 
