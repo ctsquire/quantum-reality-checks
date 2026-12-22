@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import csv
 import math
+import re
 import sys
 from collections.abc import Callable
 from pathlib import Path
@@ -28,6 +29,7 @@ from reality_checks.data_warehouse.break_even import (
     unknown_match_steps,
 )
 from reality_checks.data_warehouse.classical import Speed, Timing
+from reality_checks.data_warehouse.count import expected_sample_size, sample_size
 from reality_checks.data_warehouse.search import attempts_needed
 from reality_checks.shared.resource_estimates import (
     PROFILES,
@@ -44,12 +46,15 @@ from reality_checks.shared.resource_estimates import (
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 from break_even import (
+    BEST_CASE,
     CURVES,
     FITTED_BITS,
     FITTED_SWAP_BITS,
+    QUTE_SECONDS,
     SENSITIVITY,
     TABLE,
     build,
+    classical,
     reads,
     swap_cost,
     time_steps,
@@ -69,7 +74,7 @@ def results() -> dict[Path, list[dict[str, Any]]]:
     return build()
 
 
-# --- Finding a break-even on made-up curves --------------------------------------------------------
+# --- Finding a break-even on made-up curves -------------------------------------------------------
 
 
 def ordinary(rows: int) -> float:
@@ -306,3 +311,287 @@ def test_results_reproduce_the_committed_csv(
     rebuilt = [{key: str(value) for key, value in row.items()} for row in results[path]]
     print(f"{path.name}: {len(rebuilt)} rows rebuilt")
     assert rebuilt == committed(path)
+
+
+# --- The note -------------------------------------------------------------------------------------
+
+NOTE = ROOT / "experiments/data-warehouse/notes/break-even.md"
+MINUTE, YEAR = 60, 365.25 * 86400
+UNITS = (
+    (YEAR, "years"),
+    (86400, "days"),
+    (3600, "hours"),
+    (MINUTE, "minutes"),
+    (1, "seconds"),
+    (0.001, "milliseconds"),
+)
+NAMES = ((1e12, "trillion"), (1e9, "billion"), (1e6, "million"))
+TYPICAL, BEST = "qubit_gate_ns_e4/surface_code", "qubit_maj_ns_e6/floquet_code"
+
+Row = dict[str, str]
+
+
+def figure(value: float) -> str:
+    """Two significant figures in plain digits."""
+    return f"{float(f'{value:.2g}'):,.10g}"
+
+
+def big(value: float) -> str:
+    """Two significant figures, in millions, billions or trillions when that large."""
+    for size, name in NAMES:
+        if float(f"{value:.2g}") >= size:
+            return f"{figure(value / size)} {name}"
+    return figure(value)
+
+
+def duration(seconds: float) -> str:
+    """Two significant figures in the biggest unit that gives at least 1."""
+    for size, name in UNITS:
+        if float(f"{seconds / size:.2g}") >= 1:
+            return f"{big(seconds / size)} {name}"
+    raise ValueError(f"{seconds} seconds is too short.")
+
+
+def one(rows: list[Row], /, **wanted: object) -> Row:
+    """The only row with these values."""
+    (found,) = [row for row in rows if all(row[key] == str(v) for key, v in wanted.items())]
+    return found
+
+
+def span(low: str, high: str) -> str:
+    """Join two ends of a range, naming the unit once if both share it."""
+    (first, unit), other = low.rsplit(" ", 1), high.rsplit(" ", 1)[1]
+    return f"{first} to {high}" if unit == other else f"{low} to {high}"
+
+
+def compared(row: Row) -> str:
+    """How far apart the two are at a trillion rows."""
+    times = float(row["times_slower_at_2^40"])
+    return f"{big(times)} times slower" if times >= 1 else f"{big(1 / times)} times quicker"
+
+
+def crossing(row: Row) -> str:
+    """The break-even against a slow machine, then against a fast one."""
+    fast, slow = row["break_even_rows"], row["break_even_rows_slow_runner"]
+    if fast:
+        return span(big(float(slow)), big(float(fast)))
+    return f"{big(float(slow))}, or none" if slow else "none"
+
+
+def query_table(table: list[Row]) -> list[str]:
+    """The note's first table: every query at a trillion rows on one kind of hardware."""
+    lines = []
+    for query, method in dict.fromkeys((r["query"], r["ordinary_method"]) for r in table):
+        real, free = (
+            one(table, query=query, ordinary_method=method, loading=loading, profile=TYPICAL)
+            for loading in ("select-swap", "free")
+        )
+        fast, slow = (
+            duration(float(real[f"ordinary_seconds{end}_at_2^40"])) for end in ("", "_slow_runner")
+        )
+        against = {"scan": "", "exact count": ", against an exact count"}
+        lines.append(
+            f"| {query}{against.get(method, ', against a sample')} | {span(fast, slow)}"
+            f" | {duration(float(real['quantum_seconds_at_2^40']))} | {compared(real)}"
+            f" | {duration(float(free['quantum_seconds_at_2^40']))} | {compared(free)}"
+            f" | {crossing(free)} |"
+        )
+    return lines
+
+
+def hardware_table(table: list[Row], needs: list[Row]) -> list[str]:
+    """The note's second table: the best case on every kind of hardware."""
+    lines = []
+    for profile in PROFILES:
+        cells = [profile.label]
+        for loading in ("select-swap", "free"):
+            row = one(table, query=BEST_CASE, loading=loading, profile=profile.name)
+            need = one(
+                needs,
+                loading=loading,
+                profile=profile.name,
+                deadline="working day",
+                times_more_reliable=1,
+            )
+            cells += [duration(float(row["quantum_seconds_at_2^40"])), speed_up(need)]
+            if loading == "free":
+                cells.append(crossing(row))
+        lines.append(f"| {' | '.join(cells)} |")
+    return lines
+
+
+def speed_up(need: Row) -> str:
+    factor = float(need["speed_up_needed"])
+    return "fast enough" if factor <= 1 else f"{big(factor)} times"
+
+
+def deadline_table(needs: list[Row]) -> list[str]:
+    """The note's third table: what the best case needs for each deadline."""
+    lines = []
+    for deadline in ("working day", "week", "month"):
+        cells: list[str] = []
+        for loading in ("select-swap", "free"):
+            at = {"loading": loading, "profile": TYPICAL, "deadline": deadline}
+            first = one(needs, **at, times_more_reliable=1)
+            if not cells:
+                cells = [f"A {deadline}", f"{big(float(first['table_rows']))} rows"]
+            cells += [
+                speed_up(first),
+                speed_up(one(needs, **at, times_more_reliable=1000)),
+            ]
+        lines.append(f"| {' | '.join(cells)} |")
+    return lines
+
+
+def prose(table: list[Row], needs: list[Row], estimates: list[Row]) -> list[str]:
+    """Every sentence in the note that quotes a result, filled in from the results files."""
+
+    def at_a_trillion(loading: str, profile: str = TYPICAL, query: str = BEST_CASE) -> Row:
+        rows = [row for row in table if row["ordinary_method"] != "quickest of sample and count"]
+        return one(rows, query=query, loading=loading, profile=profile)
+
+    def quantum(row: Row) -> str:
+        return duration(float(row["quantum_seconds_at_2^40"]))
+
+    def slower(row: Row) -> str:
+        return big(float(row["times_slower_at_2^40"]))
+
+    def need(loading: str, factor: int, profile: str = TYPICAL) -> str:
+        at = {"loading": loading, "profile": profile, "times_more_reliable": factor}
+        return big(float(one(needs, **at, deadline="working day")["speed_up_needed"]))
+
+    def powers(loading: str) -> list[float]:
+        searches = [r for r in table if r["loading"] == loading and "COUNT" not in r["query"]]
+        return [float(row["growth_power"]) for row in searches if row["profile"] in names]
+
+    names = {profile.name for profile in PROFILES}
+    swap, free, by_row = (at_a_trillion(name) for name in ("select-swap", "free", "row by row"))
+    best = at_a_trillion("select-swap", BEST)
+    size = one(estimates, query=BEST_CASE, loading="select-swap", profile=TYPICAL, rows=2**40)
+    small = one(estimates, query=BEST_CASE, loading="free", profile=TYPICAL, rows=2**40)
+    middle = one(estimates, query=BEST_CASE, loading="free", profile=TYPICAL, rows=2**30)
+    bare = one(table, profile="no error correction, 50 ns a step")
+    qute = one(table, loading="as Qute")
+    fast, slow = (float(swap[f"ordinary_seconds{end}_at_2^40"]) for end in ("", "_slow_runner"))
+    scanned = classical()[BEST_CASE, "scan"].fast.seconds(2**30)
+    counting = at_a_trillion("select-swap", BEST, "COUNT within 1%")
+    ratios = {
+        query: max(
+            float(row["strict_rule_ratio_at_2^40"])
+            for row in table
+            if row["query"].startswith(query) and row["strict_rule_ratio_at_2^40"]
+        )
+        for query in ("WHERE", "MIN", "COUNT")
+    }
+    assert not any(
+        row["break_even_rows_slow_runner"]
+        for row in table
+        if row["loading"] in ("select-swap", "row by row") and "COUNT" not in row["query"]
+    )
+    assert min(powers("select-swap")) > 1
+    assert min(powers("row by row")) > 1.5
+    return [
+        f"DuckDB on one 4-core machine would take about {span(duration(fast), duration(slow))}",
+        f"would take about {quantum(swap)}, or {slower(swap)} times as long",
+        f"On the most favourable hardware here it would still take {quantum(best)}",
+        f"would have to be about {need('select-swap', 1)} times faster",
+        f"it would take {quantum(free)}, {slower(free)} times as long as DuckDB",
+        f"at about {big(float(free['break_even_rows']))} rows",
+        f"where both take {duration(float(free['break_even_seconds']))}",
+        f"{figure(float(size['logical_qubits']) / 1e6)} million error-corrected qubits",
+        f"{big(float(size['physical_qubits']))} physical ones",
+        f"{int(size['swap_block_rows']):,} rows",
+        f"{quantum(by_row)}, {slower(by_row)} times as long as DuckDB",
+        f"needs {small['logical_qubits']} error-corrected qubits",
+        f"{min(powers('select-swap')):.2f} to {max(powers('select-swap')):.2f}",
+        f"{min(powers('row by row')):.2f} to {max(powers('row by row')):.2f}",
+        f"{min(powers('free')):.2f} to {max(powers('free')):.2f}",
+        f"still {need('select-swap', 10**6)} times too slow",
+        f"Even then it is {need('select-swap', 10**15)} times too slow",
+        f"from {need('select-swap', 1)} to {need('select-swap', 1000)} times",
+        f"at {big(float(counting['break_even_rows']))} rows, where both take "
+        f"{duration(float(counting['break_even_seconds']))}",
+        f"up to {ratios['MIN']:.1f} times as long",
+        f"up to {ratios['COUNT']:.1f} times as long",
+        f"{big(float(bare['break_even_rows']))} rows",
+        f"{duration(float(bare['break_even_seconds']))} there",
+        f"DuckDB would take about {duration(scanned)}",
+        f"about {big(QUTE_SECONDS / scanned)} times quicker",
+        f"near {big(float(qute['break_even_rows']))} rows",
+        f"{duration(float(middle['quantum_seconds']))} for that table",
+        f"{RUNNER_SPREAD} times as long",
+        f"{expected_sample_size(0.01, 0.1):,} random rows",
+        f"{sample_size(0.01):,} to guarantee it",
+    ]
+
+
+#: Numbers in the note that are definitions, or are quoted from other people's papers.
+NOT_OUR_RESULTS = (
+    "a trillion rows (2^40)",
+    "2^60 rows",
+    "1,000 to 16,384 rows",
+    "65,536 rows",
+    "100 million rows",
+    "32-bit",
+    "4-core",
+    "4 bytes",
+    "1 error in 10,000",
+    "1 error in 1,000,000",
+    "1 time in 1,000",
+    "8 hours",
+    "30 days",
+    "(π/4) × √N",
+    "22.5 × √N",
+    "50 nanoseconds",
+    "1,000 times",
+    "a million times",
+    "10^15 times",
+    "95% of the time",
+    "1% of the time",
+    "10 machines",
+    "3.2 times",
+    "to within 1%",
+    "the 1% estimate",
+    "rows^1, so only",
+    "(February 2026)",
+    "(November 2026)",
+    "0.1%",
+    "1 row in 10",
+    "2, 5, 10 and 50 times",
+    # Qute and QuarkDB, checked at source.
+    "2^30 rows",
+    "219 seconds",
+    "2^10 rows",
+    "section 6",
+    "section 7",
+    "section 8",
+    "Figure 5",
+    "72-qubit",
+    "Section VI-A",
+    "Section VI-B",
+    "33 join queries",
+    "1,029,842 rows",
+    "2.14 times",
+    "13.53 times",
+    "PostgreSQL 18.4",
+)
+
+
+def test_every_number_in_the_note_comes_from_the_results() -> None:
+    text = NOTE.read_text(encoding="utf-8")
+    text = re.sub(r"```.*?```|\]\([^)]*\)|https?://\S+", " ", text, flags=re.DOTALL)
+    text = " ".join(text.split())
+    table, needs, estimates = committed(TABLE), committed(SENSITIVITY), committed(CURVES)
+    checked = [
+        *query_table(table),
+        *hardware_table(table, needs),
+        *deadline_table(needs),
+        *prose(table, needs, estimates),
+    ]
+    missing = [phrase for phrase in checked if phrase not in text]
+    assert not missing
+    for phrase in sorted([*checked, *NOT_OUR_RESULTS], key=len, reverse=True):
+        text = text.replace(phrase, " ")
+    unchecked = [text[max(0, m.start() - 40) : m.end() + 20] for m in re.finditer(r"\d+", text)]
+    assert not unchecked
+    print(f"{len(checked)} statements in the note match the results files")
