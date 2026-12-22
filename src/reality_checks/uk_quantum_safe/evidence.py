@@ -2,7 +2,12 @@
 
 The tables live in ``experiments/uk-quantum-safe/data``; its README explains every column.
 Pass that folder's files to the ``load_*`` functions. A bad row raises :class:`EvidenceError`
-with the file name and row number, so a missing source or a wrong unit cannot slip through.
+with the file name and row number.
+
+The checks catch missing sources, malformed values and numbers far outside a sensible range. They
+cannot catch a wrong value that still looks reasonable, such as 5 years typed as 6, or a Toffoli
+count labelled as T gates. ``tests/test_uk_evidence.py`` guards the numbers themselves by comparing
+them with a second copy taken from the sources.
 """
 
 from __future__ import annotations
@@ -21,8 +26,8 @@ CURVES = frozenset({"P-256", "secp256k1", "generic 256-bit"})
 ESTIMATE_LEVELS = frozenset({"logical_only", "physical"})
 LOGICAL_QUBIT_BASES = frozenset({"algorithm", "algorithm_derived"})
 GATE_TYPES = frozenset({"Toffoli", "T", "Toffoli+T/2"})
-GATE_COUNT_BASES = frozenset({"per_run", "expected"})
-RUNTIME_BASES = frozenset({"per_run", "expected", "not_stated"})
+GATE_COUNT_BASES = frozenset({"per_run", "per_block", "expected"})
+RUNTIME_BASES = frozenset({"per_run", "expected", "average_many_keys", "not_stated"})
 BOUNDS = frozenset({"estimate", "upper_bound"})
 HARDWARE = frozenset(
     {
@@ -45,6 +50,26 @@ AUTHORITIES = frozenset({"legislation", "official_guidance"})
 INSTRUMENTS = frozenset(
     {"guidance", "government_statement", "industry_statement", "executive_order"}
 )
+
+# Sensible ranges, wide enough for any published estimate. A value outside is a typing mistake or a
+# wrong unit, such as qubits in millions, an error rate in percent or a time in seconds.
+_COST_RANGES = {
+    "logical_qubits": (1_000, 100_000),
+    "gate_count": (1_000_000, 10**13),
+    "physical_qubits": (5_000, 10**9),
+    "runtime_hours": (0.01, 10**7),
+    # Above about 1%, the usual error-correcting codes stop working.
+    "physical_error_rate": (0.00001, 0.01),
+    "cycle_time_us": (0.1, 10_000),
+    "reaction_time_us": (0.1, 100_000),
+}
+# Atoms and ions are moved around, so a round of error checking takes far longer than on a chip.
+_CYCLE_TIME_RANGES_US = {
+    "superconducting": (0.1, 10),
+    "superconducting_cat": (0.1, 10),
+    "neutral_atom": (100, 10_000),
+    "trapped_ion": (100, 10_000),
+}
 
 # Columns that only make sense once physical qubits and time are included.
 _PHYSICAL_REQUIRED = (
@@ -137,6 +162,7 @@ class Retention:
     data_type: str
     measures: str
     minimum_years: float | None
+    alternative_years_after_death: float | None
     period_type: str
     open_ended: bool
     clock_starts: str
@@ -183,6 +209,14 @@ def columns(record: type[Record]) -> list[str]:
 def _require(condition: bool, message: str) -> None:
     if not condition:
         raise EvidenceError(message)
+
+
+def _require_range(name: str, value: float | None, limits: tuple[float, float]) -> None:
+    low, high = limits
+    _require(
+        value is None or low <= value <= high,
+        f"{name} is {value}, outside the sensible range {low} to {high}",
+    )
 
 
 class _Row:
@@ -325,10 +359,6 @@ def _attack_cost(row: _Row) -> AttackCost:
         len({value is None for value in gates}) == 1,
         "gate_count, gate_type, gate_count_as_stated and gate_count_basis must be given together",
     )
-    _require(
-        cost.physical_error_rate is None or cost.physical_error_rate < 0.5,
-        "physical_error_rate must be a fraction such as 0.001, not a percentage",
-    )
     if cost.estimate_level == "physical":
         for name in _PHYSICAL_REQUIRED:
             _require(getattr(cost, name) is not None, f"{name} is missing from a physical estimate")
@@ -339,6 +369,19 @@ def _attack_cost(row: _Row) -> AttackCost:
         )
         for name in _PHYSICAL_REQUIRED + _PHYSICAL_OPTIONAL:
             _require(getattr(cost, name) is None, f"{name} must be blank in a logical_only row")
+    for name, limits in _COST_RANGES.items():
+        _require_range(name, getattr(cost, name), limits)
+    if cost.hardware in _CYCLE_TIME_RANGES_US:
+        _require_range(
+            f"cycle_time_us for {cost.hardware}",
+            cost.cycle_time_us,
+            _CYCLE_TIME_RANGES_US[cost.hardware],
+        )
+    if cost.physical_qubits is not None and cost.logical_qubits is not None:
+        _require(
+            cost.physical_qubits > cost.logical_qubits,
+            "physical_qubits must be more than logical_qubits",
+        )
     return cost
 
 
@@ -357,6 +400,8 @@ def _expert_timeline(row: _Row) -> ExpertTimeline:
         assumptions=row.text("assumptions"),
         notes=row.text("notes"),
     )
+    _require_range("horizon_years", timeline.horizon_years, (1, 50))
+    _require_range("base_year", timeline.base_year, (2015, date.today().year))
     percent = timeline.probability_percent
     _require(percent <= 100, f"probability_percent is above 100: {percent}")
     _require(
@@ -378,6 +423,7 @@ def _retention(row: _Row) -> Retention:
         data_type=row.text("data_type"),
         measures=row.choice("measures", MEASURES),
         minimum_years=None if blank_years else row.number("minimum_years"),
+        alternative_years_after_death=row.optional_number("alternative_years_after_death"),
         period_type=row.choice("period_type", PERIOD_TYPES),
         open_ended=row.flag("open_ended"),
         clock_starts=row.text("clock_starts"),
@@ -394,6 +440,17 @@ def _retention(row: _Row) -> Retention:
     _require(
         blank_years == (retention.period_type == "indefinite"),
         "minimum_years must be blank for indefinite periods and given for all others",
+    )
+    _require_range("minimum_years", retention.minimum_years, (0, 150))
+    alternative = retention.alternative_years_after_death
+    _require(
+        alternative is None
+        or (
+            not retention.open_ended
+            and retention.minimum_years is not None
+            and alternative < retention.minimum_years
+        ),
+        "alternative_years_after_death must be shorter than minimum_years, and blank if open-ended",
     )
     return retention
 
@@ -427,6 +484,7 @@ def _milestone(row: _Row) -> Milestone:
         milestone.deadline_year is None or milestone.deadline_year >= milestone.published.year,
         "deadline_year is before the publication date",
     )
+    _require_range("deadline_year", milestone.deadline_year, (2015, 2100))
     return milestone
 
 

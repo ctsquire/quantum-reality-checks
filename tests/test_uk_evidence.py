@@ -114,7 +114,15 @@ def test_bad_source_details_are_refused(
         (COSTS, "gidney-2025-rsa2048", "runtime_hours", "-1", "without a unit"),
         (COSTS, "gidney-2025-rsa2048", "runtime_hours", "0", "above zero"),
         (COSTS, "gidney-2025-rsa2048", "physical_error_rate", "0.1%", "without a unit"),
-        (COSTS, "gidney-2025-rsa2048", "physical_error_rate", "1", "not a percentage"),
+        (COSTS, "gidney-2025-rsa2048", "physical_error_rate", "0.1", "sensible range"),
+        (COSTS, "gidney-2025-rsa2048", "logical_qubits", "1", "sensible range"),
+        (COSTS, "gidney-2025-rsa2048", "physical_qubits", "1000000000000", "sensible range"),
+        (COSTS, "babbush-2026-ecc256-fewgates", "gate_count", "70", "sensible range"),
+        (COSTS, "babbush-2026-ecc256-fewgates", "runtime_hours", "0.0003", "sensible range"),
+        (COSTS, "webster-2026-rsa2048-1ms-month", "cycle_time_us", "1", "trapped_ion"),
+        (COSTS, "gidney-ekera-2019-rsa2048", "cycle_time_us", "1000", "superconducting"),
+        (COSTS, "litinski-2023-ecc256-grid-1us", "logical_qubits", "0", "whole number"),
+        (COSTS, "cain-2026-ecc256-space", "logical_qubits", "9740", "more than logical"),
         (COSTS, "roetteler-2017-p256", "physical_qubits", "9", "must be blank"),
         (COSTS, "roetteler-2017-p256", "cycle_time_us", "1", "must be blank"),
         (COSTS, "roetteler-2017-p256", "estimate_level", "physical", "is missing"),
@@ -123,10 +131,14 @@ def test_bad_source_details_are_refused(
         (EXPERTS, "gri-2025-10y-optimistic", "probability_percent", "101", "above 100"),
         (EXPERTS, "gri-2025-10y-optimistic", "probability_percent", "0.49", "not a fraction"),
         (EXPERTS, "gri-2025-10y-optimistic", "target_year", "2036", "must equal"),
+        (EXPERTS, "gri-2025-10y-optimistic", "horizon_years", "2035", "sensible range"),
         (RETENTION, "paye", "category", "misc", "category is"),
         (RETENTION, "paye", "minimum_years", "36 months", "without a unit"),
         (RETENTION, "paye", "minimum_years", "", "blank for indefinite"),
         (RETENTION, "police-dna", "minimum_years", "50", "blank for indefinite"),
+        (RETENTION, "paye", "minimum_years", "2020", "sensible range"),
+        (RETENTION, "nhs-cancer", "alternative_years_after_death", "30", "must be shorter"),
+        (RETENTION, "nhs-gp-patient", "alternative_years_after_death", "5", "blank if open-ended"),
         (RETENTION, "paye", "open_ended", "yes", "open_ended is"),
         (RETENTION, "paye", "open_ended", "true", "does not match"),
         (RETENTION, "paye", "clock_starts", "", "is missing"),
@@ -174,25 +186,182 @@ def test_bad_files_are_refused(tmp_path: Path, name: str) -> None:
             LOADERS[name](path)
 
 
-def test_required_attack_estimates_hold_the_published_values() -> None:
+# A second copy of the numbers, typed from the sources and not from the CSV files. If one of these
+# tests fails, open the source at the place named and find out which copy is wrong.
+# Columns: logical qubits, gates, gate type, gate basis, physical qubits, hours, runtime basis,
+# error rate, cycle time in microseconds, reaction time in microseconds.
+PUBLISHED_COSTS: dict[str, tuple[object, ...]] = {
+    # arXiv 1905.09749v3: abstract (3n + 0.002 n lg n), tables 1 and 2 on page 3
+    "gidney-ekera-2019-rsa2048": (
+        *(6189, 2.7e9, "Toffoli+T/2", "per_run"),
+        *(20e6, 0.31 * 24, "expected", 1e-3, 1, 10),
+    ),
+    # arXiv 2505.15917v1: table 5 on page 18, section 3.2 on page 20
+    "gidney-2025-rsa2048": (
+        *(1399, 6.5e9, "Toffoli", "expected"),
+        *(897_864, 4.96 * 24, "expected", 1e-3, 1, 10),
+    ),
+    # arXiv 2302.06639v2: tables IV and V on page 37
+    "gouzien-2023-rsa2048": (
+        *(6214, None, None, None),
+        *(349_133, 4 * 24, "expected", None, 0.5, None),
+    ),
+    "gouzien-2023-ecc256": (
+        *(2326, None, None, None),
+        *(126_133, 9, "expected", None, 0.5, None),
+    ),
+    # arXiv 2505.15907v1: abstract; reaction time on page 11
+    "zhou-2025-rsa2048": (
+        *(None, None, None, None),
+        *(19e6, 5.6 * 24, "not_stated", 1e-3, 1000, 1000),
+    ),
+    # arXiv 2602.11457v2: table VI on page 18
+    "webster-2026-rsa2048-1us-month": (
+        *(None, None, None, None),
+        *(94e3, 30 * 24, "expected", 1e-3, 1, 10),
+    ),
+    "webster-2026-rsa2048-1us-day": (
+        *(None, None, None, None),
+        *(381e3, 24, "expected", 1e-3, 1, 10),
+    ),
+    "webster-2026-rsa2048-1ms-month": (
+        *(None, None, None, None),
+        *(2.7e6, 30 * 24, "expected", 1e-4, 1000, 10_000),
+    ),
+    # arXiv 2603.28627v1: figure 3 on page 6; error rates also on page 5
+    "cain-2026-rsa2048-space": (
+        *(1399, 6.5e9, "Toffoli", "expected"),
+        *(11_033, 4.3e4 * 24, "not_stated", 0.065 / 100, 1000, None),
+    ),
+    "cain-2026-rsa2048-balanced": (
+        *(1399, 6.5e9, "Toffoli", "expected"),
+        *(13_255, 1.0e4 * 24, "not_stated", 0.065 / 100, 1000, None),
+    ),
+    "cain-2026-rsa2048-time": (
+        *(6144, 5.3e9, "Toffoli", "per_run"),
+        *(102_000, 97 * 24, "not_stated", None, 1000, None),
+    ),
+    "cain-2026-ecc256-space": (
+        *(1200, 9.0e7, "Toffoli", "per_run"),
+        *(9739, 1.0e3 * 24, "not_stated", 0.070 / 100, 1000, None),
+    ),
+    "cain-2026-ecc256-balanced": (
+        *(1200, 9.0e7, "Toffoli", "per_run"),
+        *(11_961, 264 * 24, "not_stated", 0.070 / 100, 1000, None),
+    ),
+    "cain-2026-ecc256-time": (
+        *(1450, 7.0e7, "Toffoli", "per_run"),
+        *(26_000, 10 * 24, "not_stated", None, 1000, None),
+    ),
+    # arXiv 1706.06752v3: table 2 on page 21
+    "roetteler-2017-p256": (2330, 1.26e11, "Toffoli", "per_run", *[None] * 6),
+    # arXiv 2001.09580v1: table 1 on page 12. This paper counts T gates.
+    "haner-2020-p256-lowwidth": (2124, 1.72 * 2**32, "T", "per_run", *[None] * 6),
+    "haner-2020-p256-lowt": (2619, 1.08 * 2**31, "T", "per_run", *[None] * 6),
+    "haner-2020-p256-lowdepth": (2871, 1.34 * 2**32, "T", "per_run", *[None] * 6),
+    # arXiv 2306.08585v1: figure 1 on page 2, two blocks per key on pages 9 and 10, section 2
+    "litinski-2023-ecc256-single-key": (3000, 2 * 109e6, "Toffoli", "per_run", *[None] * 6),
+    "litinski-2023-ecc256-grid-1us": (
+        *(3000, 109e6, "Toffoli", "per_block"),
+        *(9.4e6, 3.8, "average_many_keys", None, 1, None),
+    ),
+    "litinski-2023-ecc256-grid-1ms": (
+        *(3000, 109e6, "Toffoli", "per_block"),
+        *(9.4e6, 160 * 24, "average_many_keys", None, 1000, None),
+    ),
+    "litinski-2023-ecc256-av-1ms": (
+        *(3000, 109e6, "Toffoli", "per_block"),
+        *(6.9e6, 16, "average_many_keys", None, 1000, None),
+    ),
+    # arXiv 2510.23212v1: table II on page 2
+    "gu-2025-p256": (4352, 1.33e9, "Toffoli", "per_run", *[None] * 6),
+    # arXiv 2603.28846v2: abstract on page 1, runtimes on page 8
+    "babbush-2026-ecc256-fewqubits": (
+        *(1200, 90e6, "Toffoli", "per_run"),
+        *(500e3, 23 / 60, "per_run", 1e-3, 1, 10),
+    ),
+    "babbush-2026-ecc256-fewgates": (
+        *(1450, 70e6, "Toffoli", "per_run"),
+        *(500e3, 18 / 60, "per_run", 1e-3, 1, 10),
+    ),
+    # arXiv 2606.02235v1: table 2 on page 4
+    "schrottenloher-2026-secp256k1-1208": (1208, 2**26.11, "Toffoli", "per_run", *[None] * 6),
+    "schrottenloher-2026-secp256k1-1462": (1462, 2**25.78, "Toffoli", "per_run", *[None] * 6),
+    "schrottenloher-2026-anyprime-1208": (1208, 2**26.66, "Toffoli", "per_run", *[None] * 6),
+    "schrottenloher-2026-anyprime-1462": (1462, 2**26.33, "Toffoli", "per_run", *[None] * 6),
+    # arXiv 2609.05625v1: abstract on page 1, error rate on page 5, table I on page 8
+    "haner-2026-ecc256": (
+        *(1450, 40e6, "Toffoli", "per_run"),
+        *(19_397, 616.555, "per_run", 1e-4, None, None),
+    ),
+}
+
+
+def test_attack_costs_match_the_second_copy() -> None:
     costs = {cost.id: cost for cost in evidence.load_attack_costs(DATA / COSTS)}
-    baseline = costs["gidney-ekera-2019-rsa2048"]
-    assert (baseline.physical_qubits, baseline.gate_type) == (20_000_000, "Toffoli+T/2")
-    n, log2_n = 2048, 11
-    assert baseline.logical_qubits == round(3 * n + 0.002 * n * log2_n)
+    assert costs.keys() == PUBLISHED_COSTS.keys()
+    for key, published in PUBLISHED_COSTS.items():
+        cost = costs[key]
+        stored = (
+            *(cost.logical_qubits, cost.gate_count, cost.gate_type, cost.gate_count_basis),
+            *(cost.physical_qubits, cost.runtime_hours, cost.runtime_basis),
+            *(cost.physical_error_rate, cost.cycle_time_us, cost.reaction_time_us),
+        )
+        for actual, expected in zip(stored, published, strict=True):
+            if isinstance(expected, int | float):
+                assert actual == pytest.approx(expected, rel=1e-3), key
+            else:
+                assert actual == expected, key
 
-    newer = costs["gidney-2025-rsa2048"]
-    assert (newer.logical_qubits, newer.gate_count) == (1399, 6_500_000_000)
-    assert newer.physical_qubits == 897_864
 
-    assert costs["roetteler-2017-p256"].logical_qubits == 2330
-    assert costs["litinski-2023-ecc256-grid-1us"].gate_count == 109_000_000
-    # This paper counts T gates. Reading them as Toffoli gates would overstate the cost.
-    assert {
-        cost.logical_qubits: cost.gate_type
-        for cost in costs.values()
-        if cost.id.startswith("haner-2020-")
-    } == {2124: "T", 2619: "T", 2871: "T"}
+# Minimum years, then the other period that applies after a death (if the source gives one).
+# The place to look in each source is the row's source_location; the wording is quoted briefly.
+PUBLISHED_RETENTION: dict[str, tuple[int | None, int | None]] = {
+    "company-accounting-tax": (6, None),  # GOV.UK company records: 6 years
+    "self-employed-tax": (5, None),  # GOV.UK self-employed records: at least 5 years
+    "paye": (3, None),  # GOV.UK PAYE records: 3 years
+    "vat": (6, None),  # GOV.UK VAT records: at least 6 years
+    "companies-act-private": (3, None),  # section 388(4)(a)
+    "companies-act-public": (6, None),  # section 388(4)(b)
+    "money-laundering-checks": (5, None),  # regulation 40(3)
+    "pension-scheme-books": (6, None),  # regulation 14
+    "pension-member-records": (None, None),  # regulator's code: as long as relevant
+    "auto-enrolment": (6, None),  # regulation 8(1)
+    "auto-enrolment-opt-out": (4, None),  # regulation 8(2)
+    "right-to-work": (2, None),  # GOV.UK: 2 years after they stop working for you
+    "asbestos-health": (40, None),  # regulation 22(1)(b)
+    "hazardous-substances-health": (40, None),  # regulation 11(3)
+    "radiation-health": (30, None),  # regulation 25(2)(c)
+    "nhs-adult-health": (8, None),  # NHS care records table, for all the nhs- rows
+    "nhs-adult-social-care": (8, None),
+    "nhs-children": (25, None),
+    "nhs-dental": (11, None),
+    "nhs-maternity": (25, None),
+    "nhs-mental-health": (20, 10),
+    "nhs-long-term-illness": (20, 10),
+    "nhs-cancer": (30, 8),
+    "nhs-cjd": (30, 10),
+    "nhs-sexual-assault-centre": (30, 10),
+    "nhs-gp-patient": (10, None),
+    "nhs-gp-deregistered": (100, None),
+    "blood-traceability": (30, None),  # regulation 9(1)(e)
+    "clinical-trials": (25, None),  # regulation 31A(7)
+    "land-register": (None, None),  # HM Land Registry: typically kept indefinitely
+    "deed-claims": (12, None),  # section 8(1)
+    "land-claims": (12, None),  # section 15(1)
+    "adoption": (100, None),  # regulation 6
+    "looked-after-children": (75, 15),  # regulation 50(1)(a) and (b)
+    "census": (100, None),  # National Archives guide, section 4.3
+    "police-dna": (None, None),  # section 63I(2): may be retained indefinitely
+}
+
+
+def test_retention_periods_match_the_second_copy() -> None:
+    stored = {
+        item.id: (item.minimum_years, item.alternative_years_after_death)
+        for item in evidence.load_retention(DATA / RETENTION)
+    }
+    assert stored == PUBLISHED_RETENTION
 
 
 def test_converted_numbers_match_the_wording_of_the_source() -> None:
@@ -244,12 +413,19 @@ def test_retention_covers_every_category_from_official_sources() -> None:
         assert (record.authority == "legislation") == is_law, record.id
 
 
-def test_ncsc_milestones_are_present_and_statements_set_no_deadline() -> None:
-    milestones = {item.id: item for item in evidence.load_milestones(DATA / MILESTONES)}
-    for year in (2028, 2031, 2035):
-        assert milestones[f"ncsc-{year}"].deadline_year == year
-        assert milestones[f"ncsc-{year}"].deadline_date is None
-    assert milestones["ncsc-urgent-2026"].deadline_date == date(2031, 1, 1)
-    statements = [item for item in milestones.values() if item.instrument.endswith("statement")]
-    assert len(statements) == 2
-    assert not any(item.sets_deadline for item in statements)
+def test_milestones_match_the_second_copy() -> None:
+    milestones = evidence.load_milestones(DATA / MILESTONES)
+    assert {item.id: (item.deadline_year, item.deadline_date) for item in milestones} == {
+        # NCSC timelines, executive summary: "by 2028", "by 2031", "by 2035"
+        "ncsc-2028": (2028, None),
+        "ncsc-2031": (2031, None),
+        "ncsc-2035": (2035, None),
+        # NCSC news, 2 December 2026: "by 1st January 2031"
+        "ncsc-urgent-2026": (2031, date(2031, 1, 1)),
+        # Neither joint statement gives a date
+        "us-joint-statement-2026": (None, None),
+        "industry-joint-statement-2026": (None, None),
+        # Executive Order 14412, section 4(b)
+        "us-eo-14412-keys": (2030, date(2030, 12, 31)),
+        "us-eo-14412-signatures": (2031, date(2031, 12, 31)),
+    }
