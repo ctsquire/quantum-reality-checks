@@ -36,8 +36,8 @@ But each of those steps has to read from the whole table again, and each operati
 ordinary chip.
 
 So if you run a data warehouse, these results give you no reason to wait for quantum computers to speed up
-searches. Ordinary tricks already work. In our timings on 100 million rows, a search that let the database skip blocks of rows with no
-possible match took 0.47 milliseconds, against 30 when it could not.
+searches. Ordinary tricks already work. In our timings on 100 million rows, a search that let the database skip
+blocks of rows with no possible match took 0.47 milliseconds, against 30 when it could not.
 
 ## How we tested it
 
@@ -96,10 +96,11 @@ within 1% of the table's rows. The first row is the best case for quantum.
   sampler keeps slowing down as the table grows.
 - "Or none" means that quantum catches up only with the longer time.
 
-**On other hardware**, `WHERE` and `MIN` with real reads still lose at every size we tested. The most favourable of the eight models
-takes 3.5 days in the best case, or 930 times as long as DuckDB. `COUNT` with real reads overtakes an exact count
-on 2 of the eight models, or on 3 against the slower DuckDB machine, but never beats a sample. Even free reads let
-the best case win on only 6 of the eight models. The two with slow gates did not catch up at any size we checked.
+**On other hardware**, `WHERE` and `MIN` with real reads still lose at every size we tested. The most favourable
+of the eight models takes 3.5 days in the best case, or 930 times as long as DuckDB. `COUNT` with real reads
+overtakes an exact count on 2 of the eight models, or on 3 against the slower DuckDB machine, but never beats a
+sample. Even free reads let the best case win on only 6 of the eight models. The two with slow gates did not
+catch up at any size we checked.
 
 **The machine would be huge.** The best case in the table uses about 12 billion physical qubits.
 
