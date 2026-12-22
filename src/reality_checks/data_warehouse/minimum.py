@@ -35,7 +35,8 @@ class MinimumResult:
 def step_budget(rows: int) -> float:
     """The paper's budget, 22.5·√N + 1.4·(log₂N)², for a chance of at least 1/2.
 
-    A Grover step costs 1. Preparing the row register before each measurement costs log₂N.
+    A Grover step costs 1. Starting to search below a new best value costs log₂N. The paper
+    charges that once per new value, not once per measurement.
     """
     return 22.5 * math.sqrt(rows) + 1.4 * math.log2(rows) ** 2
 
@@ -56,11 +57,12 @@ def find_minimum(
     remaining = step_budget(len(values)) if budget is None else budget
 
     row = random.randrange(len(table))
+    remaining -= math.log2(len(values))
     oracle_calls = calls_to_reach = attempts = 0
     limit = 1.0
     while True:
         steps = random.randrange(math.ceil(limit))
-        remaining -= steps + math.log2(len(values))
+        remaining -= steps
         if remaining < 0:
             break
         found = int(search_once(values, width, values[row], True, steps))
@@ -68,6 +70,7 @@ def find_minimum(
         attempts += 1
         if values[found] < values[row]:
             row, calls_to_reach, limit = found, oracle_calls, 1.0
+            remaining -= math.log2(len(values))
         else:
             limit = min(GROWTH * limit, largest_limit)
     return MinimumResult(row, values[row], oracle_calls, calls_to_reach, attempts)

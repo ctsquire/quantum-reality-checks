@@ -49,7 +49,9 @@ def test_finds_the_minimum_at_least_as_often_as_promised(searches: list[dict[str
 def test_average_calls_stay_within_the_published_bound(searches: list[dict[str, Any]]) -> None:
     for record in searches:
         assert 0 < record["mean_calls_to_reach_answer"] <= record["mean_oracle_calls"]
-        assert record["mean_oracle_calls"] <= record["paper_leading_term"]
+        assert record["mean_oracle_calls"] <= record["paper_step_budget"]
+        # Most of the budget goes on Grover steps: the paper's leading term, 22.5·√N.
+        assert record["mean_oracle_calls"] == pytest.approx(record["paper_leading_term"], rel=0.25)
 
 
 def test_searches_reproduce_the_committed_csv(searches: list[dict[str, Any]]) -> None:
@@ -82,10 +84,11 @@ def test_no_budget_returns_the_random_starting_row(context: Context) -> None:
     assert result.value == [5, 4, 3, 2][result.row]
 
 
-def test_never_spends_more_than_the_budget(context: Context) -> None:
+def test_spends_the_budget_but_no_more(context: Context) -> None:
+    # Every row ties, so there is one threshold: log₂8 = 3 to start, then only Grover steps.
     for seed in range(5):
-        result = find_minimum(context, [5, 4, 3, 2, 9, 9, 9, 1], Random(seed))
-        assert result.oracle_calls + 3 * result.attempts <= step_budget(8)
+        result = find_minimum(context, [5] * 8, Random(seed))
+        assert step_budget(8) - 3 - 3 < result.oracle_calls <= step_budget(8) - 3
 
 
 def test_budget_is_the_published_one() -> None:

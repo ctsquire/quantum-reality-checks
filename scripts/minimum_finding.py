@@ -11,7 +11,7 @@ from typing import Any
 from qdk import Context
 from where_search import ESTIMATE_BITS, RESULTS, ROOT, VALUE_BITS, filter_cost, write
 
-from reality_checks.data_warehouse.minimum import find_minimum
+from reality_checks.data_warehouse.minimum import find_minimum, step_budget
 from reality_checks.shared.resource_estimates import sweep
 
 SEARCHES = RESULTS / "minimum-search.csv"
@@ -62,7 +62,11 @@ def measure() -> list[dict[str, Any]]:
                 "mean_calls_to_reach_answer": round(
                     sum(r.calls_to_reach for r in results) / RUNS, 2
                 ),
+                "mean_total_checks": round(
+                    sum(r.oracle_calls + r.attempts for r in results) / RUNS, 2
+                ),
                 "paper_leading_term": round(22.5 * math.sqrt(rows), 2),
+                "paper_step_budget": round(step_budget(rows), 2),
                 "classical_checks": rows,
                 "qdk_version": version("qdk"),
                 "simulator": "qdk.Context sparse state",
