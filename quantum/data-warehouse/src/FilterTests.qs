@@ -40,7 +40,7 @@ namespace RealityChecks.DataWarehouse.Tests {
 
     /// The oracle must flip the sign of exactly the matching rows. Undoing the expected flips on
     /// a superposition of every row leaves |0…0⟩ only if no row has a wrong or missing sign and
-    /// every helper qubit is clean. Rows past the end of the five-row table must never match.
+    /// every helper qubit is clean. Both ways of reading are checked. Rows past the end of the five-row table must never match.
     @Test()
     operation OracleFlipsExactlyTheMatchingRows() : Unit {
         let five = [7, 2, 5, 0, 6];
@@ -52,12 +52,20 @@ namespace RealityChecks.DataWarehouse.Tests {
             (eight, 3, [2, 5, 6, 7]),
             (eight, 6, [2])
         ] {
-            use address = Qubit[BitSizeI(Length(table) - 1)];
-            PrepareUniformSuperposition(address);
-            FlipGoodSign(MarkMatchingRows(LoadTable(table, _, _), 3, bound, false, _, _), address);
-            FlipListedRows(matches, address);
-            Adjoint PrepareUniformSuperposition(address);
-            Fact(CheckAllZero(address), $"Wrong rows flipped for bound {bound}.");
+            let addressBits = BitSizeI(Length(table) - 1);
+            let ordinary = MarkMatchingRows(LoadTable(table, _, _), 3, bound, false, _, _);
+            let bySwap = Std.Arrays.MappedOverRange(
+                swapBits -> MarkMatchingRowsBySwap(table, swapBits, 3, bound, false, _, _),
+                0..addressBits
+            );
+            for mark in [ordinary] + bySwap {
+                use address = Qubit[addressBits];
+                PrepareUniformSuperposition(address);
+                FlipGoodSign(mark, address);
+                FlipListedRows(matches, address);
+                Adjoint PrepareUniformSuperposition(address);
+                Fact(CheckAllZero(address), $"Wrong rows flipped for bound {bound}.");
+            }
         }
     }
 

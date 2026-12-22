@@ -37,6 +37,19 @@ namespace RealityChecks.DataWarehouse {
         }
     }
 
+    /// The same oracle with the select-swap read, which clears its own workspace.
+    operation MarkMatchingRowsBySwap(
+        table : Int[],
+        swapBits : Int,
+        valueBits : Int,
+        bound : Int,
+        below : Bool,
+        address : Qubit[],
+        flag : Qubit
+    ) : Unit is Adj {
+        WithSwapRead(table, swapBits, valueBits, address, FlagMatch(bound, below, _, flag));
+    }
+
     /// Search once with a chosen number of Grover steps and return the row number measured.
     /// The caller must check that row, because the result is only probably a match.
     operation SearchOnce(
@@ -78,14 +91,10 @@ namespace RealityChecks.DataWarehouse {
 
     /// Resource estimation only: one oracle call, or one whole Grover step around it.
     operation RunFilterOnce(
-        load : (Qubit[], Qubit[]) => Unit is Adj,
+        mark : (Qubit[], Qubit) => Unit is Adj,
         addressBits : Int,
-        valueBits : Int,
-        bound : Int,
-        below : Bool,
         wholeStep : Bool
     ) : Unit {
-        let mark = MarkMatchingRows(load, valueBits, bound, below, _, _);
         use address = Qubit[addressBits];
         if wholeStep {
             GroverStep(PrepareUniformSuperposition, mark, address);
@@ -95,7 +104,7 @@ namespace RealityChecks.DataWarehouse {
         }
     }
 
-    /// Resource estimation only: the filter with real table reads.
+    /// Resource estimation only: the filter with real table reads, one row at a time.
     operation EstimateCostedFilter(
         table : Int[],
         valueBits : Int,
@@ -103,8 +112,21 @@ namespace RealityChecks.DataWarehouse {
         below : Bool,
         wholeStep : Bool
     ) : Unit {
-        let addressBits = BitSizeI(Length(table) - 1);
-        RunFilterOnce(LoadTable(table, _, _), addressBits, valueBits, bound, below, wholeStep);
+        let mark = MarkMatchingRows(LoadTable(table, _, _), valueBits, bound, below, _, _);
+        RunFilterOnce(mark, BitSizeI(Length(table) - 1), wholeStep);
+    }
+
+    /// Resource estimation only: the filter with real select-swap reads.
+    operation EstimateSwapFilter(
+        table : Int[],
+        swapBits : Int,
+        valueBits : Int,
+        bound : Int,
+        below : Bool,
+        wholeStep : Bool
+    ) : Unit {
+        let mark = MarkMatchingRowsBySwap(table, swapBits, valueBits, bound, below, _, _);
+        RunFilterOnce(mark, BitSizeI(Length(table) - 1), wholeStep);
     }
 
     /// Resource estimation only: the filter with free reads, for a table of any size.
@@ -115,6 +137,7 @@ namespace RealityChecks.DataWarehouse {
         below : Bool,
         wholeStep : Bool
     ) : Unit {
-        RunFilterOnce(ChargeFreeRead, addressBits, valueBits, bound, below, wholeStep);
+        let mark = MarkMatchingRows(ChargeFreeRead, valueBits, bound, below, _, _);
+        RunFilterOnce(mark, addressBits, wholeStep);
     }
 }
