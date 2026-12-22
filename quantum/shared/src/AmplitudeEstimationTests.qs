@@ -26,6 +26,17 @@ namespace RealityChecks.Shared.Tests {
         }
     }
 
+    /// One Grover step on its own must turn a good share of sin²30° into certainty.
+    @Test()
+    operation OneGroverStepMakesAQuarterCertain() : Unit {
+        let prepare = RotateFirst(PI() / 6.0, _);
+        use register = Qubit[1];
+        prepare(register);
+        GroverStep(prepare, CopyFirst, register);
+        X(register[0]);
+        Fact(CheckAllZero(register), "One Grover step did not make a good result certain.");
+    }
+
     /// With zero Grover steps the circuit is the plain preparation.
     @Test()
     operation ZeroGroverStepsIsThePlainPreparation() : Unit {

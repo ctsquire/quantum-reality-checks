@@ -43,6 +43,43 @@ namespace RealityChecks.Shared.Tests {
         Fact(CheckAllZero(address + target), "Lookup followed by its adjoint left garbage.");
     }
 
+    /// A free read only adds a charge to the estimate. It must leave every qubit as it was.
+    @Test()
+    operation FreeReadChangesNoQubit() : Unit {
+        use address = Qubit[3];
+        use target = Qubit[3];
+        PrepareUniformSuperposition(address);
+        LoadTableFree([5, 2, 4, 3, 7, 1, 0, 6], address, target);
+        ChargeFreeRead(address, target);
+        Adjoint PrepareUniformSuperposition(address);
+        Fact(CheckAllZero(address + target), "The free read changed a qubit.");
+    }
+
+    /// Flip the listed signs, then flip them again one address at a time. A superposition of every
+    /// address returns to |0…0⟩ only if exactly the listed ones changed. The method measures a qubit
+    /// at random, so repeat it.
+    @Test()
+    operation SignFlipsLandOnTheListedAddresses() : Unit {
+        for flips in [[false, true, true, false, true, false, false, false], [true, false, false, false]] {
+            for _ in 1..8 {
+                use address = Qubit[Std.Math.BitSizeI(Length(flips) - 1)];
+                PrepareUniformSuperposition(address);
+                FlipSigns(flips, address);
+                for row in IndexRange(flips) {
+                    if flips[row] {
+                        within {
+                            ApplyPauliFromInt(PauliX, false, row, address);
+                        } apply {
+                            Controlled Z(address[1...], address[0]);
+                        }
+                    }
+                }
+                Adjoint PrepareUniformSuperposition(address);
+                Fact(CheckAllZero(address), $"The wrong signs changed for {flips}.");
+            }
+        }
+    }
+
     operation CopyInto(value : Qubit[], target : Qubit[]) : Unit is Adj {
         ApplyToEachA(CNOT, Std.Arrays.Zipped(value, target));
     }
