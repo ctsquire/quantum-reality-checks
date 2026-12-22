@@ -165,6 +165,12 @@ def test_raising_the_distance_limit_changes_nothing_else() -> None:
         assert ours.runtime_seconds == default["physicalCounts"]["runtime"] / 1e9
 
 
+def test_work_done_in_turn_adds_up_and_reuses_the_qubits() -> None:
+    first = LogicalCost(5, t_gates=1, rotations=2, rotation_depth=3, ccz_gates=4)
+    second = LogicalCost(7, t_gates=10, ccix_gates=5, measurements=6)
+    assert first.then(second) == second.then(first) == LogicalCost(7, 11, 2, 3, 4, 5, 6)
+
+
 def test_rejects_invalid_requests() -> None:
     with pytest.raises(ValueError, match="error budget"):
         estimate(1, LogicalCost(1, t_gates=1), PROFILES[0], 0)

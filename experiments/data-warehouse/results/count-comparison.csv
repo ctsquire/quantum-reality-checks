@@ -1,0 +1,10 @@
+rows,exact_count,target_precision,confidence,exact_rows_read,sampled_rows_read,sampled_runs,sampled_runs_containing_truth,sampled_mean_error,quantum_runs,quantum_runs_containing_truth,quantum_mean_error,mean_oracle_calls,mean_shots,largest_grover_steps,qdk_version,simulator
+6,2,0.1,0.95,6,104,200,192,0.2279,8,8,0.1382,225.5,207.5,3,1.35.0,qdk.Context sparse state
+6,2,0.05,0.95,6,402,200,192,0.1142,8,8,0.0369,323.4,219.4,9,1.35.0,qdk.Context sparse state
+6,2,0.03,0.95,6,1098,200,192,0.0683,8,8,0.0311,540.0,251.6,11,1.35.0,qdk.Context sparse state
+8,3,0.1,0.95,8,104,200,190,0.3285,8,7,0.2077,155.0,140.0,1,1.35.0,qdk.Context sparse state
+8,3,0.05,0.95,8,402,200,193,0.1447,8,7,0.1667,301.9,216.1,7,1.35.0,qdk.Context sparse state
+8,3,0.03,0.95,8,1098,200,190,0.0968,8,8,0.0557,431.2,264.8,11,1.35.0,qdk.Context sparse state
+16,3,0.1,0.95,16,104,200,198,0.47,8,8,0.3995,133.8,121.2,2,1.35.0,qdk.Context sparse state
+16,3,0.05,0.95,16,402,200,189,0.2759,8,8,0.1374,238.8,177.8,7,1.35.0,qdk.Context sparse state
+16,3,0.03,0.95,16,1098,200,191,0.1551,8,8,0.1039,363.2,218.8,7,1.35.0,qdk.Context sparse state

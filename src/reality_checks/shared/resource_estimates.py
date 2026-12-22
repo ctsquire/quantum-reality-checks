@@ -95,6 +95,11 @@ class LogicalCost:
             raise ValueError("Repeat the work at least once.")
         return LogicalCost(self.qubits, *(count * times for count in self._operation_counts()))
 
+    def then(self, other: LogicalCost) -> LogicalCost:
+        """Do this work and then ``other``, reusing the qubits."""
+        pairs = zip(self._operation_counts(), other._operation_counts(), strict=True)
+        return LogicalCost(max(self.qubits, other.qubits), *(a + b for a, b in pairs))
+
     def split(self, batches: int) -> LogicalCost:
         """One of ``batches`` equal parts, rounding each count up."""
         return LogicalCost(

@@ -53,6 +53,23 @@ namespace RealityChecks.DataWarehouse {
         return MeasureInteger(address);
     }
 
+    /// `SELECT COUNT(*)` with the same filter: run `power` Grover steps `shots` times and return how
+    /// often the measured row matched. The filter reads the table once per step and once more to
+    /// check the row, so a shot makes `power` + 1 oracle calls.
+    operation CountMatches(
+        table : Int[],
+        valueBits : Int,
+        bound : Int,
+        below : Bool,
+        power : Int,
+        shots : Int
+    ) : Int {
+        Fact(Length(table) >= 2, "A count needs at least two rows.");
+        let addressBits = BitSizeI(Length(table) - 1);
+        let mark = MarkMatchingRows(LoadTable(table, _, _), valueBits, bound, below, _, _);
+        return CountGood(PrepareUniformSuperposition, mark, addressBits, power, shots);
+    }
+
     /// Resource estimation only: one oracle call, or one whole Grover step around it.
     operation RunFilterOnce(
         load : (Qubit[], Qubit[]) => Unit is Adj,
