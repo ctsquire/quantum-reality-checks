@@ -23,7 +23,8 @@ orange lines are a single quantum run. The dark lines are the whole job on an or
 
 ## Why it matters
 
-Every order gives the same answer, but not the same amount of work. The number of possible orders also shoots up: 12 for four tables, but 360 for six. That makes it a natural job for a quantum computer to try.
+Every order gives the same answer, but some take far more work. The number of possible orders also shoots up: 12 for
+four tables, but 360 for six. That makes it a natural job to try on a quantum computer.
 
 Research groups have [already explored this](#what-others-found), and the idea is not ours. We add a version in Q#,
 Microsoft's quantum language, that anyone can run again. We compare it with a real database and with random picks, and
@@ -73,8 +74,7 @@ Random orders are the fair rival, because an ordinary computer can make them by 
 always finds the best left-deep order.
 
 QAOA did learn something. Setting every choice by a coin toss gives the best order only 0.39% of the time with four
-tables, and 0.0031% with five. But with four or more tables, QAOA mostly learned how to give a valid order, not a cheap
-one.
+tables, and 0.0031% with five. But with four or more tables, QAOA mostly learned to give valid orders, not cheap ones.
 
 ### How long would it take?
 
