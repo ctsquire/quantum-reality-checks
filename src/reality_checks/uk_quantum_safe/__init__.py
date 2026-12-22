@@ -1,4 +1,5 @@
 """Experiment: when does UK data need protecting against future quantum attacks?
 
-Only the evidence tables are ready so far.
+``evidence`` loads the published numbers. ``exposure`` works out how likely each kind of data is to
+outlast its encryption, and when migration must finish.
 """

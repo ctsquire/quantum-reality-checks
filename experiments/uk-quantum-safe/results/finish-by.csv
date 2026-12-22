@@ -1,0 +1,32 @@
+id,data_type,measures,shortest_years,stated_years,could_be_longer,cautious_year,latest_year,already_passed
+company-accounting-tax,Limited company accounting and tax records,retention,6,6,false,2024,2034,cautious year
+self-employed-tax,Self-employed business records,retention,5,5,false,2025,2035,cautious year
+paye,Employer payroll (PAYE) records,retention,3,3,false,2027,2037,neither
+vat,VAT records,retention,6,6,false,2024,2034,cautious year
+companies-act-private,Accounting records of a private company,retention,3,3,false,2027,2037,neither
+companies-act-public,Accounting records of a public company,retention,6,6,false,2024,2034,cautious year
+money-laundering-checks,Customer identity checks and transaction records kept under money laundering rules,retention,5,5,true,2025,2035,cautious year
+pension-scheme-books,"Occupational pension scheme books and records, including payments and transfers",retention,6,6,false,2024,2034,cautious year
+auto-enrolment,"Automatic enrolment records, including names, National Insurance numbers and earnings",retention,6,6,false,2024,2034,cautious year
+auto-enrolment-opt-out,Automatic enrolment opt-out notices,retention,4,4,false,2026,2036,cautious year
+right-to-work,Copies of right to work documents,retention,2,2,true,2028,2038,neither
+asbestos-health,Health records of workers exposed to asbestos,retention,40,40,true,1990,2000,both
+hazardous-substances-health,Health records of workers exposed to hazardous substances,retention,40,40,true,1990,2000,both
+radiation-health,Health records of workers exposed to ionising radiation,retention,30,30,true,2000,2010,both
+nhs-adult-health,Adult health records,retention,8,8,true,2022,2032,cautious year
+nhs-adult-social-care,Adult social care records,retention,8,8,true,2022,2032,cautious year
+nhs-children,Children's health records,retention,7,25,false,2005,2033,cautious year
+nhs-dental,Dental care records,retention,11,11,true,2019,2029,cautious year
+nhs-maternity,Maternity records,retention,25,25,true,2005,2015,both
+nhs-mental-health,Mental health records,retention,10,20,true,2010,2030,cautious year
+nhs-long-term-illness,Records of a long-term illness or one that may recur,retention,10,20,true,2010,2030,cautious year
+nhs-cancer,Cancer records,retention,8,30,true,2000,2032,cautious year
+nhs-cjd,Creutzfeldt-Jakob disease records,retention,10,30,true,2000,2030,cautious year
+nhs-sexual-assault-centre,Sexual assault referral centre records,retention,10,30,true,2000,2030,cautious year
+nhs-gp-patient,GP patient records,retention,10,10,true,2020,2030,cautious year
+nhs-gp-deregistered,GP records of patients who left the register for an unknown reason,retention,100,100,false,1930,1940,both
+blood-traceability,Records that trace each blood donation from donor to patient,retention,30,30,false,2000,2010,both
+clinical-trials,Clinical trial master files and participants' medical files,retention,25,25,true,2005,2015,both
+adoption,Information an adoption agency must keep about a person's adoption,retention,100,100,false,1930,1940,both
+looked-after-children,Case records of children in care,retention,15,75,false,1955,2025,both
+census,Personal answers to the census,confidentiality,100,100,false,1930,1940,both

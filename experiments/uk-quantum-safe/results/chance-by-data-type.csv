@@ -1,0 +1,125 @@
+id,data_type,measures,shortest_years,stated_years,could_be_longer,migration_years,migration_finishes,chance_low_percent,chance_high_percent
+company-accounting-tax,Limited company accounting and tax records,retention,6,6,false,0,2027,5,49
+company-accounting-tax,Limited company accounting and tax records,retention,6,6,false,4,2031,28,70
+company-accounting-tax,Limited company accounting and tax records,retention,6,6,false,8,2035,51,86
+company-accounting-tax,Limited company accounting and tax records,retention,6,6,false,12,2039,51,86
+self-employed-tax,Self-employed business records,retention,5,5,false,0,2027,5,49
+self-employed-tax,Self-employed business records,retention,5,5,false,4,2031,28,70
+self-employed-tax,Self-employed business records,retention,5,5,false,8,2035,28,70
+self-employed-tax,Self-employed business records,retention,5,5,false,12,2039,51,86
+paye,Employer payroll (PAYE) records,retention,3,3,false,0,2027,0,15
+paye,Employer payroll (PAYE) records,retention,3,3,false,4,2031,5,49
+paye,Employer payroll (PAYE) records,retention,3,3,false,8,2035,28,70
+paye,Employer payroll (PAYE) records,retention,3,3,false,12,2039,51,86
+vat,VAT records,retention,6,6,false,0,2027,5,49
+vat,VAT records,retention,6,6,false,4,2031,28,70
+vat,VAT records,retention,6,6,false,8,2035,51,86
+vat,VAT records,retention,6,6,false,12,2039,51,86
+companies-act-private,Accounting records of a private company,retention,3,3,false,0,2027,0,15
+companies-act-private,Accounting records of a private company,retention,3,3,false,4,2031,5,49
+companies-act-private,Accounting records of a private company,retention,3,3,false,8,2035,28,70
+companies-act-private,Accounting records of a private company,retention,3,3,false,12,2039,51,86
+companies-act-public,Accounting records of a public company,retention,6,6,false,0,2027,5,49
+companies-act-public,Accounting records of a public company,retention,6,6,false,4,2031,28,70
+companies-act-public,Accounting records of a public company,retention,6,6,false,8,2035,51,86
+companies-act-public,Accounting records of a public company,retention,6,6,false,12,2039,51,86
+money-laundering-checks,Customer identity checks and transaction records kept under money laundering rules,retention,5,5,true,0,2027,5,49
+money-laundering-checks,Customer identity checks and transaction records kept under money laundering rules,retention,5,5,true,4,2031,28,70
+money-laundering-checks,Customer identity checks and transaction records kept under money laundering rules,retention,5,5,true,8,2035,28,70
+money-laundering-checks,Customer identity checks and transaction records kept under money laundering rules,retention,5,5,true,12,2039,51,86
+pension-scheme-books,"Occupational pension scheme books and records, including payments and transfers",retention,6,6,false,0,2027,5,49
+pension-scheme-books,"Occupational pension scheme books and records, including payments and transfers",retention,6,6,false,4,2031,28,70
+pension-scheme-books,"Occupational pension scheme books and records, including payments and transfers",retention,6,6,false,8,2035,51,86
+pension-scheme-books,"Occupational pension scheme books and records, including payments and transfers",retention,6,6,false,12,2039,51,86
+auto-enrolment,"Automatic enrolment records, including names, National Insurance numbers and earnings",retention,6,6,false,0,2027,5,49
+auto-enrolment,"Automatic enrolment records, including names, National Insurance numbers and earnings",retention,6,6,false,4,2031,28,70
+auto-enrolment,"Automatic enrolment records, including names, National Insurance numbers and earnings",retention,6,6,false,8,2035,51,86
+auto-enrolment,"Automatic enrolment records, including names, National Insurance numbers and earnings",retention,6,6,false,12,2039,51,86
+auto-enrolment-opt-out,Automatic enrolment opt-out notices,retention,4,4,false,0,2027,5,49
+auto-enrolment-opt-out,Automatic enrolment opt-out notices,retention,4,4,false,4,2031,5,49
+auto-enrolment-opt-out,Automatic enrolment opt-out notices,retention,4,4,false,8,2035,28,70
+auto-enrolment-opt-out,Automatic enrolment opt-out notices,retention,4,4,false,12,2039,51,86
+right-to-work,Copies of right to work documents,retention,2,2,true,0,2027,0,15
+right-to-work,Copies of right to work documents,retention,2,2,true,4,2031,5,49
+right-to-work,Copies of right to work documents,retention,2,2,true,8,2035,28,70
+right-to-work,Copies of right to work documents,retention,2,2,true,12,2039,51,86
+asbestos-health,Health records of workers exposed to asbestos,retention,40,40,true,0,2027,81,
+asbestos-health,Health records of workers exposed to asbestos,retention,40,40,true,4,2031,81,
+asbestos-health,Health records of workers exposed to asbestos,retention,40,40,true,8,2035,81,
+asbestos-health,Health records of workers exposed to asbestos,retention,40,40,true,12,2039,81,
+hazardous-substances-health,Health records of workers exposed to hazardous substances,retention,40,40,true,0,2027,81,
+hazardous-substances-health,Health records of workers exposed to hazardous substances,retention,40,40,true,4,2031,81,
+hazardous-substances-health,Health records of workers exposed to hazardous substances,retention,40,40,true,8,2035,81,
+hazardous-substances-health,Health records of workers exposed to hazardous substances,retention,40,40,true,12,2039,81,
+radiation-health,Health records of workers exposed to ionising radiation,retention,30,30,true,0,2027,81,
+radiation-health,Health records of workers exposed to ionising radiation,retention,30,30,true,4,2031,81,
+radiation-health,Health records of workers exposed to ionising radiation,retention,30,30,true,8,2035,81,
+radiation-health,Health records of workers exposed to ionising radiation,retention,30,30,true,12,2039,81,
+nhs-adult-health,Adult health records,retention,8,8,true,0,2027,5,49
+nhs-adult-health,Adult health records,retention,8,8,true,4,2031,28,70
+nhs-adult-health,Adult health records,retention,8,8,true,8,2035,51,86
+nhs-adult-health,Adult health records,retention,8,8,true,12,2039,69,93
+nhs-adult-social-care,Adult social care records,retention,8,8,true,0,2027,5,49
+nhs-adult-social-care,Adult social care records,retention,8,8,true,4,2031,28,70
+nhs-adult-social-care,Adult social care records,retention,8,8,true,8,2035,51,86
+nhs-adult-social-care,Adult social care records,retention,8,8,true,12,2039,69,93
+nhs-children,Children's health records,retention,7,25,false,0,2027,5,93
+nhs-children,Children's health records,retention,7,25,false,4,2031,28,
+nhs-children,Children's health records,retention,7,25,false,8,2035,51,
+nhs-children,Children's health records,retention,7,25,false,12,2039,69,
+nhs-dental,Dental care records,retention,11,11,true,0,2027,28,70
+nhs-dental,Dental care records,retention,11,11,true,4,2031,51,86
+nhs-dental,Dental care records,retention,11,11,true,8,2035,69,93
+nhs-dental,Dental care records,retention,11,11,true,12,2039,69,93
+nhs-maternity,Maternity records,retention,25,25,true,0,2027,69,93
+nhs-maternity,Maternity records,retention,25,25,true,4,2031,81,
+nhs-maternity,Maternity records,retention,25,25,true,8,2035,81,
+nhs-maternity,Maternity records,retention,25,25,true,12,2039,81,
+nhs-mental-health,Mental health records,retention,10,20,true,0,2027,28,93
+nhs-mental-health,Mental health records,retention,10,20,true,4,2031,51,93
+nhs-mental-health,Mental health records,retention,10,20,true,8,2035,51,93
+nhs-mental-health,Mental health records,retention,10,20,true,12,2039,69,
+nhs-long-term-illness,Records of a long-term illness or one that may recur,retention,10,20,true,0,2027,28,93
+nhs-long-term-illness,Records of a long-term illness or one that may recur,retention,10,20,true,4,2031,51,93
+nhs-long-term-illness,Records of a long-term illness or one that may recur,retention,10,20,true,8,2035,51,93
+nhs-long-term-illness,Records of a long-term illness or one that may recur,retention,10,20,true,12,2039,69,
+nhs-cancer,Cancer records,retention,8,30,true,0,2027,5,
+nhs-cancer,Cancer records,retention,8,30,true,4,2031,28,
+nhs-cancer,Cancer records,retention,8,30,true,8,2035,51,
+nhs-cancer,Cancer records,retention,8,30,true,12,2039,69,
+nhs-cjd,Creutzfeldt-Jakob disease records,retention,10,30,true,0,2027,28,
+nhs-cjd,Creutzfeldt-Jakob disease records,retention,10,30,true,4,2031,51,
+nhs-cjd,Creutzfeldt-Jakob disease records,retention,10,30,true,8,2035,51,
+nhs-cjd,Creutzfeldt-Jakob disease records,retention,10,30,true,12,2039,69,
+nhs-sexual-assault-centre,Sexual assault referral centre records,retention,10,30,true,0,2027,28,
+nhs-sexual-assault-centre,Sexual assault referral centre records,retention,10,30,true,4,2031,51,
+nhs-sexual-assault-centre,Sexual assault referral centre records,retention,10,30,true,8,2035,51,
+nhs-sexual-assault-centre,Sexual assault referral centre records,retention,10,30,true,12,2039,69,
+nhs-gp-patient,GP patient records,retention,10,10,true,0,2027,28,70
+nhs-gp-patient,GP patient records,retention,10,10,true,4,2031,51,86
+nhs-gp-patient,GP patient records,retention,10,10,true,8,2035,51,86
+nhs-gp-patient,GP patient records,retention,10,10,true,12,2039,69,93
+nhs-gp-deregistered,GP records of patients who left the register for an unknown reason,retention,100,100,false,0,2027,81,
+nhs-gp-deregistered,GP records of patients who left the register for an unknown reason,retention,100,100,false,4,2031,81,
+nhs-gp-deregistered,GP records of patients who left the register for an unknown reason,retention,100,100,false,8,2035,81,
+nhs-gp-deregistered,GP records of patients who left the register for an unknown reason,retention,100,100,false,12,2039,81,
+blood-traceability,Records that trace each blood donation from donor to patient,retention,30,30,false,0,2027,81,
+blood-traceability,Records that trace each blood donation from donor to patient,retention,30,30,false,4,2031,81,
+blood-traceability,Records that trace each blood donation from donor to patient,retention,30,30,false,8,2035,81,
+blood-traceability,Records that trace each blood donation from donor to patient,retention,30,30,false,12,2039,81,
+clinical-trials,Clinical trial master files and participants' medical files,retention,25,25,true,0,2027,69,93
+clinical-trials,Clinical trial master files and participants' medical files,retention,25,25,true,4,2031,81,
+clinical-trials,Clinical trial master files and participants' medical files,retention,25,25,true,8,2035,81,
+clinical-trials,Clinical trial master files and participants' medical files,retention,25,25,true,12,2039,81,
+adoption,Information an adoption agency must keep about a person's adoption,retention,100,100,false,0,2027,81,
+adoption,Information an adoption agency must keep about a person's adoption,retention,100,100,false,4,2031,81,
+adoption,Information an adoption agency must keep about a person's adoption,retention,100,100,false,8,2035,81,
+adoption,Information an adoption agency must keep about a person's adoption,retention,100,100,false,12,2039,81,
+looked-after-children,Case records of children in care,retention,15,75,false,0,2027,51,
+looked-after-children,Case records of children in care,retention,15,75,false,4,2031,69,
+looked-after-children,Case records of children in care,retention,15,75,false,8,2035,69,
+looked-after-children,Case records of children in care,retention,15,75,false,12,2039,69,
+census,Personal answers to the census,confidentiality,100,100,false,0,2027,81,
+census,Personal answers to the census,confidentiality,100,100,false,4,2031,81,
+census,Personal answers to the census,confidentiality,100,100,false,8,2035,81,
+census,Personal answers to the census,confidentiality,100,100,false,12,2039,81,

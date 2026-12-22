@@ -1,0 +1,6 @@
+id,data_type,measures,why
+pension-member-records,Pension scheme member records,retention,The source gives no number of years
+land-register,Land and property register information,retention,The source gives no number of years
+deed-claims,Contracts made as a deed,legal_claim_window,"The period is how long someone can bring a legal claim, not how long to keep data"
+land-claims,Evidence of ownership or possession of land,legal_claim_window,"The period is how long someone can bring a legal claim, not how long to keep data"
+police-dna,DNA profiles and fingerprints of people convicted of a recordable offence,permitted_retention,The source gives no number of years
