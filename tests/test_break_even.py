@@ -53,6 +53,7 @@ from break_even import (
     BELOW,
     BEST_CASE,
     BLOCKS,
+    CURVE_SIZES,
     CURVES,
     FAR,
     FITTED_BITS,
@@ -427,7 +428,9 @@ def test_blocks_give_the_true_minimum_as_often_as_promised(context: Context) -> 
             right += result.value == min(table)
             runs += 1
     print(f"The true minimum in {right} of {runs} runs")
-    assert right / runs >= 0.5
+    # The paper promises half. On lists this short the budget is generous, so nearly all succeed.
+    # Reading only the first row of each measured block gets about half right, and must fail here.
+    assert right >= 18
 
 
 def test_block_sizes_that_make_no_sense_are_refused(context: Context) -> None:
@@ -673,6 +676,25 @@ def prose(table: list[Row], needs: list[Row], estimates: list[Row], far: list[Ro
         if row["reliability_enough_alone"] and row["loading"] == BLOCKS
     } == set()
     typical, best = meeting(TYPICAL), meeting(BEST)
+    for machine in ("fast", "slow"):
+        never = [
+            row["profile"]
+            for row in far
+            if (row["query"], row["duckdb_machine"]) == (BEST_CASE, machine)
+            and not row["extrapolated_break_even_rows"]
+        ]
+        assert never == [
+            "qubit_gate_us_e3/surface_code",
+            "qubit_gate_us_e4/surface_code",
+            "qubit_maj_ns_e4/surface_code",
+        ]
+
+    def split_ten_ways(loading: str) -> str:
+        """How much quicker the best case is on a tenth of a trillion rows."""
+        at = {"query": BEST_CASE, "loading": loading, "profile": TYPICAL}
+        times = [float(one(estimates, **at, rows=n)["quantum_seconds"]) for n in CURVE_SIZES]
+        return figure(times[-1] / time_at(CURVE_SIZES[-1] / 10, CURVE_SIZES, times))
+
     level = need(1)
     return [
         f"DuckDB on one 4-core machine would take about {span(duration(fast), duration(slow))}",
@@ -686,6 +708,10 @@ def prose(table: list[Row], needs: list[Row], estimates: list[Row], far: list[Ro
         f"{power_of_two(best['extrapolated_break_even_rows'])} and "
         f"{duration(float(best['seconds']))}",
         f"{big(float(best['physical_qubits']))} physical qubits",
+        f"On {len(never)} of the {len(PROFILES)} hardware models they had not met",
+        f"about {split_ten_ways(BLOCKS)} times faster with real reads, or "
+        f"{split_ten_ways('free')} times if reads were free",
+        f"√10, about {math.sqrt(10):.1f} times, fewer steps",
         f"{big(float(typical['physical_qubits']))} physical qubits",
         f"about {big(float(level['speed_up_to_stay_ahead']))} times faster to break even within a "
         "working day",
@@ -749,8 +775,8 @@ NOT_OUR_RESULTS = (
     "10^15 times",
     "95% of the time",
     "1% of the time",
-    "10 machines",
-    "3.2 times",
+    "10 ordinary machines",
+    "10 quantum computers",
     "to within 1%",
     "the 1% estimate",
     "0.1%",

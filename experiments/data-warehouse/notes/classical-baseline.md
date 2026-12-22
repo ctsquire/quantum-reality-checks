@@ -36,8 +36,9 @@ These are for evenly spread amounts. Skewed amounts (mostly small, a few large) 
   the runner's memory.
 - **More machines help the ordinary side more.** Real warehouses split a query across many
   machines, and ten machines give close to ten times the speed. Splitting a quantum search across
-  ten quantum computers makes it only about √10, or 3.2, times faster
-  ([Zalka, 1999](https://arxiv.org/abs/quant-ph/9711070)).
+  ten quantum computers cuts the search steps each one takes only by about √10, or 3.2 times
+  ([Zalka, 1999](https://arxiv.org/abs/quant-ph/9711070)). The time saved depends on how the table
+  is read, and is in the [break-even analysis](break-even.md).
 - GitHub's machines vary. Two other runs, on an
   [older AMD chip](https://github.com/ctsquire/quantum-reality-checks/actions/runs/50970041019) and
   an [Intel chip](https://github.com/ctsquire/quantum-reality-checks/actions/runs/50968916181), took

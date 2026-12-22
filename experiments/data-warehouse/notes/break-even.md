@@ -14,10 +14,11 @@ advance. On a trillion rows (2^40):
   is with fast gates and 1 error in 10,000, and it needs about 12 billion physical qubits. On the
   most favourable hardware modelled it would still take 3.5 days, or 930 times as long.
 
-**Quantum does catch up as tables grow, but far too slowly to matter.** At 2^60 rows, a million times
-more, it is still 95 times slower. If we extend the formulas further, the two meet at about 2^87
-rows, after 2 billion years, with 500,000 trillion physical qubits. On the most favourable hardware
-it is 2^82 rows and 43 million years, with 43,000 trillion physical qubits.
+**Quantum does gain on DuckDB as tables grow, but far too slowly to matter.** At 2^60 rows, a million
+times more, it is still 95 times slower. If we extend the formulas further, the two meet at about
+2^87 rows, after 2 billion years, with 500,000 trillion physical qubits. On the most favourable
+hardware it is 2^82 rows and 43 million years, with 43,000 trillion physical qubits. On 3 of the 8
+hardware models they had not met by the biggest table the estimator can handle.
 
 **On those fast gates, operations would have to be about 850 times faster to break even within a
 working day.** That means on 96 trillion rows, the most DuckDB can scan in that time.
@@ -191,13 +192,17 @@ contradicts our estimates.
 - **The quantum times are estimates of machines that do not exist.** Only DuckDB was measured.
 - **More qubits buy time, and so do more ordinary machines.** The estimator runs costly operations
   one after another. Filtering a whole block at once would be much quicker, but would need far more
-  qubits. 10 machines scan about ten times faster, while splitting a quantum search across
-  10 machines makes it about 3.2 times faster.
+  qubits. 10 ordinary machines scan about ten times faster. Splitting a trillion rows across
+  10 quantum computers makes the best case about 5.6 times faster with real reads, or 3.7 times if
+  reads were free. That is on fast gates with 1 error in 10,000. With free reads each computer takes
+  √10, about 3.2 times, fewer steps, and each step is a little quicker on a smaller table.
 - **A trillion rows on one 4-core machine is an extension of our timings.** The slowest machine we
   measured took up to 1.7 times as long as the fastest. A trillion 32-bit values would not fit in its
   memory, so a real scan could be slower.
 - **Past 2^60 rows we only extended formulas.** No such table exists. We stopped where the estimator
-  can no longer count the qubits, at about 2^64. MIN had not caught up by then on any hardware.
+  can no longer count the qubits, at about 2^64. By then WHERE had not caught up on either model with
+  slow gates, or on Majorana with 1 error in 10,000 and the surface code. MIN had not caught up on
+  any hardware.
 - **The table has no useful pattern or index.** An ordinary index would answer many WHERE queries
   without a scan.
 - **The circuit has to be built from the table first.** That takes at least one ordinary pass over
