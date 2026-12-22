@@ -84,4 +84,23 @@ namespace RealityChecks.DataWarehouse.Tests {
             }
         }
     }
+
+    /// Counts whose answer is certain. If 1 address in 4 matches, θ is 30° and one Grover step makes
+    /// a match certain: sin²(3 × 30°) = 1. If 3 in 4 match, θ is 60° and one step makes a match
+    /// impossible: sin²(3 × 60°) = 0. The five-row table uses eight addresses, and its three spare
+    /// ones must count as rows that do not match.
+    @Test()
+    operation CountIsRightWhenTheAnswerIsCertain() : Unit {
+        for (table, below, power, expected) in [
+            ([2, 6, 2, 1], false, 1, 20),
+            ([6, 6, 2, 7], false, 1, 0),
+            ([6, 2, 5, 7], true, 1, 20),
+            ([6, 2, 1, 0, 7], false, 1, 20),
+            ([2, 1, 4, 0], false, 2, 0),
+            ([7, 5, 6, 5], false, 2, 20)
+        ] {
+            let good = CountMatches(table, 3, 4, below, power, 20);
+            Fact(good == expected, $"Expected {expected} matches in 20 shots of {table}, found {good}.");
+        }
+    }
 }

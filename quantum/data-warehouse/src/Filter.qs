@@ -53,6 +53,29 @@ namespace RealityChecks.DataWarehouse {
         return MeasureInteger(address);
     }
 
+    /// `SELECT COUNT(*)` with the same filter: run `power` Grover steps `shots` times and return how
+    /// often the measured row matched. Each measured row is an ordinary number, so it is checked with
+    /// one ordinary look at the table. A shot therefore makes `power` oracle calls and no more.
+    operation CountMatches(
+        table : Int[],
+        valueBits : Int,
+        bound : Int,
+        below : Bool,
+        power : Int,
+        shots : Int
+    ) : Int {
+        mutable good = 0;
+        for _ in 1..shots {
+            let row = SearchOnce(table, valueBits, bound, below, power);
+            // Spare addresses read zero in the oracle, so they must here too.
+            let value = row < Length(table) ? table[row] | 0;
+            if below ? value < bound | value > bound {
+                set good += 1;
+            }
+        }
+        return good;
+    }
+
     /// Resource estimation only: one oracle call, or one whole Grover step around it.
     operation RunFilterOnce(
         load : (Qubit[], Qubit[]) => Unit is Adj,
