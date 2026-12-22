@@ -65,4 +65,14 @@ namespace RealityChecks.Shared.Tests {
         let good = CountGood(prepare, (qs, flag) => CNOT(qs[4], flag), 5, 1, 20);
         Fact(good == 20, $"Expected 20 good results from 20 shots, found {good}.");
     }
+
+    /// CountGood must pass on the number of steps. Each pair turns θ into an odd multiple of 90°,
+    /// where a good result is certain; fewer or more steps would miss some of the time.
+    @Test()
+    operation CountGoodUsesEveryGroverStep() : Unit {
+        for (theta, power) in [(PI() / 6.0, 4), (PI() / 10.0, 2), (PI() / 14.0, 3)] {
+            let good = CountGoodRotation(theta, power, 20);
+            Fact(good == 20, $"Expected 20 good results after {power} steps, found {good}.");
+        }
+    }
 }

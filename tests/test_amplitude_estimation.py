@@ -14,6 +14,7 @@ from reality_checks.shared.amplitude_estimation import (
     Round,
     binomial_interval,
     estimate_amplitude,
+    largest_angle_error,
     next_round,
 )
 
@@ -81,6 +82,28 @@ def test_oracle_calls_count_every_state_preparation() -> None:
 def test_rejects_invalid_settings(epsilon: float, alpha: float, shots: int) -> None:
     with pytest.raises(ValueError, match=r"precision|Alpha|shot"):
         estimate_amplitude(lambda power, shots: 0, epsilon, alpha, shots)
+
+
+def test_shots_shrink_once_a_full_round_would_overshoot() -> None:
+    asked: list[tuple[int, int]] = []
+
+    def ideal(power: int, shots: int) -> int:
+        asked.append((power, shots))
+        return round(shots * math.sin((2 * power + 1) * 0.6) ** 2)
+
+    estimate_amplitude(ideal, 0.01)
+    round_alpha = 0.05 / 6  # six possible rounds at this precision
+    limit = math.ceil(largest_angle_error(100, round_alpha) / 0.01)
+    assert {shots for power, shots in asked if 4 * power + 2 <= limit} == {100}
+    late = [shots for power, shots in asked if 4 * power + 2 > limit]
+    assert late
+    assert max(late) <= 10
+
+
+@pytest.mark.parametrize("reported", [-1, 101])
+def test_rejects_impossible_counts(reported: int) -> None:
+    with pytest.raises(ValueError, match="good results"):
+        estimate_amplitude(lambda power, shots: reported, 0.01)
 
 
 def test_sweep_reproduces_the_committed_csv(records: Records) -> None:

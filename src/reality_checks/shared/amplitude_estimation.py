@@ -45,6 +45,17 @@ def binomial_interval(good: int, shots: int, alpha: float) -> tuple[float, float
     return low, high
 
 
+def scaled_angle(share: float) -> float:
+    """The angle, between 0 and π, at which the chance of a good result is ``share``."""
+    return math.acos(1 - 2 * share)
+
+
+def largest_angle_error(shots: int, alpha: float) -> float:
+    """The worst half-width of the scaled angle that ``shots`` shots can leave (L_max)."""
+    intervals = (binomial_interval(good, shots, alpha) for good in range(shots + 1))
+    return max(scaled_angle(high) - scaled_angle(low) for low, high in intervals) / 2
+
+
 @dataclass(frozen=True)
 class Round:
     """How many Grover steps to run, and where on the circle the scaled angle must lie."""
@@ -93,6 +104,8 @@ def estimate_amplitude(
         raise ValueError("Each round needs at least one shot.")
 
     round_alpha = alpha / (int(math.log2(math.pi / (8 * epsilon))) + 1)
+    # Beyond this scale, a full round is certain to beat the target, so shorter ones are enough.
+    enough_scale = largest_angle_error(shots_per_round, round_alpha) / epsilon
     low, high = 0.0, 0.25
     current = Round(power=0, turns=0, upper=True)
     round_good = round_shots = 0
@@ -102,17 +115,23 @@ def estimate_amplitude(
         following = next_round(current, low, high)
         if following != current:
             current, round_good, round_shots = following, 0, 0
-        round_good += count_good(current.power, shots_per_round)
-        round_shots += shots_per_round
-        shots += shots_per_round
-        oracle_calls += shots_per_round * (2 * current.power + 1)
+        factor = 4 * current.power + 2
+        batch = shots_per_round
+        if factor > math.ceil(enough_scale):  # the paper's "no-overshooting" rule
+            batch = math.ceil(shots_per_round * enough_scale / factor / 10)
+        good = count_good(current.power, batch)
+        if not 0 <= good <= batch:
+            raise ValueError(f"The circuit reported {good} good results from {batch} shots.")
+        round_good += good
+        round_shots += batch
+        shots += batch
+        oracle_calls += batch * (2 * current.power + 1)
 
         share_low, share_high = binomial_interval(round_good, round_shots, round_alpha)
-        angle_low = math.acos(1 - 2 * share_low) / (2 * math.pi)
-        angle_high = math.acos(1 - 2 * share_high) / (2 * math.pi)
+        angle_low = scaled_angle(share_low) / (2 * math.pi)
+        angle_high = scaled_angle(share_high) / (2 * math.pi)
         if not current.upper:
             angle_low, angle_high = 1 - angle_high, 1 - angle_low
-        factor = 4 * current.power + 2
         low, high = (current.turns + angle_low) / factor, (current.turns + angle_high) / factor
 
     share_low, share_high = (math.sin(2 * math.pi * angle) ** 2 for angle in (low, high))

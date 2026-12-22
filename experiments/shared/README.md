@@ -11,13 +11,14 @@ value is known: 10%, 30%, 50% and 90%.
 - **Is it right as often as it says?** Each run gives a **95% confidence interval**: a range that
   should contain the true value in at least 95% of runs. It did so in 795 of 800 simulated runs.
 - **How does the cost grow?** Making the answer 10 times finer needs about 100 times as many rows
-  from a random sample. Here, going 25 times finer (±5 to ±0.2 percentage points) took about 46
+  from a random sample. Here, going 25 times finer (±5 to ±0.2 percentage points) took about 23
   times as many reads. A random sample would have needed 625 times as many.
 
 ![Reads needed at each precision](results/amplitude-estimation.png)
 
-At ±5 points the random sample needs fewer reads. The two are about level at ±2 points, and
-amplitude estimation needs fewer from ±1 point onwards.
+The lines are averages over the four shares. At ±1 point and finer, amplitude estimation needed
+fewer reads for every share. At ±2 and ±5 points it depended on the share: random sampling needed
+fewer for 10% and 90%, where a share is easiest to sample.
 [Full results](results/amplitude-estimation.csv)
 
 ### What this does and doesn't show
@@ -37,11 +38,11 @@ The method is Iterative Amplitude Estimation
 ([Grinko, Gacon, Zoufal & Woerner, 2021](https://arxiv.org/abs/1912.05559)). If the true share is
 sin²θ, a circuit with *k* Grover steps gives a good result with probability sin²((2k + 1)θ). Larger
 *k* magnifies small differences in θ. Each round picks the largest *k* that leaves only one
-possible answer, takes 100 shots and narrows the range using exact (Clopper–Pearson) binomial
+possible answer, takes up to 100 shots and narrows the range using exact (Clopper–Pearson) binomial
 limits. One shot with *k* steps counts as 2k + 1 reads, because every step runs the state
 preparation once forwards and once backwards.
 
-On a log-log plot the cost has a slope of −1.18 against precision. The ideal is −1, and a random
+On a log-log plot the cost has a slope of −0.96 against precision. The ideal is −1, and a random
 sample has −2.
 
 ### Reproduce
