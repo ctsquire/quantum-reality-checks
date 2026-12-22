@@ -13,7 +13,8 @@ advantage shrinks on smaller tables, and the ordinary scan did better on 8 rows 
   average. An ordinary scan needs all 32, but its answer is certain. The quantum search is set to
   miss an existing match up to 1% of the time, and it did miss 6 of 600 here.
 
-These are counts of checks, not time. The break-even analysis will compare time.
+These are counts of checks, not time. The [break-even analysis](break-even.md) compares
+time.
 [Search results](../results/where-search.csv) · [Cost estimates](../results/where-estimates.csv) ·
 [GitHub Actions run that reproduced both](https://github.com/ctsquire/quantum-reality-checks/actions/runs/50970016720)
 
@@ -58,7 +59,7 @@ paper's formula, falls to 1%.
 - Values are whole numbers of zero or more. Simulated values have 8 bits and cost estimates use 32.
 - The simulator has no hardware errors.
 - Costs use the QDK's standard table read. Designs that trade extra qubits for fewer T gates exist
-  and are not covered here.
+  and are covered in the [break-even analysis](break-even.md).
 - The table must be written into the circuit in advance. That cost is not included.
 
 ## Reproduce

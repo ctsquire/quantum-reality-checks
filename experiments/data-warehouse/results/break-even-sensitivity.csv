@@ -1,0 +1,673 @@
+query,loading,profile,deadline,deadline_seconds,largest_table_rows,times_more_reliable,speed_up_to_draw_level,rows_where_level,speed_up_to_stay_ahead,speed_up_to_stay_ahead_slow_runner,reliability_enough_alone,growth_power,qdk_version,estimator_api
+"WHERE, 1 match, number known",row by row,qubit_gate_us_e3/surface_code,working day,28800,95910000000000.0,1,3186700.0,1024.0,,,,1.5288,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_us_e3/surface_code,working day,28800,95910000000000.0,10,1509500.0,1024.0,,,,1.5265,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_us_e3/surface_code,working day,28800,95910000000000.0,100,1174000.0,1024.0,,,,1.5334,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_us_e3/surface_code,working day,28800,95910000000000.0,1000,838610.0,1024.0,,,,1.5274,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_us_e3/surface_code,working day,28800,95910000000000.0,10000,503160.0,1024.0,,,,1.5224,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_us_e3/surface_code,working day,28800,95910000000000.0,1000000,503160.0,1024.0,,,,1.5326,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_us_e3/surface_code,working day,28800,95910000000000.0,1000000000000000,167720.0,1024.0,,,,1.5368,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_us_e3/surface_code,week,604800,2014100000000000.0,1,3186700.0,1024.0,,,,1.5288,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_us_e3/surface_code,week,604800,2014100000000000.0,10,1509500.0,1024.0,,,,1.5265,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_us_e3/surface_code,week,604800,2014100000000000.0,100,1174000.0,1024.0,,,,1.5334,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_us_e3/surface_code,week,604800,2014100000000000.0,1000,838610.0,1024.0,,,,1.5274,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_us_e3/surface_code,week,604800,2014100000000000.0,10000,503160.0,1024.0,,,,1.5224,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_us_e3/surface_code,week,604800,2014100000000000.0,1000000,503160.0,1024.0,,,,1.5326,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_us_e3/surface_code,week,604800,2014100000000000.0,1000000000000000,167720.0,1024.0,,,,1.5368,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_us_e3/surface_code,month,2592000,8631900000000000.0,1,3186700.0,1024.0,,,,1.5288,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_us_e3/surface_code,month,2592000,8631900000000000.0,10,1509500.0,1024.0,,,,1.5265,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_us_e3/surface_code,month,2592000,8631900000000000.0,100,1174000.0,1024.0,,,,1.5334,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_us_e3/surface_code,month,2592000,8631900000000000.0,1000,838610.0,1024.0,,,,1.5274,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_us_e3/surface_code,month,2592000,8631900000000000.0,10000,503160.0,1024.0,,,,1.5224,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_us_e3/surface_code,month,2592000,8631900000000000.0,1000000,503160.0,1024.0,,,,1.5326,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_us_e3/surface_code,month,2592000,8631900000000000.0,1000000000000000,167720.0,1024.0,,,,1.5368,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_us_e4/surface_code,working day,28800,95910000000000.0,1,1509500.0,1024.0,,,,1.5265,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_us_e4/surface_code,working day,28800,95910000000000.0,10,1174000.0,1024.0,,,,1.5334,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_us_e4/surface_code,working day,28800,95910000000000.0,100,838610.0,1024.0,,,,1.5274,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_us_e4/surface_code,working day,28800,95910000000000.0,1000,503160.0,1024.0,,,,1.5224,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_us_e4/surface_code,working day,28800,95910000000000.0,10000,503160.0,1024.0,,,,1.5265,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_us_e4/surface_code,working day,28800,95910000000000.0,1000000,503160.0,1024.0,,,,1.5181,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_us_e4/surface_code,working day,28800,95910000000000.0,1000000000000000,167720.0,1024.0,,,,1.5368,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_us_e4/surface_code,week,604800,2014100000000000.0,1,1509500.0,1024.0,,,,1.5265,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_us_e4/surface_code,week,604800,2014100000000000.0,10,1174000.0,1024.0,,,,1.5334,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_us_e4/surface_code,week,604800,2014100000000000.0,100,838610.0,1024.0,,,,1.5274,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_us_e4/surface_code,week,604800,2014100000000000.0,1000,503160.0,1024.0,,,,1.5224,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_us_e4/surface_code,week,604800,2014100000000000.0,10000,503160.0,1024.0,,,,1.5265,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_us_e4/surface_code,week,604800,2014100000000000.0,1000000,503160.0,1024.0,,,,1.5181,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_us_e4/surface_code,week,604800,2014100000000000.0,1000000000000000,167720.0,1024.0,,,,1.5368,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_us_e4/surface_code,month,2592000,8631900000000000.0,1,1509500.0,1024.0,,,,1.5265,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_us_e4/surface_code,month,2592000,8631900000000000.0,10,1174000.0,1024.0,,,,1.5334,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_us_e4/surface_code,month,2592000,8631900000000000.0,100,838610.0,1024.0,,,,1.5274,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_us_e4/surface_code,month,2592000,8631900000000000.0,1000,503160.0,1024.0,,,,1.5224,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_us_e4/surface_code,month,2592000,8631900000000000.0,10000,503160.0,1024.0,,,,1.5265,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_us_e4/surface_code,month,2592000,8631900000000000.0,1000000,503160.0,1024.0,,,,1.5181,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_us_e4/surface_code,month,2592000,8631900000000000.0,1000000000000000,167720.0,1024.0,,,,1.5368,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_ns_e3/surface_code,working day,28800,95910000000000.0,1,2124.5,1024.0,,,,1.5288,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_ns_e3/surface_code,working day,28800,95910000000000.0,10,1006.3,1024.0,,,,1.5265,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_ns_e3/surface_code,working day,28800,95910000000000.0,100,782.7,1024.0,,,,1.5334,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_ns_e3/surface_code,working day,28800,95910000000000.0,1000,559.07,1024.0,,,,1.5274,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_ns_e3/surface_code,working day,28800,95910000000000.0,10000,335.44,1024.0,,,,1.5224,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_ns_e3/surface_code,working day,28800,95910000000000.0,1000000,335.44,1024.0,,,,1.5326,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_ns_e3/surface_code,working day,28800,95910000000000.0,1000000000000000,111.81,1024.0,,,,1.5368,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_ns_e3/surface_code,week,604800,2014100000000000.0,1,2124.5,1024.0,,,,1.5288,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_ns_e3/surface_code,week,604800,2014100000000000.0,10,1006.3,1024.0,,,,1.5265,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_ns_e3/surface_code,week,604800,2014100000000000.0,100,782.7,1024.0,,,,1.5334,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_ns_e3/surface_code,week,604800,2014100000000000.0,1000,559.07,1024.0,,,,1.5274,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_ns_e3/surface_code,week,604800,2014100000000000.0,10000,335.44,1024.0,,,,1.5224,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_ns_e3/surface_code,week,604800,2014100000000000.0,1000000,335.44,1024.0,,,,1.5326,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_ns_e3/surface_code,week,604800,2014100000000000.0,1000000000000000,111.81,1024.0,,,,1.5368,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_ns_e3/surface_code,month,2592000,8631900000000000.0,1,2124.5,1024.0,,,,1.5288,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_ns_e3/surface_code,month,2592000,8631900000000000.0,10,1006.3,1024.0,,,,1.5265,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_ns_e3/surface_code,month,2592000,8631900000000000.0,100,782.7,1024.0,,,,1.5334,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_ns_e3/surface_code,month,2592000,8631900000000000.0,1000,559.07,1024.0,,,,1.5274,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_ns_e3/surface_code,month,2592000,8631900000000000.0,10000,335.44,1024.0,,,,1.5224,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_ns_e3/surface_code,month,2592000,8631900000000000.0,1000000,335.44,1024.0,,,,1.5326,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_ns_e3/surface_code,month,2592000,8631900000000000.0,1000000000000000,111.81,1024.0,,,,1.5368,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_ns_e4/surface_code,working day,28800,95910000000000.0,1,1006.3,1024.0,,,,1.5265,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_ns_e4/surface_code,working day,28800,95910000000000.0,10,782.7,1024.0,,,,1.5334,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_ns_e4/surface_code,working day,28800,95910000000000.0,100,559.07,1024.0,,,,1.5274,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_ns_e4/surface_code,working day,28800,95910000000000.0,1000,335.44,1024.0,,,,1.5224,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_ns_e4/surface_code,working day,28800,95910000000000.0,10000,335.44,1024.0,,,,1.5265,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_ns_e4/surface_code,working day,28800,95910000000000.0,1000000,335.44,1024.0,,,,1.5181,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_ns_e4/surface_code,working day,28800,95910000000000.0,1000000000000000,111.81,1024.0,,,,1.5368,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_ns_e4/surface_code,week,604800,2014100000000000.0,1,1006.3,1024.0,,,,1.5265,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_ns_e4/surface_code,week,604800,2014100000000000.0,10,782.7,1024.0,,,,1.5334,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_ns_e4/surface_code,week,604800,2014100000000000.0,100,559.07,1024.0,,,,1.5274,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_ns_e4/surface_code,week,604800,2014100000000000.0,1000,335.44,1024.0,,,,1.5224,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_ns_e4/surface_code,week,604800,2014100000000000.0,10000,335.44,1024.0,,,,1.5265,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_ns_e4/surface_code,week,604800,2014100000000000.0,1000000,335.44,1024.0,,,,1.5181,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_ns_e4/surface_code,week,604800,2014100000000000.0,1000000000000000,111.81,1024.0,,,,1.5368,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_ns_e4/surface_code,month,2592000,8631900000000000.0,1,1006.3,1024.0,,,,1.5265,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_ns_e4/surface_code,month,2592000,8631900000000000.0,10,782.7,1024.0,,,,1.5334,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_ns_e4/surface_code,month,2592000,8631900000000000.0,100,559.07,1024.0,,,,1.5274,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_ns_e4/surface_code,month,2592000,8631900000000000.0,1000,335.44,1024.0,,,,1.5224,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_ns_e4/surface_code,month,2592000,8631900000000000.0,10000,335.44,1024.0,,,,1.5265,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_ns_e4/surface_code,month,2592000,8631900000000000.0,1000000,335.44,1024.0,,,,1.5181,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_gate_ns_e4/surface_code,month,2592000,8631900000000000.0,1000000000000000,111.81,1024.0,,,,1.5368,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e4/surface_code,working day,28800,95910000000000.0,1,9504.2,1024.0,,,,1.5256,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e4/surface_code,working day,28800,95910000000000.0,10,5031.6,1024.0,,,,1.5283,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e4/surface_code,working day,28800,95910000000000.0,100,3913.5,1024.0,,,,1.5278,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e4/surface_code,working day,28800,95910000000000.0,1000,2795.4,1024.0,,,,1.5274,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e4/surface_code,working day,28800,95910000000000.0,10000,1677.2,1024.0,,,,1.5224,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e4/surface_code,working day,28800,95910000000000.0,1000000,1677.2,1024.0,,,,1.5326,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e4/surface_code,working day,28800,95910000000000.0,1000000000000000,559.07,1024.0,,,,1.5368,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e4/surface_code,week,604800,2014100000000000.0,1,9504.2,1024.0,,,,1.5256,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e4/surface_code,week,604800,2014100000000000.0,10,5031.6,1024.0,,,,1.5283,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e4/surface_code,week,604800,2014100000000000.0,100,3913.5,1024.0,,,,1.5278,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e4/surface_code,week,604800,2014100000000000.0,1000,2795.4,1024.0,,,,1.5274,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e4/surface_code,week,604800,2014100000000000.0,10000,1677.2,1024.0,,,,1.5224,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e4/surface_code,week,604800,2014100000000000.0,1000000,1677.2,1024.0,,,,1.5326,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e4/surface_code,week,604800,2014100000000000.0,1000000000000000,559.07,1024.0,,,,1.5368,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e4/surface_code,month,2592000,8631900000000000.0,1,9504.2,1024.0,,,,1.5256,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e4/surface_code,month,2592000,8631900000000000.0,10,5031.6,1024.0,,,,1.5283,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e4/surface_code,month,2592000,8631900000000000.0,100,3913.5,1024.0,,,,1.5278,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e4/surface_code,month,2592000,8631900000000000.0,1000,2795.4,1024.0,,,,1.5274,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e4/surface_code,month,2592000,8631900000000000.0,10000,1677.2,1024.0,,,,1.5224,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e4/surface_code,month,2592000,8631900000000000.0,1000000,1677.2,1024.0,,,,1.5326,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e4/surface_code,month,2592000,8631900000000000.0,1000000000000000,559.07,1024.0,,,,1.5368,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e4/floquet_code,working day,28800,95910000000000.0,1,754.75,1024.0,,,,1.5265,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e4/floquet_code,working day,28800,95910000000000.0,10,587.02,1024.0,,,,1.5253,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e4/floquet_code,working day,28800,95910000000000.0,100,419.3,1024.0,,,,1.5274,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e4/floquet_code,working day,28800,95910000000000.0,1000,251.58,1024.0,,,,1.5224,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e4/floquet_code,working day,28800,95910000000000.0,10000,251.58,1024.0,,,,1.5265,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e4/floquet_code,working day,28800,95910000000000.0,1000000,251.58,1024.0,,,,1.5181,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e4/floquet_code,working day,28800,95910000000000.0,1000000000000000,83.861,1024.0,,,,1.5368,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e4/floquet_code,week,604800,2014100000000000.0,1,754.75,1024.0,,,,1.5265,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e4/floquet_code,week,604800,2014100000000000.0,10,587.02,1024.0,,,,1.5253,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e4/floquet_code,week,604800,2014100000000000.0,100,419.3,1024.0,,,,1.5274,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e4/floquet_code,week,604800,2014100000000000.0,1000,251.58,1024.0,,,,1.5224,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e4/floquet_code,week,604800,2014100000000000.0,10000,251.58,1024.0,,,,1.5265,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e4/floquet_code,week,604800,2014100000000000.0,1000000,251.58,1024.0,,,,1.5181,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e4/floquet_code,week,604800,2014100000000000.0,1000000000000000,83.861,1024.0,,,,1.5368,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e4/floquet_code,month,2592000,8631900000000000.0,1,754.75,1024.0,,,,1.5265,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e4/floquet_code,month,2592000,8631900000000000.0,10,587.02,1024.0,,,,1.5253,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e4/floquet_code,month,2592000,8631900000000000.0,100,419.3,1024.0,,,,1.5274,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e4/floquet_code,month,2592000,8631900000000000.0,1000,251.58,1024.0,,,,1.5224,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e4/floquet_code,month,2592000,8631900000000000.0,10000,251.58,1024.0,,,,1.5265,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e4/floquet_code,month,2592000,8631900000000000.0,1000000,251.58,1024.0,,,,1.5181,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e4/floquet_code,month,2592000,8631900000000000.0,1000000000000000,83.861,1024.0,,,,1.5368,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e6/surface_code,working day,28800,95910000000000.0,1,3913.5,1024.0,,,,1.5278,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e6/surface_code,working day,28800,95910000000000.0,10,2795.4,1024.0,,,,1.5274,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e6/surface_code,working day,28800,95910000000000.0,100,1677.2,1024.0,,,,1.5224,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e6/surface_code,working day,28800,95910000000000.0,1000,1677.2,1024.0,,,,1.5265,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e6/surface_code,working day,28800,95910000000000.0,10000,1677.2,1024.0,,,,1.5326,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e6/surface_code,working day,28800,95910000000000.0,1000000,1677.2,1024.0,,,,1.5424,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e6/surface_code,working day,28800,95910000000000.0,1000000000000000,559.07,1024.0,,,,1.5368,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e6/surface_code,week,604800,2014100000000000.0,1,3913.5,1024.0,,,,1.5278,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e6/surface_code,week,604800,2014100000000000.0,10,2795.4,1024.0,,,,1.5274,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e6/surface_code,week,604800,2014100000000000.0,100,1677.2,1024.0,,,,1.5224,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e6/surface_code,week,604800,2014100000000000.0,1000,1677.2,1024.0,,,,1.5265,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e6/surface_code,week,604800,2014100000000000.0,10000,1677.2,1024.0,,,,1.5326,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e6/surface_code,week,604800,2014100000000000.0,1000000,1677.2,1024.0,,,,1.5424,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e6/surface_code,week,604800,2014100000000000.0,1000000000000000,559.07,1024.0,,,,1.5368,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e6/surface_code,month,2592000,8631900000000000.0,1,3913.5,1024.0,,,,1.5278,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e6/surface_code,month,2592000,8631900000000000.0,10,2795.4,1024.0,,,,1.5274,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e6/surface_code,month,2592000,8631900000000000.0,100,1677.2,1024.0,,,,1.5224,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e6/surface_code,month,2592000,8631900000000000.0,1000,1677.2,1024.0,,,,1.5265,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e6/surface_code,month,2592000,8631900000000000.0,10000,1677.2,1024.0,,,,1.5326,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e6/surface_code,month,2592000,8631900000000000.0,1000000,1677.2,1024.0,,,,1.5424,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e6/surface_code,month,2592000,8631900000000000.0,1000000000000000,559.07,1024.0,,,,1.5368,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e6/floquet_code,working day,28800,95910000000000.0,1,419.3,1024.0,,,,1.5274,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e6/floquet_code,working day,28800,95910000000000.0,10,251.58,1024.0,,,,1.5224,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e6/floquet_code,working day,28800,95910000000000.0,100,251.58,1024.0,,,,1.5265,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e6/floquet_code,working day,28800,95910000000000.0,1000,251.58,1024.0,,,,1.5326,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e6/floquet_code,working day,28800,95910000000000.0,10000,251.58,1024.0,,,,1.5181,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e6/floquet_code,working day,28800,95910000000000.0,1000000,83.861,1024.0,,,,1.5243,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e6/floquet_code,working day,28800,95910000000000.0,1000000000000000,83.861,1024.0,,,,1.5368,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e6/floquet_code,week,604800,2014100000000000.0,1,419.3,1024.0,,,,1.5274,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e6/floquet_code,week,604800,2014100000000000.0,10,251.58,1024.0,,,,1.5224,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e6/floquet_code,week,604800,2014100000000000.0,100,251.58,1024.0,,,,1.5265,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e6/floquet_code,week,604800,2014100000000000.0,1000,251.58,1024.0,,,,1.5326,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e6/floquet_code,week,604800,2014100000000000.0,10000,251.58,1024.0,,,,1.5181,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e6/floquet_code,week,604800,2014100000000000.0,1000000,83.861,1024.0,,,,1.5243,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e6/floquet_code,week,604800,2014100000000000.0,1000000000000000,83.861,1024.0,,,,1.5368,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e6/floquet_code,month,2592000,8631900000000000.0,1,419.3,1024.0,,,,1.5274,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e6/floquet_code,month,2592000,8631900000000000.0,10,251.58,1024.0,,,,1.5224,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e6/floquet_code,month,2592000,8631900000000000.0,100,251.58,1024.0,,,,1.5265,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e6/floquet_code,month,2592000,8631900000000000.0,1000,251.58,1024.0,,,,1.5326,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e6/floquet_code,month,2592000,8631900000000000.0,10000,251.58,1024.0,,,,1.5181,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e6/floquet_code,month,2592000,8631900000000000.0,1000000,83.861,1024.0,,,,1.5243,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",row by row,qubit_maj_ns_e6/floquet_code,month,2592000,8631900000000000.0,1000000000000000,83.861,1024.0,,,,1.5368,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_us_e3/surface_code,working day,28800,95910000000000.0,1,1282600.0,1024.0,,,,1.0243,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_us_e3/surface_code,working day,28800,95910000000000.0,10,607560.0,1024.0,,,,1.0215,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_us_e3/surface_code,working day,28800,95910000000000.0,100,472540.0,1024.0,,,,1.0243,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_us_e3/surface_code,working day,28800,95910000000000.0,1000,337530.0,1024.0,,,,1.0224,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_us_e3/surface_code,working day,28800,95910000000000.0,10000,202520.0,1024.0,,,,1.0265,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_us_e3/surface_code,working day,28800,95910000000000.0,1000000,202520.0,1024.0,,,,1.0181,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_us_e3/surface_code,working day,28800,95910000000000.0,1000000000000000,67506.0,1024.0,,,,1.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_us_e3/surface_code,week,604800,2014100000000000.0,1,1282600.0,1024.0,,,,1.0243,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_us_e3/surface_code,week,604800,2014100000000000.0,10,607560.0,1024.0,,,,1.0215,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_us_e3/surface_code,week,604800,2014100000000000.0,100,472540.0,1024.0,,,,1.0243,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_us_e3/surface_code,week,604800,2014100000000000.0,1000,337530.0,1024.0,,,,1.0224,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_us_e3/surface_code,week,604800,2014100000000000.0,10000,202520.0,1024.0,,,,1.0265,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_us_e3/surface_code,week,604800,2014100000000000.0,1000000,202520.0,1024.0,,,,1.0181,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_us_e3/surface_code,week,604800,2014100000000000.0,1000000000000000,67506.0,1024.0,,,,1.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_us_e3/surface_code,month,2592000,8631900000000000.0,1,1282600.0,1024.0,,,,1.0243,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_us_e3/surface_code,month,2592000,8631900000000000.0,10,607560.0,1024.0,,,,1.0215,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_us_e3/surface_code,month,2592000,8631900000000000.0,100,472540.0,1024.0,,,,1.0243,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_us_e3/surface_code,month,2592000,8631900000000000.0,1000,337530.0,1024.0,,,,1.0224,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_us_e3/surface_code,month,2592000,8631900000000000.0,10000,202520.0,1024.0,,,,1.0265,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_us_e3/surface_code,month,2592000,8631900000000000.0,1000000,202520.0,1024.0,,,,1.0181,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_us_e3/surface_code,month,2592000,8631900000000000.0,1000000000000000,67506.0,1024.0,,,,1.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_us_e4/surface_code,working day,28800,95910000000000.0,1,607560.0,1024.0,,,,1.0215,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_us_e4/surface_code,working day,28800,95910000000000.0,10,472540.0,1024.0,,,,1.0243,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_us_e4/surface_code,working day,28800,95910000000000.0,100,337530.0,1024.0,,,,1.0224,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_us_e4/surface_code,working day,28800,95910000000000.0,1000,202520.0,1024.0,,,,1.0265,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_us_e4/surface_code,working day,28800,95910000000000.0,10000,202520.0,1024.0,,,,1.0326,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_us_e4/surface_code,working day,28800,95910000000000.0,1000000,202520.0,1024.0,,,,1.0243,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_us_e4/surface_code,working day,28800,95910000000000.0,1000000000000000,67506.0,1024.0,,,,1.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_us_e4/surface_code,week,604800,2014100000000000.0,1,607560.0,1024.0,,,,1.0215,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_us_e4/surface_code,week,604800,2014100000000000.0,10,472540.0,1024.0,,,,1.0243,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_us_e4/surface_code,week,604800,2014100000000000.0,100,337530.0,1024.0,,,,1.0224,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_us_e4/surface_code,week,604800,2014100000000000.0,1000,202520.0,1024.0,,,,1.0265,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_us_e4/surface_code,week,604800,2014100000000000.0,10000,202520.0,1024.0,,,,1.0326,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_us_e4/surface_code,week,604800,2014100000000000.0,1000000,202520.0,1024.0,,,,1.0243,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_us_e4/surface_code,week,604800,2014100000000000.0,1000000000000000,67506.0,1024.0,,,,1.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_us_e4/surface_code,month,2592000,8631900000000000.0,1,607560.0,1024.0,,,,1.0215,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_us_e4/surface_code,month,2592000,8631900000000000.0,10,472540.0,1024.0,,,,1.0243,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_us_e4/surface_code,month,2592000,8631900000000000.0,100,337530.0,1024.0,,,,1.0224,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_us_e4/surface_code,month,2592000,8631900000000000.0,1000,202520.0,1024.0,,,,1.0265,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_us_e4/surface_code,month,2592000,8631900000000000.0,10000,202520.0,1024.0,,,,1.0326,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_us_e4/surface_code,month,2592000,8631900000000000.0,1000000,202520.0,1024.0,,,,1.0243,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_us_e4/surface_code,month,2592000,8631900000000000.0,1000000000000000,67506.0,1024.0,,,,1.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_ns_e3/surface_code,working day,28800,95910000000000.0,1,855.08,1024.0,,,,1.0243,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_ns_e3/surface_code,working day,28800,95910000000000.0,10,405.04,1024.0,,,,1.0215,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_ns_e3/surface_code,working day,28800,95910000000000.0,100,315.03,1024.0,,,,1.0243,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_ns_e3/surface_code,working day,28800,95910000000000.0,1000,225.02,1024.0,,,,1.0224,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_ns_e3/surface_code,working day,28800,95910000000000.0,10000,135.01,1024.0,,,,1.0265,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_ns_e3/surface_code,working day,28800,95910000000000.0,1000000,135.01,1024.0,,,,1.0181,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_ns_e3/surface_code,working day,28800,95910000000000.0,1000000000000000,45.004,1024.0,,,,1.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_ns_e3/surface_code,week,604800,2014100000000000.0,1,855.08,1024.0,,,,1.0243,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_ns_e3/surface_code,week,604800,2014100000000000.0,10,405.04,1024.0,,,,1.0215,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_ns_e3/surface_code,week,604800,2014100000000000.0,100,315.03,1024.0,,,,1.0243,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_ns_e3/surface_code,week,604800,2014100000000000.0,1000,225.02,1024.0,,,,1.0224,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_ns_e3/surface_code,week,604800,2014100000000000.0,10000,135.01,1024.0,,,,1.0265,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_ns_e3/surface_code,week,604800,2014100000000000.0,1000000,135.01,1024.0,,,,1.0181,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_ns_e3/surface_code,week,604800,2014100000000000.0,1000000000000000,45.004,1024.0,,,,1.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_ns_e3/surface_code,month,2592000,8631900000000000.0,1,855.08,1024.0,,,,1.0243,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_ns_e3/surface_code,month,2592000,8631900000000000.0,10,405.04,1024.0,,,,1.0215,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_ns_e3/surface_code,month,2592000,8631900000000000.0,100,315.03,1024.0,,,,1.0243,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_ns_e3/surface_code,month,2592000,8631900000000000.0,1000,225.02,1024.0,,,,1.0224,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_ns_e3/surface_code,month,2592000,8631900000000000.0,10000,135.01,1024.0,,,,1.0265,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_ns_e3/surface_code,month,2592000,8631900000000000.0,1000000,135.01,1024.0,,,,1.0181,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_ns_e3/surface_code,month,2592000,8631900000000000.0,1000000000000000,45.004,1024.0,,,,1.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_ns_e4/surface_code,working day,28800,95910000000000.0,1,405.04,1024.0,,,,1.0215,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_ns_e4/surface_code,working day,28800,95910000000000.0,10,315.03,1024.0,,,,1.0243,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_ns_e4/surface_code,working day,28800,95910000000000.0,100,225.02,1024.0,,,,1.0224,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_ns_e4/surface_code,working day,28800,95910000000000.0,1000,135.01,1024.0,,,,1.0265,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_ns_e4/surface_code,working day,28800,95910000000000.0,10000,135.01,1024.0,,,,1.0326,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_ns_e4/surface_code,working day,28800,95910000000000.0,1000000,135.01,1024.0,,,,1.0243,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_ns_e4/surface_code,working day,28800,95910000000000.0,1000000000000000,45.004,1024.0,,,,1.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_ns_e4/surface_code,week,604800,2014100000000000.0,1,405.04,1024.0,,,,1.0215,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_ns_e4/surface_code,week,604800,2014100000000000.0,10,315.03,1024.0,,,,1.0243,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_ns_e4/surface_code,week,604800,2014100000000000.0,100,225.02,1024.0,,,,1.0224,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_ns_e4/surface_code,week,604800,2014100000000000.0,1000,135.01,1024.0,,,,1.0265,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_ns_e4/surface_code,week,604800,2014100000000000.0,10000,135.01,1024.0,,,,1.0326,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_ns_e4/surface_code,week,604800,2014100000000000.0,1000000,135.01,1024.0,,,,1.0243,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_ns_e4/surface_code,week,604800,2014100000000000.0,1000000000000000,45.004,1024.0,,,,1.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_ns_e4/surface_code,month,2592000,8631900000000000.0,1,405.04,1024.0,,,,1.0215,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_ns_e4/surface_code,month,2592000,8631900000000000.0,10,315.03,1024.0,,,,1.0243,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_ns_e4/surface_code,month,2592000,8631900000000000.0,100,225.02,1024.0,,,,1.0224,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_ns_e4/surface_code,month,2592000,8631900000000000.0,1000,135.01,1024.0,,,,1.0265,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_ns_e4/surface_code,month,2592000,8631900000000000.0,10000,135.01,1024.0,,,,1.0326,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_ns_e4/surface_code,month,2592000,8631900000000000.0,1000000,135.01,1024.0,,,,1.0243,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_gate_ns_e4/surface_code,month,2592000,8631900000000000.0,1000000000000000,45.004,1024.0,,,,1.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e4/surface_code,working day,28800,95910000000000.0,1,3825.4,1024.0,,,,1.0248,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e4/surface_code,working day,28800,95910000000000.0,10,2025.2,1024.0,,,,1.0233,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e4/surface_code,working day,28800,95910000000000.0,100,1575.1,1024.0,,,,1.0243,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e4/surface_code,working day,28800,95910000000000.0,1000,1125.1,1024.0,,,,1.0224,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e4/surface_code,working day,28800,95910000000000.0,10000,675.06,1024.0,,,,1.0265,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e4/surface_code,working day,28800,95910000000000.0,1000000,675.06,1024.0,,,,1.0181,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e4/surface_code,working day,28800,95910000000000.0,1000000000000000,225.02,1024.0,,,,1.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e4/surface_code,week,604800,2014100000000000.0,1,3825.4,1024.0,,,,1.0248,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e4/surface_code,week,604800,2014100000000000.0,10,2025.2,1024.0,,,,1.0233,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e4/surface_code,week,604800,2014100000000000.0,100,1575.1,1024.0,,,,1.0243,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e4/surface_code,week,604800,2014100000000000.0,1000,1125.1,1024.0,,,,1.0224,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e4/surface_code,week,604800,2014100000000000.0,10000,675.06,1024.0,,,,1.0265,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e4/surface_code,week,604800,2014100000000000.0,1000000,675.06,1024.0,,,,1.0181,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e4/surface_code,week,604800,2014100000000000.0,1000000000000000,225.02,1024.0,,,,1.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e4/surface_code,month,2592000,8631900000000000.0,1,3825.4,1024.0,,,,1.0248,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e4/surface_code,month,2592000,8631900000000000.0,10,2025.2,1024.0,,,,1.0233,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e4/surface_code,month,2592000,8631900000000000.0,100,1575.1,1024.0,,,,1.0243,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e4/surface_code,month,2592000,8631900000000000.0,1000,1125.1,1024.0,,,,1.0224,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e4/surface_code,month,2592000,8631900000000000.0,10000,675.06,1024.0,,,,1.0265,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e4/surface_code,month,2592000,8631900000000000.0,1000000,675.06,1024.0,,,,1.0181,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e4/surface_code,month,2592000,8631900000000000.0,1000000000000000,225.02,1024.0,,,,1.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e4/floquet_code,working day,28800,95910000000000.0,1,303.78,1024.0,,,,1.0215,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e4/floquet_code,working day,28800,95910000000000.0,10,236.27,1024.0,,,,1.0243,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e4/floquet_code,working day,28800,95910000000000.0,100,168.77,1024.0,,,,1.0224,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e4/floquet_code,working day,28800,95910000000000.0,1000,101.26,1024.0,,,,1.0265,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e4/floquet_code,working day,28800,95910000000000.0,10000,101.26,1024.0,,,,1.0326,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e4/floquet_code,working day,28800,95910000000000.0,1000000,101.26,1024.0,,,,1.0243,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e4/floquet_code,working day,28800,95910000000000.0,1000000000000000,33.753,1024.0,,,,1.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e4/floquet_code,week,604800,2014100000000000.0,1,303.78,1024.0,,,,1.0215,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e4/floquet_code,week,604800,2014100000000000.0,10,236.27,1024.0,,,,1.0243,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e4/floquet_code,week,604800,2014100000000000.0,100,168.77,1024.0,,,,1.0224,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e4/floquet_code,week,604800,2014100000000000.0,1000,101.26,1024.0,,,,1.0265,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e4/floquet_code,week,604800,2014100000000000.0,10000,101.26,1024.0,,,,1.0326,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e4/floquet_code,week,604800,2014100000000000.0,1000000,101.26,1024.0,,,,1.0243,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e4/floquet_code,week,604800,2014100000000000.0,1000000000000000,33.753,1024.0,,,,1.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e4/floquet_code,month,2592000,8631900000000000.0,1,303.78,1024.0,,,,1.0215,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e4/floquet_code,month,2592000,8631900000000000.0,10,236.27,1024.0,,,,1.0243,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e4/floquet_code,month,2592000,8631900000000000.0,100,168.77,1024.0,,,,1.0224,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e4/floquet_code,month,2592000,8631900000000000.0,1000,101.26,1024.0,,,,1.0265,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e4/floquet_code,month,2592000,8631900000000000.0,10000,101.26,1024.0,,,,1.0326,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e4/floquet_code,month,2592000,8631900000000000.0,1000000,101.26,1024.0,,,,1.0243,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e4/floquet_code,month,2592000,8631900000000000.0,1000000000000000,33.753,1024.0,,,,1.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e6/surface_code,working day,28800,95910000000000.0,1,1575.1,1024.0,,,,1.0243,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e6/surface_code,working day,28800,95910000000000.0,10,1125.1,1024.0,,,,1.0224,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e6/surface_code,working day,28800,95910000000000.0,100,675.06,1024.0,,,,1.0265,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e6/surface_code,working day,28800,95910000000000.0,1000,675.06,1024.0,,,,1.0326,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e6/surface_code,working day,28800,95910000000000.0,10000,675.06,1024.0,,,,1.0181,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e6/surface_code,working day,28800,95910000000000.0,1000000,675.06,1024.0,,,,1.0243,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e6/surface_code,working day,28800,95910000000000.0,1000000000000000,225.02,1024.0,,,,1.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e6/surface_code,week,604800,2014100000000000.0,1,1575.1,1024.0,,,,1.0243,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e6/surface_code,week,604800,2014100000000000.0,10,1125.1,1024.0,,,,1.0224,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e6/surface_code,week,604800,2014100000000000.0,100,675.06,1024.0,,,,1.0265,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e6/surface_code,week,604800,2014100000000000.0,1000,675.06,1024.0,,,,1.0326,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e6/surface_code,week,604800,2014100000000000.0,10000,675.06,1024.0,,,,1.0181,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e6/surface_code,week,604800,2014100000000000.0,1000000,675.06,1024.0,,,,1.0243,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e6/surface_code,week,604800,2014100000000000.0,1000000000000000,225.02,1024.0,,,,1.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e6/surface_code,month,2592000,8631900000000000.0,1,1575.1,1024.0,,,,1.0243,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e6/surface_code,month,2592000,8631900000000000.0,10,1125.1,1024.0,,,,1.0224,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e6/surface_code,month,2592000,8631900000000000.0,100,675.06,1024.0,,,,1.0265,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e6/surface_code,month,2592000,8631900000000000.0,1000,675.06,1024.0,,,,1.0326,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e6/surface_code,month,2592000,8631900000000000.0,10000,675.06,1024.0,,,,1.0181,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e6/surface_code,month,2592000,8631900000000000.0,1000000,675.06,1024.0,,,,1.0243,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e6/surface_code,month,2592000,8631900000000000.0,1000000000000000,225.02,1024.0,,,,1.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e6/floquet_code,working day,28800,95910000000000.0,1,168.77,1024.0,,,,1.0224,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e6/floquet_code,working day,28800,95910000000000.0,10,101.26,1024.0,,,,1.0265,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e6/floquet_code,working day,28800,95910000000000.0,100,101.26,1024.0,,,,1.0326,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e6/floquet_code,working day,28800,95910000000000.0,1000,101.26,1024.0,,,,1.0181,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e6/floquet_code,working day,28800,95910000000000.0,10000,101.26,1024.0,,,,1.0243,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e6/floquet_code,working day,28800,95910000000000.0,1000000,33.753,1024.0,,,,1.0243,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e6/floquet_code,working day,28800,95910000000000.0,1000000000000000,33.753,1024.0,,,,1.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e6/floquet_code,week,604800,2014100000000000.0,1,168.77,1024.0,,,,1.0224,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e6/floquet_code,week,604800,2014100000000000.0,10,101.26,1024.0,,,,1.0265,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e6/floquet_code,week,604800,2014100000000000.0,100,101.26,1024.0,,,,1.0326,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e6/floquet_code,week,604800,2014100000000000.0,1000,101.26,1024.0,,,,1.0181,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e6/floquet_code,week,604800,2014100000000000.0,10000,101.26,1024.0,,,,1.0243,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e6/floquet_code,week,604800,2014100000000000.0,1000000,33.753,1024.0,,,,1.0243,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e6/floquet_code,week,604800,2014100000000000.0,1000000000000000,33.753,1024.0,,,,1.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e6/floquet_code,month,2592000,8631900000000000.0,1,168.77,1024.0,,,,1.0224,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e6/floquet_code,month,2592000,8631900000000000.0,10,101.26,1024.0,,,,1.0265,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e6/floquet_code,month,2592000,8631900000000000.0,100,101.26,1024.0,,,,1.0326,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e6/floquet_code,month,2592000,8631900000000000.0,1000,101.26,1024.0,,,,1.0181,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e6/floquet_code,month,2592000,8631900000000000.0,10000,101.26,1024.0,,,,1.0243,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e6/floquet_code,month,2592000,8631900000000000.0,1000000,33.753,1024.0,,,,1.0243,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",select-swap,qubit_maj_ns_e6/floquet_code,month,2592000,8631900000000000.0,1000000000000000,33.753,1024.0,,,,1.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_us_e3/surface_code,working day,28800,95910000000000.0,1,373120.0,1024.0,2482200.0,1655200.0,,0.7748,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_us_e3/surface_code,working day,28800,95910000000000.0,10,197530.0,1024.0,1268700.0,839880.0,,0.77535,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_us_e3/surface_code,working day,28800,95910000000000.0,100,109740.0,1024.0,827410.0,555750.0,,0.77738,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_us_e3/surface_code,working day,28800,95910000000000.0,1000,109740.0,1024.0,606770.0,407550.0,,0.77653,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_us_e3/surface_code,working day,28800,95910000000000.0,10000,65844.0,1024.0,496440.0,333450.0,,0.7826,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_us_e3/surface_code,working day,28800,95910000000000.0,1000000,65844.0,1024.0,386120.0,259350.0,,0.77427,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_us_e3/surface_code,working day,28800,95910000000000.0,1000000000000000,21948.0,1024.0,165480.0,111150.0,,0.75,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_us_e3/surface_code,week,604800,2014100000000000.0,1,373120.0,1024.0,1232500.0,814760.0,,0.7748,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_us_e3/surface_code,week,604800,2014100000000000.0,10,197530.0,1024.0,613770.0,399330.0,,0.77535,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_us_e3/surface_code,week,604800,2014100000000000.0,100,109740.0,1024.0,407370.0,260830.0,,0.77738,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_us_e3/surface_code,week,604800,2014100000000000.0,1000,109740.0,1024.0,304030.0,191570.0,,0.77653,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_us_e3/surface_code,week,604800,2014100000000000.0,10000,65844.0,1024.0,231920.0,155780.0,,0.7826,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_us_e3/surface_code,week,604800,2014100000000000.0,1000000,65844.0,1024.0,180380.0,121160.0,,0.77427,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_us_e3/surface_code,week,604800,2014100000000000.0,1000000000000000,21948.0,1024.0,77306.0,51926.0,,0.75,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_us_e3/surface_code,month,2592000,8631900000000000.0,1,373120.0,1024.0,894180.0,591460.0,,0.7748,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_us_e3/surface_code,month,2592000,8631900000000000.0,10,197530.0,1024.0,447730.0,300720.0,,0.77535,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_us_e3/surface_code,month,2592000,8631900000000000.0,100,109740.0,1024.0,304450.0,204490.0,,0.77738,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_us_e3/surface_code,month,2592000,8631900000000000.0,1000,109740.0,1024.0,232820.0,156380.0,,0.77653,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_us_e3/surface_code,month,2592000,8631900000000000.0,10000,65844.0,1024.0,177100.0,110160.0,,0.7826,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_us_e3/surface_code,month,2592000,8631900000000000.0,1000000,65844.0,1024.0,125360.0,84202.0,,0.77427,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_us_e3/surface_code,month,2592000,8631900000000000.0,1000000000000000,21948.0,1024.0,53727.0,36087.0,,0.75,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_us_e4/surface_code,working day,28800,95910000000000.0,1,197530.0,1024.0,1268700.0,839880.0,,0.77535,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_us_e4/surface_code,working day,28800,95910000000000.0,10,109740.0,1024.0,827410.0,555750.0,,0.77738,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_us_e4/surface_code,working day,28800,95910000000000.0,100,109740.0,1024.0,606770.0,407550.0,,0.77653,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_us_e4/surface_code,working day,28800,95910000000000.0,1000,65844.0,1024.0,496440.0,333450.0,,0.7826,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_us_e4/surface_code,working day,28800,95910000000000.0,10000,65844.0,1024.0,386120.0,259350.0,,0.76813,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_us_e4/surface_code,working day,28800,95910000000000.0,1000000,65844.0,1024.0,275800.0,185250.0,,0.77427,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_us_e4/surface_code,working day,28800,95910000000000.0,1000000000000000,21948.0,1024.0,165480.0,111150.0,,0.75,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_us_e4/surface_code,week,604800,2014100000000000.0,1,197530.0,1024.0,613770.0,399330.0,,0.77535,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_us_e4/surface_code,week,604800,2014100000000000.0,10,109740.0,1024.0,407370.0,260830.0,,0.77738,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_us_e4/surface_code,week,604800,2014100000000000.0,100,109740.0,1024.0,304030.0,191570.0,,0.77653,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_us_e4/surface_code,week,604800,2014100000000000.0,1000,65844.0,1024.0,231920.0,155780.0,,0.7826,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_us_e4/surface_code,week,604800,2014100000000000.0,10000,65844.0,1024.0,200440.0,122290.0,,0.76813,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_us_e4/surface_code,week,604800,2014100000000000.0,1000000,65844.0,1024.0,148380.0,87621.0,,0.77427,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_us_e4/surface_code,week,604800,2014100000000000.0,1000000000000000,21948.0,1024.0,77306.0,51926.0,,0.75,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_us_e4/surface_code,month,2592000,8631900000000000.0,1,197530.0,1024.0,447730.0,300720.0,,0.77535,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_us_e4/surface_code,month,2592000,8631900000000000.0,10,109740.0,1024.0,304450.0,204490.0,,0.77738,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_us_e4/surface_code,month,2592000,8631900000000000.0,100,109740.0,1024.0,232820.0,156380.0,,0.77653,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_us_e4/surface_code,month,2592000,8631900000000000.0,1000,65844.0,1024.0,177100.0,110160.0,,0.7826,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_us_e4/surface_code,month,2592000,8631900000000000.0,10000,65844.0,1024.0,161180.0,108260.0,,0.76813,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_us_e4/surface_code,month,2592000,8631900000000000.0,1000000,65844.0,1024.0,125360.0,84202.0,,0.77427,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_us_e4/surface_code,month,2592000,8631900000000000.0,1000000000000000,21948.0,1024.0,53727.0,36087.0,,0.75,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_ns_e3/surface_code,working day,28800,95910000000000.0,1,248.75,1024.0,1654.8,1103.5,,0.7748,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_ns_e3/surface_code,working day,28800,95910000000000.0,10,131.69,1024.0,845.8,559.92,,0.77535,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_ns_e3/surface_code,working day,28800,95910000000000.0,100,73.16,1024.0,551.61,370.5,,0.77738,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_ns_e3/surface_code,working day,28800,95910000000000.0,1000,73.16,1024.0,404.51,271.7,,0.77653,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_ns_e3/surface_code,working day,28800,95910000000000.0,10000,43.896,1024.0,330.96,222.3,,0.7826,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_ns_e3/surface_code,working day,28800,95910000000000.0,1000000,43.896,1024.0,257.42,172.9,,0.77427,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_ns_e3/surface_code,working day,28800,95910000000000.0,1000000000000000,14.632,1024.0,110.32,74.1,,0.75,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_ns_e3/surface_code,week,604800,2014100000000000.0,1,248.75,1024.0,821.65,543.17,,0.7748,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_ns_e3/surface_code,week,604800,2014100000000000.0,10,131.69,1024.0,409.18,266.22,,0.77535,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_ns_e3/surface_code,week,604800,2014100000000000.0,100,73.16,1024.0,271.58,173.89,,0.77738,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_ns_e3/surface_code,week,604800,2014100000000000.0,1000,73.16,1024.0,202.69,127.71,,0.77653,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_ns_e3/surface_code,week,604800,2014100000000000.0,10000,43.896,1024.0,154.61,103.85,,0.7826,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_ns_e3/surface_code,week,604800,2014100000000000.0,1000000,43.896,1024.0,120.25,80.775,,0.77427,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_ns_e3/surface_code,week,604800,2014100000000000.0,1000000000000000,14.632,1024.0,51.537,34.618,,0.75,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_ns_e3/surface_code,month,2592000,8631900000000000.0,1,248.75,1024.0,596.12,394.31,,0.7748,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_ns_e3/surface_code,month,2592000,8631900000000000.0,10,131.69,1024.0,298.48,200.48,,0.77535,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_ns_e3/surface_code,month,2592000,8631900000000000.0,100,73.16,1024.0,202.97,136.33,,0.77738,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_ns_e3/surface_code,month,2592000,8631900000000000.0,1000,73.16,1024.0,155.21,104.25,,0.77653,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_ns_e3/surface_code,month,2592000,8631900000000000.0,10000,43.896,1024.0,118.07,73.438,,0.7826,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_ns_e3/surface_code,month,2592000,8631900000000000.0,1000000,43.896,1024.0,83.576,56.135,,0.77427,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_ns_e3/surface_code,month,2592000,8631900000000000.0,1000000000000000,14.632,1024.0,35.818,24.058,,0.75,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_ns_e4/surface_code,working day,28800,95910000000000.0,1,131.69,1024.0,845.8,559.92,,0.77535,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_ns_e4/surface_code,working day,28800,95910000000000.0,10,73.16,1024.0,551.61,370.5,,0.77738,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_ns_e4/surface_code,working day,28800,95910000000000.0,100,73.16,1024.0,404.51,271.7,,0.77653,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_ns_e4/surface_code,working day,28800,95910000000000.0,1000,43.896,1024.0,330.96,222.3,,0.7826,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_ns_e4/surface_code,working day,28800,95910000000000.0,10000,43.896,1024.0,257.42,172.9,,0.76813,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_ns_e4/surface_code,working day,28800,95910000000000.0,1000000,43.896,1024.0,183.87,123.5,,0.77427,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_ns_e4/surface_code,working day,28800,95910000000000.0,1000000000000000,14.632,1024.0,110.32,74.1,,0.75,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_ns_e4/surface_code,week,604800,2014100000000000.0,1,131.69,1024.0,409.18,266.22,,0.77535,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_ns_e4/surface_code,week,604800,2014100000000000.0,10,73.16,1024.0,271.58,173.89,,0.77738,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_ns_e4/surface_code,week,604800,2014100000000000.0,100,73.16,1024.0,202.69,127.71,,0.77653,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_ns_e4/surface_code,week,604800,2014100000000000.0,1000,43.896,1024.0,154.61,103.85,,0.7826,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_ns_e4/surface_code,week,604800,2014100000000000.0,10000,43.896,1024.0,133.62,81.524,,0.76813,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_ns_e4/surface_code,week,604800,2014100000000000.0,1000000,43.896,1024.0,98.917,58.414,,0.77427,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_ns_e4/surface_code,week,604800,2014100000000000.0,1000000000000000,14.632,1024.0,51.537,34.618,,0.75,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_ns_e4/surface_code,month,2592000,8631900000000000.0,1,131.69,1024.0,298.48,200.48,,0.77535,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_ns_e4/surface_code,month,2592000,8631900000000000.0,10,73.16,1024.0,202.97,136.33,,0.77738,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_ns_e4/surface_code,month,2592000,8631900000000000.0,100,73.16,1024.0,155.21,104.25,,0.77653,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_ns_e4/surface_code,month,2592000,8631900000000000.0,1000,43.896,1024.0,118.07,73.438,,0.7826,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_ns_e4/surface_code,month,2592000,8631900000000000.0,10000,43.896,1024.0,107.45,72.173,,0.76813,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_ns_e4/surface_code,month,2592000,8631900000000000.0,1000000,43.896,1024.0,83.576,56.135,,0.77427,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_gate_ns_e4/surface_code,month,2592000,8631900000000000.0,1000000000000000,14.632,1024.0,35.818,24.058,,0.75,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e4/surface_code,working day,28800,95910000000000.0,1,1097.4,1024.0,7170.9,4776.3,,0.77127,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e4/surface_code,working day,28800,95910000000000.0,10,658.44,1024.0,3861.2,2593.5,,0.7698,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e4/surface_code,working day,28800,95910000000000.0,100,365.8,1024.0,2758.0,1810.7,,0.76935,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e4/surface_code,working day,28800,95910000000000.0,1000,365.8,1024.0,2022.6,1358.5,,0.77653,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e4/surface_code,working day,28800,95910000000000.0,10000,219.48,1024.0,1654.8,1111.5,,0.7826,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e4/surface_code,working day,28800,95910000000000.0,1000000,219.48,1024.0,1287.1,864.5,,0.77427,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e4/surface_code,working day,28800,95910000000000.0,1000000000000000,73.16,1024.0,551.61,370.5,,0.75,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e4/surface_code,week,604800,2014100000000000.0,1,1097.4,1024.0,3592.8,2369.7,,0.77127,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e4/surface_code,week,604800,2014100000000000.0,10,658.44,1024.0,1975.6,1327.0,,0.7698,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e4/surface_code,week,604800,2014100000000000.0,100,365.8,1024.0,1288.4,865.44,,0.76935,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e4/surface_code,week,604800,2014100000000000.0,1000,365.8,1024.0,944.85,634.66,,0.77653,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e4/surface_code,week,604800,2014100000000000.0,10000,219.48,1024.0,773.06,519.26,,0.7826,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e4/surface_code,week,604800,2014100000000000.0,1000000,219.48,1024.0,601.27,403.87,,0.77427,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e4/surface_code,week,604800,2014100000000000.0,1000000000000000,73.16,1024.0,257.69,173.09,,0.75,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e4/surface_code,month,2592000,8631900000000000.0,1,1097.4,1024.0,2567.0,1724.1,,0.77127,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e4/surface_code,month,2592000,8631900000000000.0,10,658.44,1024.0,1373.0,922.22,,0.7698,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e4/surface_code,month,2592000,8631900000000000.0,100,365.8,1024.0,949.63,608.0,,0.76935,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e4/surface_code,month,2592000,8631900000000000.0,1000,365.8,1024.0,710.22,447.48,,0.77653,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e4/surface_code,month,2592000,8631900000000000.0,10000,219.48,1024.0,537.27,360.87,,0.7826,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e4/surface_code,month,2592000,8631900000000000.0,1000000,219.48,1024.0,417.88,280.67,,0.77427,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e4/surface_code,month,2592000,8631900000000000.0,1000000000000000,73.16,1024.0,179.09,120.29,,0.75,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e4/floquet_code,working day,28800,95910000000000.0,1,98.766,1024.0,634.35,419.94,,0.76813,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e4/floquet_code,working day,28800,95910000000000.0,10,76.818,1024.0,413.7,277.87,,0.77738,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e4/floquet_code,working day,28800,95910000000000.0,100,54.87,1024.0,303.38,203.77,,0.76205,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e4/floquet_code,working day,28800,95910000000000.0,1000,32.922,1024.0,248.22,166.72,,0.76448,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e4/floquet_code,working day,28800,95910000000000.0,10000,32.922,1024.0,193.06,129.67,,0.76813,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e4/floquet_code,working day,28800,95910000000000.0,1000000,32.922,1024.0,137.9,92.625,,0.77427,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e4/floquet_code,working day,28800,95910000000000.0,1000000000000000,10.974,1024.0,82.741,55.575,,0.75,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e4/floquet_code,week,604800,2014100000000000.0,1,98.766,1024.0,322.11,216.36,,0.76813,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e4/floquet_code,week,604800,2014100000000000.0,10,76.818,1024.0,219.03,147.12,,0.77738,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e4/floquet_code,week,604800,2014100000000000.0,100,54.87,1024.0,167.5,112.51,,0.76205,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e4/floquet_code,week,604800,2014100000000000.0,1000,32.922,1024.0,115.96,77.89,,0.76448,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e4/floquet_code,week,604800,2014100000000000.0,10000,32.922,1024.0,115.96,77.89,,0.76813,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e4/floquet_code,week,604800,2014100000000000.0,1000000,32.922,1024.0,87.32,57.416,,0.77427,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e4/floquet_code,week,604800,2014100000000000.0,1000000000000000,10.974,1024.0,38.653,25.963,,0.75,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e4/floquet_code,month,2592000,8631900000000000.0,1,98.766,1024.0,223.86,150.36,,0.76813,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e4/floquet_code,month,2592000,8631900000000000.0,10,76.818,1024.0,152.23,102.25,,0.77738,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e4/floquet_code,month,2592000,8631900000000000.0,100,54.87,1024.0,116.41,78.188,,0.76205,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e4/floquet_code,month,2592000,8631900000000000.0,1000,32.922,1024.0,88.549,55.078,,0.76448,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e4/floquet_code,month,2592000,8631900000000000.0,10000,32.922,1024.0,80.591,54.13,,0.76813,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e4/floquet_code,month,2592000,8631900000000000.0,1000000,32.922,1024.0,62.682,42.101,,0.77427,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e4/floquet_code,month,2592000,8631900000000000.0,1000000000000000,10.974,1024.0,26.864,18.043,,0.75,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e6/surface_code,working day,28800,95910000000000.0,1,365.8,1024.0,2758.0,1810.7,,0.76935,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e6/surface_code,working day,28800,95910000000000.0,10,365.8,1024.0,2022.6,1358.5,,0.77653,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e6/surface_code,working day,28800,95910000000000.0,100,219.48,1024.0,1654.8,1111.5,,0.7826,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e6/surface_code,working day,28800,95910000000000.0,1000,219.48,1024.0,1287.1,864.5,,0.76813,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e6/surface_code,working day,28800,95910000000000.0,10000,219.48,1024.0,1287.1,864.5,,0.77427,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e6/surface_code,working day,28800,95910000000000.0,1000000,105.09,1024.0,919.34,617.5,,0.75,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e6/surface_code,working day,28800,95910000000000.0,1000000000000000,73.16,1024.0,551.61,370.5,,0.75,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e6/surface_code,week,604800,2014100000000000.0,1,365.8,1024.0,1288.4,865.44,,0.76935,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e6/surface_code,week,604800,2014100000000000.0,10,365.8,1024.0,944.85,634.66,,0.77653,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e6/surface_code,week,604800,2014100000000000.0,100,219.48,1024.0,773.06,519.26,,0.7826,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e6/surface_code,week,604800,2014100000000000.0,1000,219.48,1024.0,668.12,407.62,,0.76813,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e6/surface_code,week,604800,2014100000000000.0,10000,219.48,1024.0,601.27,403.87,,0.77427,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e6/surface_code,week,604800,2014100000000000.0,1000000,105.09,1024.0,429.48,288.48,,0.75,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e6/surface_code,week,604800,2014100000000000.0,1000000000000000,73.16,1024.0,257.69,173.09,,0.75,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e6/surface_code,month,2592000,8631900000000000.0,1,365.8,1024.0,949.63,608.0,,0.76935,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e6/surface_code,month,2592000,8631900000000000.0,10,365.8,1024.0,710.22,447.48,,0.77653,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e6/surface_code,month,2592000,8631900000000000.0,100,219.48,1024.0,537.27,360.87,,0.7826,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e6/surface_code,month,2592000,8631900000000000.0,1000,219.48,1024.0,537.27,360.87,,0.76813,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e6/surface_code,month,2592000,8631900000000000.0,10000,219.48,1024.0,417.88,280.67,,0.77427,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e6/surface_code,month,2592000,8631900000000000.0,1000000,105.09,1024.0,298.48,200.48,,0.75,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e6/surface_code,month,2592000,8631900000000000.0,1000000000000000,73.16,1024.0,179.09,120.29,,0.75,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e6/floquet_code,working day,28800,95910000000000.0,1,54.87,1024.0,303.38,203.77,,0.76205,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e6/floquet_code,working day,28800,95910000000000.0,10,32.922,1024.0,248.22,166.72,,0.76448,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e6/floquet_code,working day,28800,95910000000000.0,100,32.922,1024.0,193.06,129.67,,0.76813,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e6/floquet_code,working day,28800,95910000000000.0,1000,32.922,1024.0,193.06,129.67,,0.77427,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e6/floquet_code,working day,28800,95910000000000.0,10000,32.922,1024.0,137.9,92.625,,0.77427,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e6/floquet_code,working day,28800,95910000000000.0,1000000,10.974,1024.0,137.9,92.625,,0.75,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e6/floquet_code,working day,28800,95910000000000.0,1000000000000000,10.974,1024.0,82.741,55.575,,0.75,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e6/floquet_code,week,604800,2014100000000000.0,1,54.87,1024.0,167.5,112.51,,0.76205,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e6/floquet_code,week,604800,2014100000000000.0,10,32.922,1024.0,115.96,77.89,,0.76448,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e6/floquet_code,week,604800,2014100000000000.0,100,32.922,1024.0,115.96,77.89,,0.76813,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e6/floquet_code,week,604800,2014100000000000.0,1000,32.922,1024.0,90.19,60.581,,0.77427,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e6/floquet_code,week,604800,2014100000000000.0,10000,32.922,1024.0,87.32,57.416,,0.77427,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e6/floquet_code,week,604800,2014100000000000.0,1000000,10.974,1024.0,64.421,43.272,,0.75,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e6/floquet_code,week,604800,2014100000000000.0,1000000000000000,10.974,1024.0,38.653,25.963,,0.75,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e6/floquet_code,month,2592000,8631900000000000.0,1,54.87,1024.0,116.41,78.188,,0.76205,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e6/floquet_code,month,2592000,8631900000000000.0,10,32.922,1024.0,88.549,55.078,,0.76448,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e6/floquet_code,month,2592000,8631900000000000.0,100,32.922,1024.0,80.591,54.13,,0.76813,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e6/floquet_code,month,2592000,8631900000000000.0,1000,32.922,1024.0,62.682,42.101,,0.77427,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e6/floquet_code,month,2592000,8631900000000000.0,10000,32.922,1024.0,62.682,42.101,,0.77427,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e6/floquet_code,month,2592000,8631900000000000.0,1000000,10.974,1024.0,44.773,30.072,,0.75,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",block search,qubit_maj_ns_e6/floquet_code,month,2592000,8631900000000000.0,1000000000000000,10.974,1024.0,26.864,18.043,,0.75,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_us_e3/surface_code,working day,28800,95910000000000.0,1,1685.8,95910000000000.0,1685.8,1277.8,,0.53673,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_us_e3/surface_code,working day,28800,95910000000000.0,10,811.7,95910000000000.0,811.7,615.22,,0.53154,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_us_e3/surface_code,working day,28800,95910000000000.0,100,561.95,95910000000000.0,561.95,425.92,,0.53569,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_us_e3/surface_code,working day,28800,95910000000000.0,1000,437.07,95910000000000.0,437.07,331.27,,0.52121,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_us_e3/surface_code,working day,28800,95910000000000.0,10000,312.19,95910000000000.0,312.19,236.62,,0.54548,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_us_e3/surface_code,working day,28800,95910000000000.0,1000000,187.32,95910000000000.0,187.32,141.97,,0.55806,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_us_e3/surface_code,working day,28800,95910000000000.0,1000000000000000,62.439,95910000000000.0,62.439,47.325,,0.52121,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_us_e3/surface_code,week,604800,2014100000000000.0,1,421.85,2014100000000000.0,421.85,320.0,,0.53673,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_us_e3/surface_code,week,604800,2014100000000000.0,10,218.2,2014100000000000.0,218.2,165.52,,0.53154,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_us_e3/surface_code,week,604800,2014100000000000.0,100,130.92,2014100000000000.0,130.92,99.309,,0.53569,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_us_e3/surface_code,week,604800,2014100000000000.0,1000,101.82,2014100000000000.0,101.82,77.241,,0.52121,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_us_e3/surface_code,week,604800,2014100000000000.0,10000,72.732,2014100000000000.0,72.732,55.172,,0.54548,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_us_e3/surface_code,week,604800,2014100000000000.0,1000000,72.732,2014100000000000.0,72.732,55.172,,0.55806,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_us_e3/surface_code,week,604800,2014100000000000.0,1000000000000000,14.546,2014100000000000.0,14.546,11.034,,0.52121,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_us_e3/surface_code,month,2592000,8631900000000000.0,1,209.94,8631900000000000.0,209.94,159.3,,0.53673,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_us_e3/surface_code,month,2592000,8631900000000000.0,10,108.59,8631900000000000.0,108.59,82.398,,0.53154,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_us_e3/surface_code,month,2592000,8631900000000000.0,100,65.154,8631900000000000.0,65.154,49.439,,0.53569,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_us_e3/surface_code,month,2592000,8631900000000000.0,1000,50.676,8631900000000000.0,50.676,38.452,,0.52121,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_us_e3/surface_code,month,2592000,8631900000000000.0,10000,36.197,8631900000000000.0,36.197,27.466,,0.54548,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_us_e3/surface_code,month,2592000,8631900000000000.0,1000000,36.197,8631900000000000.0,36.197,27.466,,0.55806,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_us_e3/surface_code,month,2592000,8631900000000000.0,1000000000000000,7.2394,8631900000000000.0,7.2394,5.4932,,0.52121,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_us_e4/surface_code,working day,28800,95910000000000.0,1,811.7,95910000000000.0,811.7,615.22,,0.53154,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_us_e4/surface_code,working day,28800,95910000000000.0,10,561.95,95910000000000.0,561.95,425.92,,0.53569,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_us_e4/surface_code,working day,28800,95910000000000.0,100,437.07,95910000000000.0,437.07,331.27,,0.52121,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_us_e4/surface_code,working day,28800,95910000000000.0,1000,312.19,95910000000000.0,312.19,236.62,,0.54548,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_us_e4/surface_code,working day,28800,95910000000000.0,10000,312.19,95910000000000.0,312.19,236.62,,0.52121,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_us_e4/surface_code,working day,28800,95910000000000.0,1000000,187.32,95910000000000.0,187.32,141.97,,0.52121,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_us_e4/surface_code,working day,28800,95910000000000.0,1000000000000000,62.439,95910000000000.0,62.439,47.325,,0.52121,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_us_e4/surface_code,week,604800,2014100000000000.0,1,218.2,2014100000000000.0,218.2,165.52,,0.53154,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_us_e4/surface_code,week,604800,2014100000000000.0,10,130.92,2014100000000000.0,130.92,99.309,,0.53569,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_us_e4/surface_code,week,604800,2014100000000000.0,100,101.82,2014100000000000.0,101.82,77.241,,0.52121,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_us_e4/surface_code,week,604800,2014100000000000.0,1000,72.732,2014100000000000.0,72.732,55.172,,0.54548,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_us_e4/surface_code,week,604800,2014100000000000.0,10000,72.732,2014100000000000.0,72.732,55.172,,0.52121,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_us_e4/surface_code,week,604800,2014100000000000.0,1000000,43.639,2014100000000000.0,43.639,33.103,,0.52121,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_us_e4/surface_code,week,604800,2014100000000000.0,1000000000000000,14.546,2014100000000000.0,14.546,11.034,,0.52121,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_us_e4/surface_code,month,2592000,8631900000000000.0,1,108.59,8631900000000000.0,108.59,82.398,,0.53154,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_us_e4/surface_code,month,2592000,8631900000000000.0,10,65.154,8631900000000000.0,65.154,49.439,,0.53569,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_us_e4/surface_code,month,2592000,8631900000000000.0,100,50.676,8631900000000000.0,50.676,38.452,,0.52121,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_us_e4/surface_code,month,2592000,8631900000000000.0,1000,36.197,8631900000000000.0,36.197,27.466,,0.54548,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_us_e4/surface_code,month,2592000,8631900000000000.0,10000,36.197,8631900000000000.0,36.197,27.466,,0.52121,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_us_e4/surface_code,month,2592000,8631900000000000.0,1000000,21.718,8631900000000000.0,21.718,16.48,,0.52121,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_us_e4/surface_code,month,2592000,8631900000000000.0,1000000000000000,7.2394,8631900000000000.0,7.2394,5.4932,,0.52121,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_ns_e3/surface_code,working day,28800,95910000000000.0,1,1.1239,95910000000000.0,1.1239,0.85184,10,0.53673,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_ns_e3/surface_code,working day,28800,95910000000000.0,10,0.54113,95910000000000.0,0.54113,0.41015,10,0.53154,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_ns_e3/surface_code,working day,28800,95910000000000.0,100,0.37463,95910000000000.0,0.37463,0.28395,10,0.53569,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_ns_e3/surface_code,working day,28800,95910000000000.0,1000,0.29138,95910000000000.0,0.29138,0.22085,10,0.52121,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_ns_e3/surface_code,working day,28800,95910000000000.0,10000,0.20813,95910000000000.0,0.20813,0.15775,10,0.54548,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_ns_e3/surface_code,working day,28800,95910000000000.0,1000000,0.12488,95910000000000.0,0.12488,0.094649,10,0.55806,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_ns_e3/surface_code,working day,28800,95910000000000.0,1000000000000000,0.041626,95910000000000.0,0.041626,0.03155,10,0.52121,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_ns_e3/surface_code,week,604800,2014100000000000.0,1,0.28123,2014100000000000.0,0.28123,0.21333,1,0.53673,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_ns_e3/surface_code,week,604800,2014100000000000.0,10,0.14546,2014100000000000.0,0.14546,0.11034,1,0.53154,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_ns_e3/surface_code,week,604800,2014100000000000.0,100,0.087278,2014100000000000.0,0.087278,0.066206,1,0.53569,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_ns_e3/surface_code,week,604800,2014100000000000.0,1000,0.067883,2014100000000000.0,0.067883,0.051494,1,0.52121,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_ns_e3/surface_code,week,604800,2014100000000000.0,10000,0.048488,2014100000000000.0,0.048488,0.036781,1,0.54548,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_ns_e3/surface_code,week,604800,2014100000000000.0,1000000,0.048488,2014100000000000.0,0.048488,0.036781,1,0.55806,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_ns_e3/surface_code,week,604800,2014100000000000.0,1000000000000000,0.0096976,2014100000000000.0,0.0096976,0.0073562,1,0.52121,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_ns_e3/surface_code,month,2592000,8631900000000000.0,1,0.13996,8631900000000000.0,0.13996,0.1062,1,0.53673,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_ns_e3/surface_code,month,2592000,8631900000000000.0,10,0.072394,8631900000000000.0,0.072394,0.054932,1,0.53154,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_ns_e3/surface_code,month,2592000,8631900000000000.0,100,0.043436,8631900000000000.0,0.043436,0.032959,1,0.53569,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_ns_e3/surface_code,month,2592000,8631900000000000.0,1000,0.033784,8631900000000000.0,0.033784,0.025635,1,0.52121,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_ns_e3/surface_code,month,2592000,8631900000000000.0,10000,0.024131,8631900000000000.0,0.024131,0.018311,1,0.54548,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_ns_e3/surface_code,month,2592000,8631900000000000.0,1000000,0.024131,8631900000000000.0,0.024131,0.018311,1,0.55806,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_ns_e3/surface_code,month,2592000,8631900000000000.0,1000000000000000,0.0048262,8631900000000000.0,0.0048262,0.0036621,1,0.52121,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_ns_e4/surface_code,working day,28800,95910000000000.0,1,0.54113,95910000000000.0,0.54113,0.41015,1,0.53154,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_ns_e4/surface_code,working day,28800,95910000000000.0,10,0.37463,95910000000000.0,0.37463,0.28395,1,0.53569,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_ns_e4/surface_code,working day,28800,95910000000000.0,100,0.29138,95910000000000.0,0.29138,0.22085,1,0.52121,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_ns_e4/surface_code,working day,28800,95910000000000.0,1000,0.20813,95910000000000.0,0.20813,0.15775,1,0.54548,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_ns_e4/surface_code,working day,28800,95910000000000.0,10000,0.20813,95910000000000.0,0.20813,0.15775,1,0.52121,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_ns_e4/surface_code,working day,28800,95910000000000.0,1000000,0.12488,95910000000000.0,0.12488,0.094649,1,0.52121,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_ns_e4/surface_code,working day,28800,95910000000000.0,1000000000000000,0.041626,95910000000000.0,0.041626,0.03155,1,0.52121,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_ns_e4/surface_code,week,604800,2014100000000000.0,1,0.14546,2014100000000000.0,0.14546,0.11034,1,0.53154,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_ns_e4/surface_code,week,604800,2014100000000000.0,10,0.087278,2014100000000000.0,0.087278,0.066206,1,0.53569,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_ns_e4/surface_code,week,604800,2014100000000000.0,100,0.067883,2014100000000000.0,0.067883,0.051494,1,0.52121,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_ns_e4/surface_code,week,604800,2014100000000000.0,1000,0.048488,2014100000000000.0,0.048488,0.036781,1,0.54548,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_ns_e4/surface_code,week,604800,2014100000000000.0,10000,0.048488,2014100000000000.0,0.048488,0.036781,1,0.52121,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_ns_e4/surface_code,week,604800,2014100000000000.0,1000000,0.029093,2014100000000000.0,0.029093,0.022069,1,0.52121,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_ns_e4/surface_code,week,604800,2014100000000000.0,1000000000000000,0.0096976,2014100000000000.0,0.0096976,0.0073562,1,0.52121,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_ns_e4/surface_code,month,2592000,8631900000000000.0,1,0.072394,8631900000000000.0,0.072394,0.054932,1,0.53154,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_ns_e4/surface_code,month,2592000,8631900000000000.0,10,0.043436,8631900000000000.0,0.043436,0.032959,1,0.53569,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_ns_e4/surface_code,month,2592000,8631900000000000.0,100,0.033784,8631900000000000.0,0.033784,0.025635,1,0.52121,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_ns_e4/surface_code,month,2592000,8631900000000000.0,1000,0.024131,8631900000000000.0,0.024131,0.018311,1,0.54548,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_ns_e4/surface_code,month,2592000,8631900000000000.0,10000,0.024131,8631900000000000.0,0.024131,0.018311,1,0.52121,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_ns_e4/surface_code,month,2592000,8631900000000000.0,1000000,0.014479,8631900000000000.0,0.014479,0.010986,1,0.52121,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_gate_ns_e4/surface_code,month,2592000,8631900000000000.0,1000000000000000,0.0048262,8631900000000000.0,0.0048262,0.0036621,1,0.52121,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e4/surface_code,working day,28800,95910000000000.0,1,4.877,95910000000000.0,4.877,3.6282,1000000,0.53278,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e4/surface_code,working day,28800,95910000000000.0,10,2.7057,95910000000000.0,2.7057,2.0507,1000000,0.54359,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e4/surface_code,working day,28800,95910000000000.0,100,1.8732,95910000000000.0,1.8732,1.4197,1000000,0.53569,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e4/surface_code,working day,28800,95910000000000.0,1000,1.4569,95910000000000.0,1.4569,1.1042,1000000,0.52121,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e4/surface_code,working day,28800,95910000000000.0,10000,1.0406,95910000000000.0,1.0406,0.78874,1000000,0.54548,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e4/surface_code,working day,28800,95910000000000.0,1000000,0.62439,95910000000000.0,0.62439,0.47325,1000000,0.55806,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e4/surface_code,working day,28800,95910000000000.0,1000000000000000,0.20813,95910000000000.0,0.20813,0.15775,1000000,0.60046,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e4/surface_code,week,604800,2014100000000000.0,1,1.2122,2014100000000000.0,1.2122,0.91953,10,0.53278,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e4/surface_code,week,604800,2014100000000000.0,10,0.63034,2014100000000000.0,0.63034,0.47816,10,0.54359,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e4/surface_code,week,604800,2014100000000000.0,100,0.43639,2014100000000000.0,0.43639,0.33103,10,0.53569,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e4/surface_code,week,604800,2014100000000000.0,1000,0.33942,2014100000000000.0,0.33942,0.25747,10,0.52121,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e4/surface_code,week,604800,2014100000000000.0,10000,0.24244,2014100000000000.0,0.24244,0.18391,10,0.54548,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e4/surface_code,week,604800,2014100000000000.0,1000000,0.24244,2014100000000000.0,0.24244,0.18391,10,0.55806,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e4/surface_code,week,604800,2014100000000000.0,1000000000000000,0.048488,2014100000000000.0,0.048488,0.036781,10,0.60046,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e4/surface_code,month,2592000,8631900000000000.0,1,0.62547,8631900000000000.0,0.62547,0.46083,1,0.53278,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e4/surface_code,month,2592000,8631900000000000.0,10,0.3355,8631900000000000.0,0.3355,0.241,1,0.54359,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e4/surface_code,month,2592000,8631900000000000.0,100,0.21718,8631900000000000.0,0.21718,0.1648,1,0.53569,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e4/surface_code,month,2592000,8631900000000000.0,1000,0.16892,8631900000000000.0,0.16892,0.12817,1,0.52121,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e4/surface_code,month,2592000,8631900000000000.0,10000,0.12066,8631900000000000.0,0.12066,0.091553,1,0.54548,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e4/surface_code,month,2592000,8631900000000000.0,1000000,0.12066,8631900000000000.0,0.12066,0.091553,1,0.55806,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e4/surface_code,month,2592000,8631900000000000.0,1000000000000000,0.024131,8631900000000000.0,0.024131,0.018311,1,0.60046,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e4/floquet_code,working day,28800,95910000000000.0,1,0.41903,95910000000000.0,0.41903,0.30761,1,0.54056,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e4/floquet_code,working day,28800,95910000000000.0,10,0.28097,95910000000000.0,0.28097,0.21296,1,0.53569,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e4/floquet_code,working day,28800,95910000000000.0,100,0.21854,95910000000000.0,0.21854,0.16564,1,0.53934,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e4/floquet_code,working day,28800,95910000000000.0,1000,0.1561,95910000000000.0,0.1561,0.11831,1,0.54548,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e4/floquet_code,working day,28800,95910000000000.0,10000,0.1561,95910000000000.0,0.1561,0.11831,1,0.52121,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e4/floquet_code,working day,28800,95910000000000.0,1000000,0.093658,95910000000000.0,0.093658,0.070987,1,0.55806,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e4/floquet_code,working day,28800,95910000000000.0,1000000000000000,0.031219,95910000000000.0,0.031219,0.023662,1,0.52121,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e4/floquet_code,week,604800,2014100000000000.0,1,0.1091,2014100000000000.0,0.1091,0.082758,1,0.54056,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e4/floquet_code,week,604800,2014100000000000.0,10,0.065459,2014100000000000.0,0.065459,0.049655,1,0.53569,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e4/floquet_code,week,604800,2014100000000000.0,100,0.050912,2014100000000000.0,0.050912,0.03862,1,0.53934,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e4/floquet_code,week,604800,2014100000000000.0,1000,0.036366,2014100000000000.0,0.036366,0.027586,1,0.54548,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e4/floquet_code,week,604800,2014100000000000.0,10000,0.036366,2014100000000000.0,0.036366,0.027586,1,0.52121,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e4/floquet_code,week,604800,2014100000000000.0,1000000,0.02182,2014100000000000.0,0.02182,0.016552,1,0.55806,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e4/floquet_code,week,604800,2014100000000000.0,1000000000000000,0.0072732,2014100000000000.0,0.0072732,0.0055172,1,0.52121,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e4/floquet_code,month,2592000,8631900000000000.0,1,0.054295,8631900000000000.0,0.054295,0.041199,1,0.54056,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e4/floquet_code,month,2592000,8631900000000000.0,10,0.035794,8631900000000000.0,0.035794,0.025152,1,0.53569,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e4/floquet_code,month,2592000,8631900000000000.0,100,0.025338,8631900000000000.0,0.025338,0.019226,1,0.53934,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e4/floquet_code,month,2592000,8631900000000000.0,1000,0.021194,8631900000000000.0,0.021194,0.014139,1,0.54548,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e4/floquet_code,month,2592000,8631900000000000.0,10000,0.018098,8631900000000000.0,0.018098,0.013733,1,0.52121,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e4/floquet_code,month,2592000,8631900000000000.0,1000000,0.010859,8631900000000000.0,0.010859,0.0082398,1,0.55806,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e4/floquet_code,month,2592000,8631900000000000.0,1000000000000000,0.0036197,8631900000000000.0,0.0036197,0.0027466,1,0.52121,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e6/surface_code,working day,28800,95910000000000.0,1,1.8732,95910000000000.0,1.8732,1.4197,10000,0.53569,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e6/surface_code,working day,28800,95910000000000.0,10,1.4569,95910000000000.0,1.4569,1.1042,10000,0.52121,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e6/surface_code,working day,28800,95910000000000.0,100,1.0406,95910000000000.0,1.0406,0.78874,10000,0.54548,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e6/surface_code,working day,28800,95910000000000.0,1000,1.0406,95910000000000.0,1.0406,0.78874,10000,0.52121,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e6/surface_code,working day,28800,95910000000000.0,10000,0.62439,95910000000000.0,0.62439,0.47325,10000,0.55806,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e6/surface_code,working day,28800,95910000000000.0,1000000,0.62439,95910000000000.0,0.62439,0.47325,10000,0.52121,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e6/surface_code,working day,28800,95910000000000.0,1000000000000000,0.20813,95910000000000.0,0.20813,0.15775,10000,0.52121,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e6/surface_code,week,604800,2014100000000000.0,1,0.43639,2014100000000000.0,0.43639,0.33103,1,0.53569,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e6/surface_code,week,604800,2014100000000000.0,10,0.33942,2014100000000000.0,0.33942,0.25747,1,0.52121,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e6/surface_code,week,604800,2014100000000000.0,100,0.24244,2014100000000000.0,0.24244,0.18391,1,0.54548,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e6/surface_code,week,604800,2014100000000000.0,1000,0.24244,2014100000000000.0,0.24244,0.18391,1,0.52121,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e6/surface_code,week,604800,2014100000000000.0,10000,0.24244,2014100000000000.0,0.24244,0.18391,1,0.55806,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e6/surface_code,week,604800,2014100000000000.0,1000000,0.14546,2014100000000000.0,0.14546,0.11034,1,0.52121,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e6/surface_code,week,604800,2014100000000000.0,1000000000000000,0.048488,2014100000000000.0,0.048488,0.036781,1,0.52121,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e6/surface_code,month,2592000,8631900000000000.0,1,0.21718,8631900000000000.0,0.21718,0.1648,1,0.53569,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e6/surface_code,month,2592000,8631900000000000.0,10,0.16892,8631900000000000.0,0.16892,0.12817,1,0.52121,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e6/surface_code,month,2592000,8631900000000000.0,100,0.12066,8631900000000000.0,0.12066,0.091553,1,0.54548,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e6/surface_code,month,2592000,8631900000000000.0,1000,0.12066,8631900000000000.0,0.12066,0.091553,1,0.52121,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e6/surface_code,month,2592000,8631900000000000.0,10000,0.12066,8631900000000000.0,0.12066,0.091553,1,0.55806,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e6/surface_code,month,2592000,8631900000000000.0,1000000,0.072394,8631900000000000.0,0.072394,0.054932,1,0.52121,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e6/surface_code,month,2592000,8631900000000000.0,1000000000000000,0.024131,8631900000000000.0,0.024131,0.018311,1,0.52121,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e6/floquet_code,working day,28800,95910000000000.0,1,0.21854,95910000000000.0,0.21854,0.16564,1,0.53934,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e6/floquet_code,working day,28800,95910000000000.0,10,0.1561,95910000000000.0,0.1561,0.11831,1,0.54548,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e6/floquet_code,working day,28800,95910000000000.0,100,0.1561,95910000000000.0,0.1561,0.11831,1,0.52121,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e6/floquet_code,working day,28800,95910000000000.0,1000,0.10498,95910000000000.0,0.10498,0.070987,1,0.55806,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e6/floquet_code,working day,28800,95910000000000.0,10000,0.093658,95910000000000.0,0.093658,0.070987,1,0.55806,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e6/floquet_code,working day,28800,95910000000000.0,1000000,0.093658,95910000000000.0,0.093658,0.070987,1,0.52121,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e6/floquet_code,working day,28800,95910000000000.0,1000000000000000,0.031219,95910000000000.0,0.031219,0.023662,1,0.52121,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e6/floquet_code,week,604800,2014100000000000.0,1,0.050912,2014100000000000.0,0.050912,0.03862,1,0.53934,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e6/floquet_code,week,604800,2014100000000000.0,10,0.036366,2014100000000000.0,0.036366,0.027586,1,0.54548,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e6/floquet_code,week,604800,2014100000000000.0,100,0.036366,2014100000000000.0,0.036366,0.027586,1,0.52121,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e6/floquet_code,week,604800,2014100000000000.0,1000,0.036366,2014100000000000.0,0.036366,0.027586,1,0.55806,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e6/floquet_code,week,604800,2014100000000000.0,10000,0.02182,2014100000000000.0,0.02182,0.016552,1,0.55806,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e6/floquet_code,week,604800,2014100000000000.0,1000000,0.02182,2014100000000000.0,0.02182,0.016552,1,0.52121,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e6/floquet_code,week,604800,2014100000000000.0,1000000000000000,0.0072732,2014100000000000.0,0.0072732,0.0055172,1,0.52121,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e6/floquet_code,month,2592000,8631900000000000.0,1,0.025338,8631900000000000.0,0.025338,0.019226,1,0.53934,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e6/floquet_code,month,2592000,8631900000000000.0,10,0.021194,8631900000000000.0,0.021194,0.014139,1,0.54548,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e6/floquet_code,month,2592000,8631900000000000.0,100,0.018098,8631900000000000.0,0.018098,0.013733,1,0.52121,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e6/floquet_code,month,2592000,8631900000000000.0,1000,0.018098,8631900000000000.0,0.018098,0.013733,1,0.55806,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e6/floquet_code,month,2592000,8631900000000000.0,10000,0.010859,8631900000000000.0,0.010859,0.0082398,1,0.55806,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e6/floquet_code,month,2592000,8631900000000000.0,1000000,0.010859,8631900000000000.0,0.010859,0.0082398,1,0.52121,1.35.0,qdk.estimator.LogicalCounts.estimate
+"WHERE, 1 match, number known",free,qubit_maj_ns_e6/floquet_code,month,2592000,8631900000000000.0,1000000000000000,0.0036197,8631900000000000.0,0.0036197,0.0027466,1,0.52121,1.35.0,qdk.estimator.LogicalCounts.estimate
