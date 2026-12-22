@@ -16,6 +16,7 @@ from __future__ import annotations
 import math
 from collections.abc import Callable
 from dataclasses import dataclass
+from functools import cache
 
 from scipy.stats import beta
 
@@ -50,6 +51,7 @@ def scaled_angle(share: float) -> float:
     return math.acos(1 - 2 * share)
 
 
+@cache  # slow, and every run at one precision asks for the same answer
 def largest_angle_error(shots: int, alpha: float) -> float:
     """The worst half-width of the scaled angle that ``shots`` shots can leave (L_max)."""
     intervals = (binomial_interval(good, shots, alpha) for good in range(shots + 1))

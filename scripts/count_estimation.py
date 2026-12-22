@@ -26,6 +26,7 @@ from reality_checks.data_warehouse.count import (
     QuantumCount,
     SampledCount,
     estimate_count,
+    expected_sample_size,
     filter_calls,
     sample_count,
     sample_size,
@@ -103,6 +104,9 @@ def measure() -> list[dict[str, Any]]:
                         sum(q.oracle_calls for q in quantum) / QUANTUM_RUNS, 1
                     ),
                     "mean_shots": round(sum(q.shots for q in quantum) / QUANTUM_RUNS, 1),
+                    "mean_total_checks": round(
+                        sum(q.oracle_calls + q.shots for q in quantum) / QUANTUM_RUNS, 1
+                    ),
                     "largest_grover_steps": max(q.largest_power for q in quantum),
                     "qdk_version": version("qdk"),
                     "simulator": "qdk.Context sparse state",
@@ -135,21 +139,12 @@ def measure_work(precision: float) -> Work:
     results = [
         estimate_amplitude(partial(rotation, angle), precision, ALPHA) for _ in range(ESTIMATE_RUNS)
     ]
-    steps = sum(filter_calls(result) - result.shots for result in results)
+    steps = sum(filter_calls(result) for result in results)
     return Work(
         grover_steps=math.ceil(steps / ESTIMATE_RUNS),
         shots=math.ceil(sum(result.shots for result in results) / ESTIMATE_RUNS),
         longest_shot_steps=max(result.largest_power for result in results),
     )
-
-
-def shots_cost(step: LogicalCost, readout: LogicalCost, steps: int, shots: int) -> LogicalCost:
-    """The work of ``shots`` shots that use ``steps`` Grover steps between them.
-
-    A Grover step calls the filter oracle once. Each shot calls it once more to read out the
-    answer. Preparing and measuring the row numbers is left out, as in the MIN estimates.
-    """
-    return step.repeated(steps).then(readout.repeated(shots))
 
 
 def logical_depth(cost: LogicalCost) -> int:
@@ -190,21 +185,16 @@ def cost() -> list[dict[str, Any]]:
     sample_rows = {precision: sample_size(precision, ALPHA) for precision in ESTIMATE_PRECISIONS}
     records = []
     for loading in ("costed", "free"):
-        parts = {
-            2**bits: tuple(
-                filter_cost(context, bits, loading == "free", whole_step)
-                for whole_step in (True, False)
-            )
+        step = {
+            2**bits: filter_cost(context, bits, loading == "free", whole_step=True)
             for bits in ESTIMATE_BITS
         }
         for precision, amount in work.items():
-            longest = {
-                rows: shots_cost(step, readout, amount.longest_shot_steps, 1)
-                for rows, (step, readout) in parts.items()
-            }
+            # Each Grover step calls the filter once. Preparing and measuring the row numbers and
+            # the ordinary check of each measured row are left out, as in the MIN estimates.
+            longest = {rows: one.repeated(amount.longest_shot_steps) for rows, one in step.items()}
             for sized in sweep(longest):
-                step, readout = parts[sized.rows]
-                run = shots_cost(step, readout, amount.grover_steps, amount.shots)
+                run = step[sized.rows].repeated(amount.grover_steps)
                 row = asdict(whole_run(sized, longest[sized.rows], run))
                 records.append(
                     {
@@ -212,10 +202,14 @@ def cost() -> list[dict[str, Any]]:
                         "value_bits": VALUE_BITS,
                         "target_precision": precision,
                         "matching_share": ESTIMATE_SHARE,
-                        "oracle_calls": amount.grover_steps + amount.shots,
+                        "oracle_calls": amount.grover_steps,
                         "shots": amount.shots,
+                        "total_checks": amount.grover_steps + amount.shots,
                         "longest_shot_grover_steps": amount.longest_shot_steps,
                         "random_sample_rows": sample_rows[precision],
+                        "random_sample_rows_at_this_share": expected_sample_size(
+                            precision, ESTIMATE_SHARE, ALPHA
+                        ),
                         "error_budget_per_shot": row.pop("error_budget"),
                         **row,
                     }

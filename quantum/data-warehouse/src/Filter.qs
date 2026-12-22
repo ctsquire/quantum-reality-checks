@@ -54,8 +54,8 @@ namespace RealityChecks.DataWarehouse {
     }
 
     /// `SELECT COUNT(*)` with the same filter: run `power` Grover steps `shots` times and return how
-    /// often the measured row matched. The filter reads the table once per step and once more to
-    /// check the row, so a shot makes `power` + 1 oracle calls.
+    /// often the measured row matched. Each measured row is an ordinary number, so it is checked with
+    /// one ordinary look at the table. A shot therefore makes `power` oracle calls and no more.
     operation CountMatches(
         table : Int[],
         valueBits : Int,
@@ -64,10 +64,16 @@ namespace RealityChecks.DataWarehouse {
         power : Int,
         shots : Int
     ) : Int {
-        Fact(Length(table) >= 2, "A count needs at least two rows.");
-        let addressBits = BitSizeI(Length(table) - 1);
-        let mark = MarkMatchingRows(LoadTable(table, _, _), valueBits, bound, below, _, _);
-        return CountGood(PrepareUniformSuperposition, mark, addressBits, power, shots);
+        mutable good = 0;
+        for _ in 1..shots {
+            let row = SearchOnce(table, valueBits, bound, below, power);
+            // Spare addresses read zero in the oracle, so they must here too.
+            let value = row < Length(table) ? table[row] | 0;
+            if below ? value < bound | value > bound {
+                set good += 1;
+            }
+        }
+        return good;
     }
 
     /// Resource estimation only: one oracle call, or one whole Grover step around it.

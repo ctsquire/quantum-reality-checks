@@ -16,11 +16,16 @@ from scipy.stats import binom
 
 from reality_checks.data_warehouse.count import (
     estimate_count,
+    expected_sample_size,
     filter_calls,
     sample_count,
     sample_size,
 )
-from reality_checks.shared.amplitude_estimation import binomial_interval, estimate_amplitude
+from reality_checks.shared.amplitude_estimation import (
+    CountGood,
+    binomial_interval,
+    estimate_amplitude,
+)
 from reality_checks.shared.resource_estimates import LogicalCost, sweep
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
@@ -35,7 +40,6 @@ from count_estimation import (
     cost,
     logical_depth,
     measure,
-    shots_cost,
 )
 from where_search import BOUND, ROOT, filter_cost
 
@@ -92,25 +96,66 @@ def test_interval_holds_the_true_count_as_often_as_stated(
     assert_kept_promise(contained, runs)
 
 
-@pytest.mark.parametrize("stuck_at", [0, 1], ids=["fails as no", "fails as yes"])
-def test_interval_survives_one_failed_shot_in_a_thousand(stuck_at: int) -> None:
-    """Many more runs than the simulator allows, drawing results from the exact probabilities.
+def exact_shots(share: float, seed: int, failure: str = "never", rate: float = 0.0) -> CountGood:
+    """Draw shots from the exact chance of a match, thousands of times faster than simulating.
 
-    The cost estimates let each shot fail 1 time in 1,000. The worst a failure can do is always
-    give the same answer, so check both.
+    A failed shot gives a wrong answer. "up" and "down" always push the estimated share the same
+    way, which is the worst that failures can do. Whether that takes a yes or a no depends on
+    whether more matches would raise or lower the chance of a good result at that many steps.
     """
-    generator = np.random.default_rng(7)
-    share, precision, runs = 0.1, 0.001, 200
+    generator = np.random.default_rng(seed)
     angle = math.asin(math.sqrt(share))
 
-    def noisy(power: int, shots: int) -> int:
-        chance = math.sin((2 * power + 1) * angle) ** 2
-        return int(generator.binomial(shots, chance + 0.001 * (stuck_at - chance)))
+    def count_good(power: int, shots: int) -> int:
+        turns = 2 * power + 1
+        chance = math.sin(turns * angle) ** 2
+        rising = math.sin(2 * turns * angle) > 0
+        answer = {"never": chance, "no": 0, "yes": 1, "up": rising, "down": not rising}[failure]
+        return int(generator.binomial(shots, chance + rate * (answer - chance)))
 
-    results = [estimate_amplitude(noisy, precision, ALPHA) for _ in range(runs)]
-    contained = sum(result.low <= share <= result.high for result in results)
-    print(f"{contained} of {runs} intervals contain the truth")
-    assert_kept_promise(contained, runs)
+    return count_good
+
+
+def intervals_holding(share: float, precision: float, runs: int, count_good: CountGood) -> int:
+    results = [estimate_amplitude(count_good, precision, ALPHA) for _ in range(runs)]
+    return sum(result.low <= share <= result.high for result in results)
+
+
+@pytest.mark.parametrize("power", [1, 2, 3])
+def test_simulated_shots_match_the_exact_chance(context: Context, power: int) -> None:
+    """The tests below draw from sin²((2k + 1)θ), so check that the Q# circuit follows it."""
+    context.set_quantum_seed(3)
+    table, shots = [101, 5, 9, 200, 7, 1, 150, 3], 200
+    good = context.code.RealityChecks.DataWarehouse.CountMatches(
+        table, 8, BOUND, False, power, shots
+    )
+    chance = math.sin((2 * power + 1) * math.asin(math.sqrt(3 / 8))) ** 2
+    print(f"{power} steps: {good} of {shots} matched, {chance * shots:.1f} expected")
+    assert binom.ppf(0.0005, shots, chance) <= good <= binom.ppf(0.9995, shots, chance)
+
+
+@pytest.mark.parametrize(("rows", "matches"), CASES)
+@pytest.mark.parametrize("precision", PRECISIONS)
+def test_interval_keeps_its_promise_over_many_runs(
+    rows: int, matches: int, precision: float
+) -> None:
+    """The simulator allows only 8 runs per setting. Exact chances allow 2,000."""
+    addresses, runs = 2 ** (rows - 1).bit_length(), 2000
+    share, target = matches / addresses, precision * rows / addresses
+    contained = intervals_holding(share, target, runs, exact_shots(share, seed=rows))
+    print(f"{rows} rows, ±{precision:.0%}: {contained} of {runs} intervals hold the truth")
+    assert contained / runs >= 1 - ALPHA
+
+
+@pytest.mark.parametrize("failure", ["no", "yes", "up", "down"])
+@pytest.mark.parametrize("share", [0.08, 0.1, 0.12])
+def test_interval_survives_one_failed_shot_in_a_thousand(share: float, failure: str) -> None:
+    """The cost estimates let each shot fail 1 time in 1,000. Test the finest target, ±0.1%."""
+    runs = 1000
+    noisy = exact_shots(share, seed=7, failure=failure, rate=0.001)
+    contained = intervals_holding(share, 0.001, runs, noisy)
+    print(f"share {share}, failures say {failure}: {contained} of {runs} intervals hold the truth")
+    assert contained / runs >= 1 - ALPHA
 
 
 def growth(records: list[dict[str, Any]], key: str) -> float:
@@ -124,10 +169,11 @@ def test_quantum_cost_grows_more_slowly_with_precision_than_sampling(
     counts: list[dict[str, Any]], estimates: list[dict[str, Any]]
 ) -> None:
     assert {r["target_precision"] for r in estimates} == set(ESTIMATE_PRECISIONS)
-    quantum, sampled = growth(estimates, "oracle_calls"), growth(estimates, "random_sample_rows")
-    print(f"estimates: slope {quantum:.3f} for oracle calls, {sampled:.3f} for sampled rows")
-    # Theory says −1 and −2. The quantum method also pays for a full round of shots at any
-    # precision, which flattens its slope, so allow the ±0.25 that the shared tests allow.
+    quantum, sampled = growth(estimates, "total_checks"), growth(estimates, "random_sample_rows")
+    print(f"estimates: slope {quantum:.3f} for all quantum checks, {sampled:.3f} for sampled rows")
+    # Theory says −1 and −2. The quantum checks are filter runs plus one look per measured row. A
+    # full round of shots is needed at any precision, which flattens the slope, so allow the
+    # ±0.25 that the shared tests allow.
     assert quantum == pytest.approx(-1, abs=0.25)
     assert sampled == pytest.approx(-2, abs=0.05)
     for rows, _ in CASES:
@@ -135,7 +181,7 @@ def test_quantum_cost_grows_more_slowly_with_precision_than_sampling(
         assert calls == sorted(calls), "A finer answer should cost more."
 
 
-def test_oracle_calls_are_one_per_step_and_one_per_readout() -> None:
+def test_oracle_calls_are_one_per_step() -> None:
     asked: list[tuple[int, int]] = []
 
     def ideal(power: int, shots: int) -> int:
@@ -143,7 +189,7 @@ def test_oracle_calls_are_one_per_step_and_one_per_readout() -> None:
         return round(shots * math.sin((2 * power + 1) * 0.6) ** 2)
 
     result = estimate_amplitude(ideal, 0.01)
-    assert filter_calls(result) == sum(shots * (power + 1) for power, shots in asked)
+    assert filter_calls(result) == sum(shots * power for power, shots in asked)
     assert result.oracle_calls == sum(shots * (2 * power + 1) for power, shots in asked)
 
 
@@ -155,15 +201,14 @@ def test_a_whole_run_agrees_with_one_long_circuit(
     The work must be identical. The only difference allowed is stronger error correction, which
     makes each time step longer in proportion to the code distance.
     """
-    step, readout = (filter_cost(context, 12, False, whole) for whole in (True, False))
+    step = filter_cost(context, 12, False, whole_step=True)
     for precision in ESTIMATE_PRECISIONS:
         ours = [
             r
             for r in estimates
             if (r["loading"], r["rows"], r["target_precision"]) == ("costed", 4096, precision)
         ]
-        shots, steps = ours[0]["shots"], ours[0]["oracle_calls"] - ours[0]["shots"]
-        strict = sweep({4096: shots_cost(step, readout, steps, shots)})
+        strict = sweep({4096: step.repeated(ours[0]["oracle_calls"])})
         ratios = []
         for record, one_circuit in zip(ours, strict, strict=True):
             assert record["profile"] == one_circuit.profile
@@ -229,6 +274,19 @@ def test_sample_size_is_the_smallest_that_guarantees_the_precision(precision: fl
     assert widest(needed) <= 2 * precision < widest(needed - 2)
 
 
+def test_expected_sample_size_usually_reaches_the_precision() -> None:
+    """The textbook size for a known share, checked against exact binomial chances."""
+    share, precision = 0.1, 0.01
+    needed = expected_sample_size(precision, share, ALPHA)
+    assert needed == 3458  # 0.09 × (1.95996 / 0.01)², rounded up
+    low, high = (binom.cdf(needed * (share + side), needed, share) for side in (-0.01, 0.01))
+    assert high - low == pytest.approx(1 - ALPHA, abs=0.005)
+    assert needed < sample_size(precision, ALPHA)
+    for wrong in (0, 1):
+        with pytest.raises(ValueError, match="share"):
+            expected_sample_size(precision, wrong, ALPHA)
+
+
 @pytest.mark.parametrize(
     ("table", "bound"), [([], 0), ([1], 0), ([1, -1], 0), ([1, 2], -1), ([1, 2**62], 0)]
 )
@@ -244,6 +302,8 @@ def test_rejects_invalid_promises(context: Context, precision: float, alpha: flo
         estimate_count(context, [1, 2, 3, 4, 5], 2, precision, alpha=alpha)
     with pytest.raises(ValueError, match=r"precision|Alpha"):
         sample_size(precision, alpha)
+    with pytest.raises(ValueError, match=r"precision|Alpha"):
+        expected_sample_size(precision, 0.1, alpha)
 
 
 @pytest.mark.parametrize(

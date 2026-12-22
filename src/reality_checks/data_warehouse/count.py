@@ -7,12 +7,14 @@ sample of rows, given an exact interval from the same formula.
 
 from __future__ import annotations
 
+import math
 from collections.abc import Sequence
 from dataclasses import dataclass
 from functools import partial
 from random import Random
 
 from qdk import Context
+from scipy.stats import norm
 
 from reality_checks.data_warehouse.search import padded_table
 from reality_checks.shared.amplitude_estimation import (
@@ -31,7 +33,7 @@ class QuantumCount:
     high: float
     #: Times the filter oracle ran. Each one reads the whole table and then clears the read.
     oracle_calls: int
-    #: Times the circuit was run and measured.
+    #: Times the circuit was run and measured. Each measured row gets one ordinary check.
     shots: int
     #: The most Grover steps in one shot.
     largest_power: int
@@ -52,10 +54,10 @@ def filter_calls(result: AmplitudeEstimate) -> int:
 
     A shot with k Grover steps prepares the state 2k + 1 times, and that is the shared module's
     count. Here the preparation only puts the row numbers in superposition and never reads the
-    table. The read is inside the filter oracle, which runs once per step and once more to say
-    whether the measured row matches: k + 1 times. Over all shots that is (preparations + shots)/2.
+    table. The read is inside the filter oracle, which runs once per step: k times. The row that is
+    measured then gets an ordinary check. Over all shots that is (preparations - shots)/2.
     """
-    return (result.oracle_calls + result.shots) // 2
+    return (result.oracle_calls - result.shots) // 2
 
 
 def estimate_count(
@@ -114,6 +116,23 @@ def sample_size(precision: float, alpha: float = 0.05) -> int:
         middle = (too_few + enough) // 2
         too_few, enough = (too_few, middle) if narrow_enough(middle) else (middle, enough)
     return 2 * enough
+
+
+def expected_sample_size(precision: float, share: float, alpha: float = 0.05) -> int:
+    """Random rows that usually give ±``precision`` when about ``share`` of the rows match.
+
+    This is the textbook formula, and the fair rival to an *average* quantum run at that share. It
+    promises less than ``sample_size``. The share is not known in advance, but a small first sample
+    gives a good enough guess to get close to this size.
+    """
+    if not 0 < precision < 0.5:
+        raise ValueError("The precision must be between 0 and 0.5.")
+    if not 0 < share < 1:
+        raise ValueError("The share must be between 0 and 1.")
+    if not 0 < alpha < 1:
+        raise ValueError("Alpha must be between 0 and 1.")
+    z = float(norm.ppf(1 - alpha / 2))
+    return math.ceil(share * (1 - share) * (z / precision) ** 2)
 
 
 def sample_count(
