@@ -37,14 +37,15 @@ shares, and at ±5 points for every share except 50%.
 
 The method is Iterative Amplitude Estimation
 ([Grinko, Gacon, Zoufal & Woerner, 2021](https://arxiv.org/abs/1912.05559)). If the true share is
-sin²θ, a circuit with *k* Grover steps gives a good result with probability sin²((2k + 1)θ). Larger
-*k* magnifies small differences in θ. Each round picks the largest *k* that leaves only one
-possible answer, takes up to 100 shots and narrows the range using exact (Clopper–Pearson) binomial
+sin²θ, a circuit with *k* **Grover steps** (repeats that each make a matching row more likely to be
+measured) gives a good result with probability sin²((2k + 1)θ). Larger *k* magnifies small
+differences in θ. Each round picks the largest *k* that leaves only one possible answer, takes up to
+100 **shots** (runs of the circuit) and narrows the range using exact (Clopper–Pearson) binomial
 limits. One shot with *k* steps counts as 2k + 1 reads, because every step runs the state
 preparation once forwards and once backwards.
 
-On a log-log plot the cost has a slope of −0.96 against precision. The ideal is −1, and a random
-sample has −2.
+On a **log-log plot**, where each step along either side multiplies by the same amount, the cost has
+a slope of −0.96 against precision. The ideal is −1, and a random sample has −2.
 
 ### Reproduce
 
@@ -64,8 +65,9 @@ reliable *logical* qubit. The chart shows the method on a simple search for one 
 ![Time to search a table, with free and paid-for reads](results/resource-estimates.png)
 
 **This is a worked example, not a result.** The dashed line assumes an ordinary computer that
-checks one billion rows a second. The data-warehouse experiment will replace it with a measured
-speed and a full filter. [Full results](results/resource-estimates.csv)
+checks one billion rows a second. The [data-warehouse comparison](../data-warehouse/README.md) uses a
+measured speed and a full filter instead. [Full results](results/resource-estimates.csv) ·
+[GitHub Actions run that reproduced them](https://github.com/ctsquire/quantum-reality-checks/actions/runs/51156164065)
 
 The left panel charges almost nothing for reading the table. The right panel charges for the
 circuit that really reads it. A dot marks the **break-even point**, the table size from which the
@@ -83,7 +85,7 @@ The error rates in the chart cover most operations, but not **T gates**, the cos
 error correction must clean up. The QDK assumes T gates are more reliable than that on the slow
 types (1 error in 1 million) and much less reliable on the Majorana types (1 in 20, or 1 in 100 on
 the better type).
-[QDK qubit types](https://learn.microsoft.com/en-us/azure/quantum/overview-resources-estimator)
+[Qubit types in the QDK source, version 1.35.0](https://github.com/microsoft/qdk/blob/v1.35.0/source/resource_estimator/src/system/modeling/physical_qubit.rs)
 
 ### Reaching a trillion rows
 
@@ -112,7 +114,8 @@ against the number of steps times the length of each step.
 - **The right panel is not the best case for quantum.** It uses the QDK's standard table read,
   which visits rows one at a time. Other designs
   ([Low, Kliuchnikov & Schaeffer, 2018](https://arxiv.org/abs/1812.00954)) use extra qubits to read
-  with far fewer costly gates. The data-warehouse comparison should include one.
+  with far fewer costly gates. The [data-warehouse comparison](../data-warehouse/README.md) includes
+  one of these, and a search that checks whole blocks of rows at once.
 - The estimator (`qdk.estimator`) is marked as deprecated. Its replacement, `qdk.qre`, does not yet
   offer the Floquet code or these named profiles. The version is pinned and recorded in the CSV.
 
