@@ -1,0 +1,7 @@
+rows,conversions,target_precision,runs,runs_containing_truth,widest_half_range,mean_filter_runs,mean_shots,qdk_version,simulator
+8,1,0.1,8,8,0.066922,18.625,129.12,1.35.0,qdk.Context sparse state
+8,1,0.05,8,8,0.028104,100.0,200.0,1.35.0,qdk.Context sparse state
+8,1,0.03,8,8,0.019291,174.75,209.25,1.35.0,qdk.Context sparse state
+16,2,0.1,8,8,0.064469,21.0,119.5,1.35.0,qdk.Context sparse state
+16,2,0.05,8,8,0.029785,93.5,227.0,1.35.0,qdk.Context sparse state
+16,2,0.03,8,8,0.019537,188.5,215.75,1.35.0,qdk.Context sparse state

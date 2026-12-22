@@ -1,0 +1,5 @@
+method,milliseconds_fixed,nanoseconds_per_row_in_table,nanoseconds_per_sampled_row,smallest_sample_timed
+"sample, cheap",1.055,0.0,0.70555,98386
+"sample, as measured",0.36478,0.0069022,0.70555,98386
+"sample, dear",9.3171,0.23398,1588.9,10000
+exact count,0.37396,0.33855,,
