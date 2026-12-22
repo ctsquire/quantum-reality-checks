@@ -466,7 +466,7 @@ def draw(path: Path) -> None:
         marker="o",
         markerfacecolor="white",
         color=COLOURS[0],
-        label="The same on fast hardware, if rotations cost nothing extra to run side by side",
+        label="The same, if rotations run fully side by side",
     )
     for column, label, style, marker in (
         ("exact_search_ms", "Exact search in plain Python (whole job)", "--", "^"),

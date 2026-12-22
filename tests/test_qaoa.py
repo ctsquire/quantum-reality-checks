@@ -19,6 +19,7 @@ from scipy.linalg import expm
 
 from reality_checks.query_optimiser.joins import random_query
 from reality_checks.query_optimiser.qaoa import (
+    AngleSearch,
     Problem,
     best_of,
     chance_needed,
@@ -28,6 +29,7 @@ from reality_checks.query_optimiser.qaoa import (
     runs_for_certainty,
     sample,
     search_angles,
+    starting_points,
 )
 from reality_checks.query_optimiser.qubo import Cost, Qubo, bits_to_order, encode, order_to_bits
 
@@ -275,7 +277,8 @@ def test_recorded_angles_give_the_recorded_scores_and_cannot_be_nudged_lower() -
     """Different machines may settle on different angles, so the search is not repeated in full.
 
     Instead, the recorded angles must give the recorded score exactly, and a fresh search that
-    starts from them must not find a meaningfully better one close by.
+    starts from them must not find a meaningfully better one close by. With four or five tables,
+    every extra layer must also earn its place: an idle layer would mean the search got stuck.
     """
     recorded = read(ANGLES)
     expected = [
@@ -293,17 +296,60 @@ def test_recorded_angles_give_the_recorded_scores_and_cannot_be_nudged_lower() -
         assert problem.energies is not None
         assert six_digits(problem.mean_energy(angles)) == row["average_score"]
         assert six_digits(float(problem.energies.min())) == row["lowest_score"]
-        starts = STARTS[len(query.tables)] + (row["depth"] != "1")
+        starts, lowest = (
+            (STARTS[len(query.tables)] + (row["depth"] != "1")),
+            float(row["lowest_score"]),
+        )
         assert int(row["starts"]) == starts < int(row["evaluations"])
         if row["tuned_for"] == BEST_ORDER:
             continue
         key = (row["query"], row["score"], row["tuned_for"])
         score = float(row["average_score"])
-        assert score <= previous.get(key, 0) + 1e-5  # deeper is never worse, bar rounding
+        gain = 0.01 if len(query.tables) > 3 else 0
+        assert score <= previous.get(key, 0) + gain * lowest, row
         previous[key] = score
-        if len(query.tables) < 5:
-            # Each start stops after 2,000 steps, so going on from there can still gain a little.
-            assert improve(problem, angles)[0] >= score + 0.02 * float(row["lowest_score"])
+        assert improve(problem, angles)[0] >= score + 0.005 * lowest, row
+
+
+def test_a_fresh_five_layer_search_for_five_tables_is_no_better_than_the_recorded_one() -> None:
+    """The largest search of all, from two new points and the stretched four-layer angles."""
+    problem = Problem.from_qubo(encode(QUERIES["Q2"], "log"), 5)
+    four, five = (row for row in read(ANGLES) if row["query"] == "Q2" and row["depth"] in "45")
+    shallower = AngleSearch(tuple(angles_of(four)), 0, 0)
+    found = search_angles(problem, 5, 2, SEED + 1, shallower)
+    lowest = float(five["lowest_score"])
+    assert problem.mean_energy(found.angles) == pytest.approx(
+        float(five["average_score"]), abs=-0.01 * lowest
+    )
+
+
+def test_starting_points_are_ramps_whole_turns_and_the_stretched_shallower_angles() -> None:
+    shallower = AngleSearch((0.2, 0.6, -0.5, -0.3), 0, 0)
+    *points, last = starting_points(3, 6, SEED, shallower)
+    assert last == pytest.approx([0.2, 0.4, 0.6, -0.5, -0.4, -0.3])
+    assert len(points) == 6 == len(starting_points(3, 6, SEED))
+    for ramp in points[::2]:
+        gammas, betas = np.split(ramp, 2)
+        assert (gammas > 0).all()
+        assert (np.diff(gammas) > 0).all()
+        assert gammas[-1] < 1.5
+        assert (betas < 0).all()
+        assert (np.diff(betas) > 0).all()
+        assert betas[0] > -0.9
+    anywhere = np.array(points[1::2])
+    assert anywhere[:, :3].max() > 1.5  # these gammas are not limited to the ramps' range
+
+
+def test_ramps_find_what_whole_turn_starts_miss() -> None:
+    """Without the ramps, four tables and five layers end up well short with this many starts."""
+    problem = Problem.from_qubo(encode(QUERIES["Q10"], "c_out"), 4)
+    points = starting_points(5, 12, SEED)
+    ramps, anywhere = (min(improve(problem, x)[0] for x in points[i::2]) for i in (0, 1))
+    print(f"Ramps reach {ramps:.4f}, whole-turn starts {anywhere:.4f}")
+    assert problem.energies is not None
+    assert ramps < anywhere + 0.02 * problem.energies.min()
+    found = problem.mean_energy(search_angles(problem, 5, 12, SEED).angles)
+    assert found == pytest.approx(min(ramps, anywhere), abs=1e-3)
 
 
 @pytest.mark.parametrize("name", ["Q3", "Q11", "Q10", "Q21"])
@@ -371,6 +417,25 @@ def test_guessing_controls_follow_from_counting(outcomes: list[dict[str, Any]]) 
 
 def test_costs_can_be_rebuilt_exactly() -> None:
     assert as_text(cost()) == read(COSTS)
+
+
+def test_the_steps_explain_the_estimated_time() -> None:
+    """One step of a surface code is (4 two-qubit gates + 2 measurements) × the code distance."""
+    nanoseconds = {"qubit_gate_ns": 4 * 50 + 2 * 100, "qubit_gate_us": 4 * 100_000 + 2 * 100_000}
+    checked = 0
+    for row in read(COSTS):
+        one = nanoseconds.get(row["qubit_type"][:13])
+        if one is None:
+            continue
+        rounds, t_gates = int(row["rotation_depth"]), int(row["t_gates_per_rotation"])
+        counted = int(row["rotations"]) + int(row["measurements"]) + rounds * t_gates
+        fewest = rounds * (t_gates + 1) + 1
+        assert (int(row["steps"]), int(row["steps_if_parallel"])) == (counted, fewest)
+        step = one * int(row["code_distance"]) / 1e9
+        assert float(row["runtime_seconds"]) == pytest.approx(counted * step)
+        assert float(row["runtime_seconds_if_parallel"]) == pytest.approx(fewest * step, rel=1e-5)
+        checked += 1
+    assert checked == len(read(COSTS)) // 2
 
 
 def test_break_even_follows_from_the_costs_and_timings() -> None:
@@ -470,7 +535,7 @@ def note_tables() -> dict[str, list[str]]:
         tables["ten"].append(f"{start}{' | '.join(cells)} |")
         last = ways[-1]
         tables["measured"].append(
-            f"{start}{int(last['runs']):,} | {last['runs_valid_order']} | "
+            f"{start}{int(last['runs']):,} | {int(last['runs_valid_order']):,} | "
             f"{percent(last['chance_of_valid_order'])} | {last['runs_best_order']} | "
             f"{percent(last['chance_of_best_order'])} |"
         )
@@ -496,17 +561,23 @@ def note_tables() -> dict[str, list[str]]:
             for row in costs
             if (int(row["tables"]), row["depth"], row["profile"]) == (tables_joined, "1", FAST)
         )
-        needed = fast["chance_needed_to_match_exact_search"]
-        tables["time"].append(
-            f"| {tables_joined} | {work['logical_qubits']} | "
-            f"{milliseconds(float(fast['ms_per_run']))} | "
-            f"{milliseconds(float(slow['ms_per_run']))} | "
-            f"{milliseconds(float(fast['exact_search_ms']))} | "
-            f"{milliseconds(float(fast['duckdb_ms']))} | "
-            f"{fast['runs_in_exact_search_time']} | "
-            f"{needed if needed == 'impossible' else percent(needed)} | "
-            f"{waiting(float(fast['angle_search_seconds']))} |"
-        )
+        both = ("", "_if_parallel")
+        needed = [fast[f"chance_needed_to_match_exact_search{one}"] for one in both]
+        chances = [one if one == "impossible" else percent(one) for one in needed]
+        search = [waiting(float(fast[f"angle_search_seconds{one}"])) for one in both]
+        columns = [
+            str(tables_joined),
+            work["logical_qubits"],
+            milliseconds(float(fast["ms_per_run"])),
+            milliseconds(float(fast["ms_per_run_if_parallel"])),
+            milliseconds(float(slow["ms_per_run"])),
+            milliseconds(float(fast["exact_search_ms"])),
+            milliseconds(float(fast["duckdb_ms"])),
+            " / ".join(fast[f"runs_in_exact_search_time{one}"] for one in both),
+            " / ".join(chances),
+            " / ".join(search),
+        ]
+        tables["time"].append(f"| {' | '.join(columns)} |")
     return tables
 
 
@@ -552,59 +623,78 @@ def test_the_numbers_in_the_text_of_the_note_match_the_results() -> None:
         1000 * float(work["10", "1", FAST, b]["runtime_seconds"]) for b in ("0.1", "0.01", "0.001")
     ]
     big = work["18", "1", FAST, "0.01"]
+    rotations, rounds = int(big["rotations"]), int(big["rotation_depth"])
+    t_gates = big["t_gates_per_rotation"]
     first = results["Q10", "QAOA", "log", AVERAGE, "1"], results["Q2", "QAOA", "log", AVERAGE, "1"]
     for phrase in (
         f"was {exactly(q10['log'], share)} for Q10 and {exactly(q21['log'], share)} for Q21",
-        f"A random valid order scores {exactly(q10['valid'], share)}. For Q2 both were "
-        f"{exactly(q2['valid'], share)}",
+        f"A random valid order scores {exactly(q10['valid'], share)}. For Q2 the figures "
+        f"were {exactly(q2['log'], share)} and {exactly(q2['valid'], share)}",
         f"needs {q10['log'][runs]} runs for Q10 and {q2['log'][runs]} for Q2",
         f"Random valid orders need {q10['valid'][runs]} and {q2['valid'][runs]}",
-        f"came up {exactly(q11['c_out'])} of the time for Q11, but {exactly(q10['c_out'])} for Q10 "
-        f"and {exactly(q21['c_out'])} for Q21",
+        f"came up {percent(q11['c_out']['chance_of_best_order'])} of the time for Q11, "
+        f"but {exactly(q10['c_out'])} for Q10 and {exactly(q21['c_out'])} for Q21",
         f"five layers reach {exactly(q10['answer'])} for Q10 and {exactly(q21['answer'])} for Q21",
-        f"about {int(large['angle_search_runs']) // 1000} steps with one layer and "
+        f"about {int(large['angle_search_runs']) // 1000} averages with one layer and "
         f"{int(deep['angle_search_runs']) // 1000:,} with five",
         f"{int(large['angle_search_runs']):,} and {int(deep['angle_search_runs']):,} runs",
         f"At 18 tables {large['runs_in_exact_search_time']} runs fit in its "
-        f"{float(large['exact_search_ms']) / 1000:.3g} seconds",
-        f"a {exactly(large, 'chance_needed_to_match_exact_search')} chance of giving the best",
+        f"{milliseconds(float(large['exact_search_ms']))}, or "
+        f"{large['runs_in_exact_search_time_if_parallel']} on the ideal machine",
+        f"need a {exactly(large, 'chance_needed_to_match_exact_search')} chance of giving the best "
+        f"order, or {exactly(large, 'chance_needed_to_match_exact_search_if_parallel')} on the",
         f"one layer managed {percent(first[0]['chance_of_best_order'])} at four tables and "
         f"{percent(first[1]['chance_of_best_order'])} at five",
-        f"about {float(large['angle_search_seconds']) / 60:.0f} minutes at 18 tables",
-        f"about {float(deep['angle_search_seconds']) / 3600:.0f} hours",
-        f"tables in {float(quickest['ms_per_run']):.3g} ms. That allows "
-        f"{quickest['runs_in_exact_search_time']} runs, each needing a "
-        f"{exactly(quickest, 'chance_needed_to_match_exact_search')} chance",
+        f"that would take about {waiting(float(large['angle_search_seconds']))}, or "
+        f"{waiting(float(large['angle_search_seconds_if_parallel']))} on the ideal machine",
+        f"about {waiting(float(deep['angle_search_seconds']))}, or "
+        f"{waiting(float(deep['angle_search_seconds_if_parallel']))}.",
+        f"for 18 tables in {milliseconds(float(quickest['ms_per_run']))}, or "
+        f"{milliseconds(float(quickest['ms_per_run_if_parallel']))} in the ideal case",
+        f"take {waiting(float(quickest['angle_search_seconds_if_parallel']))} in the ideal case",
         f"one layer has {int(big['rotations']):,} rotations. At {big['t_gates_per_rotation']} T "
         f"gates each, that makes {int(big['t_count']):,}",
-        f"take only {big['rotation_depth']} rounds",
+        f"in {rounds} rounds",
+        f"{rotations:,} + {big['measurements']} + {rounds} × {t_gates} = "
+        f"{int(big['steps']):,} steps of {1e6 * float(big['runtime_seconds']) / int(big['steps']):.1f} microseconds",
+        f"own steps are {rotations / int(big['steps']):.0%} of the time",
+        f"each round takes {t_gates} + 1 steps",
+        f"That is {big['steps_if_parallel']} steps, or "
+        f"{1000 * float(big['runtime_seconds_if_parallel']):.2f} ms",
+        f"about {int(big['t_count']) / int(big['steps_if_parallel']):.0f} T gates in every step, "
+        f"against {int(big['t_count']) / int(big['steps']):.0f} for",
         f"from {ten[1]:.2f} ms to {ten[0]:.2f} ms, and allowing 0.1% raises it to {ten[2]:.2f} ms",
         f"{big['logical_qubits']} qubits in the program but {int(big['physical_qubits']):,}",
-        f"{exactly(q2['log'], 'chance_of_lowest_score')} at five layers",
+        f"{exactly(q2['log'], 'chance_of_lowest_score')} at five layers, against "
+        f"{exactly(q2['valid'], 'chance_of_lowest_score')} for a random valid order",
     ):
         assert phrase in note, phrase
 
     # The claims in words.
     for better, worse in ((q3["log"], q3["valid"]), (q11["log"], q11["valid"])):
         assert float(better["chance_of_best_order"]) > float(worse["chance_of_best_order"])
-    for query in (q10, q21, q2):
-        chances = [float(query[way]["chance_of_best_order"]) for way in ("valid", "log")]
-        assert chances[0] > chances[1]
-    for query in (q10, q21):
+    for query in (q10, q21):  # about the same as guessing
         guess = float(query["valid"]["chance_of_best_order"])
-        assert float(query["c_out"]["chance_of_best_order"]) < guess
-    fits = {
-        row["tables"]: int(row["runs_in_duckdb_time"])
-        for (_, depth, profile), row in timed.items()
-        if (depth, profile) == ("1", FAST)
-    }
-    assert {tables: runs for tables, runs in fits.items() if runs} == {"10": 1}
-    at_best = {
-        row["tables"]: int(row["runs_in_duckdb_time"])
-        for row in timed.values()
-        if row["profile"] == quickest["profile"] and row["depth"] == "1"
-    }
-    assert {tables: runs for tables, runs in at_best.items() if runs} == {"8": 1, "10": 4}
-    assert max(int(row["runs_in_duckdb_time"]) for row in timed.values()) == 4
+        for way in ("log", "c_out"):
+            assert 0.8 * guess < float(query[way]["chance_of_best_order"]) < 1.2 * guess
+        assert float(query["answer"]["chance_of_best_order"]) > 1.3 * guess
+    ratio = float(q2["log"]["chance_of_best_order"]) / float(q2["valid"]["chance_of_best_order"])
+    assert 0.4 < ratio < 0.6  # about half as well
+
+    def fits(profile: str, suffix: str) -> dict[str, int]:
+        return {
+            row["tables"]: int(row[f"runs_in_duckdb_time{suffix}"])
+            for (_, depth, name), row in timed.items()
+            if (depth, name) == ("1", profile) and int(row[f"runs_in_duckdb_time{suffix}"])
+        }
+
+    assert fits(FAST, "") == {"10": 1}
+    assert fits(FAST, "_if_parallel") == {"6": 1, "8": 2, "10": 7, "16": 1, "18": 1}
+    for suffix, most in (("", 5), ("_if_parallel", 22)):
+        assert fits(quickest["profile"], suffix)["10"] == most
+        assert max(int(row[f"runs_in_duckdb_time{suffix}"]) for row in timed.values()) == most
+    for row in timed.values():
+        slowest_rival = max(float(row["duckdb_ms"]), float(row["exact_search_ms"]))
+        assert 1000 * float(row["angle_search_seconds_if_parallel"]) > slowest_rival
     for row in results.values():
         assert int(row["duckdb_plan_cost"]) <= int(row["best_left_deep_cost"])
