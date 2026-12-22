@@ -62,7 +62,7 @@ CHART = "qaoa.png"
 DEPTHS = (1, 2, 3, 4, 5)
 SEED = 17
 #: Random starting points for each angle search, and runs of the Q# circuit, by number of tables.
-STARTS = {3: 30, 4: 30, 5: 20}
+STARTS = {3: 200, 4: 200, 5: 40}
 SHOTS = {3: 1000, 4: 1000, 5: 200}
 #: What the angles were tuned for. The second needs the answer in advance, so it is only a limit.
 AVERAGE, BEST_ORDER = "lowest average score", "best order (needs the answer)"
@@ -251,6 +251,21 @@ def measure(all_shots: Mapping[int, int] = MappingProxyType(SHOTS)) -> list[dict
     return records
 
 
+def steps(row: Mapping[str, Any], *, parallel: bool = False) -> int:
+    """The time steps of one run, as the estimator counts them.
+
+    The estimator spends one step on every rotation and every measurement, one after another. It
+    lets rotations share only the T gates, which take one step each per round of rotations.
+    ``parallel`` is a lower limit that also lets each round share its extra step, and measures every
+    qubit at once. It ignores the extra hardware this would need.
+    """
+    rotations, measurements = int(row["rotations"]), int(row["measurements"])
+    rounds, t_gates = int(row["rotation_depth"]), int(row["t_gates_per_rotation"])
+    if parallel:
+        return rounds * (t_gates + 1) + 1
+    return rotations + measurements + rounds * t_gates
+
+
 def one_run(context: Context, tables: int, depth: int) -> LogicalCost:
     """Count the work of one run for a made-up query. Only the number of tables affects it."""
     query = random_query(tables, "star", Random(SEED))
@@ -272,17 +287,18 @@ def cost() -> list[dict[str, Any]]:
             row = asdict(estimate)
             tables = row.pop("rows")
             work = runs[tables]
-            records.append(
-                {
-                    "tables": tables,
-                    "depth": depth,
-                    "rotations": work.rotations,
-                    "rotation_depth": work.rotation_depth,
-                    "measurements": work.measurements,
-                    "t_gates_per_rotation": (estimate.t_count - work.t_gates) // work.rotations,
-                    **row,
-                }
-            )
+            record = {
+                "tables": tables,
+                "depth": depth,
+                "rotations": work.rotations,
+                "rotation_depth": work.rotation_depth,
+                "measurements": work.measurements,
+                "t_gates_per_rotation": (estimate.t_count - work.t_gates) // work.rotations,
+            }
+            counted, fewest = steps(record), steps(record, parallel=True)
+            ideal = six_digits(estimate.runtime_seconds * fewest / counted)
+            record |= {"steps": counted, "steps_if_parallel": fewest}
+            records.append(record | row | {"runtime_seconds_if_parallel": ideal})
     return records
 
 
@@ -351,11 +367,12 @@ def time_planning(
 def break_even() -> list[dict[str, Any]]:
     """How many runs fit in the ordinary planning time, and how good each run would have to be.
 
-    The angle search is listed separately. It is taken to need as many steps as one start did for
+    ``_if_parallel`` repeats the sum for the lower limit on the time of a run. See ``steps``.
+    The angle search is listed separately. It is taken to need as many values as one start did for
     the largest query simulated, which is generous: larger circuits are likely to need more.
     """
     largest = max(SHOTS)
-    steps = {
+    values = {
         row["depth"]: round(int(row["evaluations"]) / int(row["starts"]))
         for row in read(ANGLES)
         if int(row["tables"]) == largest
@@ -367,25 +384,29 @@ def break_even() -> list[dict[str, Any]]:
         if tables not in TIMED_TABLES or float(row["error_budget"]) != ERROR_BUDGET:
             continue
         run_ms = 1000 * float(row["runtime_seconds"])
+        ideal_ms = 1000 * float(row["runtime_seconds_if_parallel"])
         record: dict[str, Any] = {
             "tables": tables,
             "depth": row["depth"],
             "profile": row["profile"],
             "ms_per_run": six_digits(run_ms),
+            "ms_per_run_if_parallel": six_digits(ideal_ms),
         }
         for name, step in (("duckdb", DUCKDB_STEP), ("exact_search", DP_STEP)):
             budget = planning[tables, step]
-            needed = chance_needed(budget / run_ms)
-            record |= {
-                f"{name}_ms": budget,
-                f"runs_in_{name}_time": math.floor(budget / run_ms),
-                f"chance_needed_to_match_{name}": "impossible"
-                if needed is None
-                else six_digits(needed),
-            }
-        search_runs = steps[row["depth"]] * RUNS_PER_AVERAGE
+            record[f"{name}_ms"] = budget
+            for suffix, once in (("", run_ms), ("_if_parallel", ideal_ms)):
+                needed = chance_needed(budget / once)
+                record |= {
+                    f"runs_in_{name}_time{suffix}": math.floor(budget / once),
+                    f"chance_needed_to_match_{name}{suffix}": "impossible"
+                    if needed is None
+                    else six_digits(needed),
+                }
+        search_runs = values[row["depth"]] * RUNS_PER_AVERAGE
         record["angle_search_runs"] = search_runs
         record["angle_search_seconds"] = six_digits(search_runs * run_ms / 1000)
+        record["angle_search_seconds_if_parallel"] = six_digits(search_runs * ideal_ms / 1000)
         record["chance_a_random_order_is_best"] = six_digits(2 / math.factorial(tables))
         records.append(record)
     return records
@@ -438,6 +459,15 @@ def draw(path: Path) -> None:
             label=f"One QAOA run, 1 layer, {labels[profile]} quantum hardware",
         )
     rows = [row for row in timed if (row["profile"], row["depth"]) == (SHOWN[0], "1")]
+    right.plot(
+        [int(row["tables"]) for row in rows],
+        [float(row["ms_per_run_if_parallel"]) for row in rows],
+        linestyle=(0, (6, 2)),
+        marker="o",
+        markerfacecolor="white",
+        color=COLOURS[0],
+        label="The same on fast hardware, if rotations cost nothing extra to run side by side",
+    )
     for column, label, style, marker in (
         ("exact_search_ms", "Exact search in plain Python (whole job)", "--", "^"),
         ("duckdb_ms", "DuckDB (whole job)", ":", "v"),

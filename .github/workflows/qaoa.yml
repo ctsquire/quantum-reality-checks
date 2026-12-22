@@ -37,6 +37,8 @@ jobs:
 
   rebuild:
     name: Run the Q# circuit and rebuild the committed results
+    # New angles come from a branch named measure-..., before there is anything to rebuild.
+    if: ${{ !startsWith(github.ref_name, 'measure-') }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:

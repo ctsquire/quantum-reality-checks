@@ -155,8 +155,8 @@ def improve(
 
     The value is the average score. If ``target`` is given, it is instead the chance of *not*
     measuring that one answer.
-    COBYLA needs only the value itself and no slopes, which suits a quantum computer: there, each
-    value means running the circuit many times and averaging.
+    BFGS estimates each slope by changing one angle at a time, and those extra values are counted.
+    A quantum computer would need the circuit run many times for every one of them.
     """
 
     def value(angles: Floats) -> float:
@@ -164,8 +164,44 @@ def improve(
             return problem.mean_energy(angles)
         return 1 - float(problem.chances(angles)[target])
 
-    result = minimize(value, start, method="COBYLA", options={"maxiter": 2000, "rhobeg": 0.3})
+    result = minimize(value, start, method="BFGS", options={"maxiter": 300, "gtol": 1e-4})
     return float(result.fun), np.asarray(result.x, dtype=np.float64), int(result.nfev)
+
+
+def stretch(angles: Sequence[float]) -> Floats:
+    """Turn good angles for one circuit into a starting point with one more layer.
+
+    Read each list of angles as a curve over the layers and draw the same curve with one more point.
+    This is INTERP in Zhou et al. (2020), https://arxiv.org/abs/1812.01041.
+    """
+    depth = len(angles) // 2
+    earlier = np.arange(depth + 1) / depth
+    return np.concatenate(
+        [
+            earlier * np.append(0, part) + (1 - earlier) * np.append(part, 0)
+            for part in np.split(np.array(angles), 2)
+        ]
+    )
+
+
+def starting_points(
+    depth: int, starts: int, seed: int, shallower: AngleSearch | None = None
+) -> list[Floats]:
+    """``starts`` random points, plus the stretched angles of a circuit with one layer less.
+
+    Every second point is a ramp: the gammas rise from layer to layer while the betas shrink
+    towards zero. Good angles usually have this shape. The rest may fall anywhere in a whole turn.
+    """
+    random = np.random.default_rng([seed, depth])
+    middles = (np.arange(depth) + 0.5) / depth
+    points = []
+    for index in range(starts):
+        if index % 2:
+            points.append(random.random(2 * depth) * np.repeat([2 * np.pi, np.pi], depth))
+        else:
+            gamma, beta = random.uniform([0.1, 0.2], [1.5, 0.9])
+            points.append(np.concatenate([gamma * middles, -beta * (1 - middles)]))
+    return points if shallower is None else [*points, stretch(shallower.angles)]
 
 
 def search_angles(
@@ -176,23 +212,15 @@ def search_angles(
     shallower: AngleSearch | None = None,
     target: int | None = None,
 ) -> AngleSearch:
-    """Look for good angles from ``starts`` random points, and keep the best.
+    """Walk downhill from every one of ``starting_points``, and keep the best.
 
-    Every second point keeps its gammas small, up to an eighth of a turn. The more choices there
-    are, the narrower the useful range of gamma, and points spread over a whole turn mostly miss it.
-    ``shallower``, the result for one layer less, adds another start: the same angles with a layer
-    that does nothing. A deeper circuit therefore never does worse. See ``improve`` for ``target``.
+    See ``improve`` for ``target``.
     """
-    random = np.random.default_rng([seed, depth])
-    turns = np.repeat([2 * np.pi, np.pi], depth)
-    points = [random.random(2 * depth) * turns for _ in range(starts)]
-    for point in points[1::2]:
-        point[:depth] /= 8
-    if shallower is not None:
-        gammas, betas = np.split(np.array(shallower.angles), 2)
-        points.append(np.concatenate([gammas, [0.0], betas, [0.0]]))
+    points = starting_points(depth, starts, seed, shallower)
     found = [improve(problem, point, target) for point in points]
     best = min(found, key=lambda one: one[0])[1]
+    # Half a turn more or less of beta changes nothing that can be measured.
+    best[depth:] = (best[depth:] + np.pi / 2) % np.pi - np.pi / 2
     # Rounded so that the angles written to a file are exactly the angles used.
     angles = tuple(round(float(angle), 6) for angle in best)
     return AngleSearch(angles, sum(evaluations for _, _, evaluations in found), len(points))
