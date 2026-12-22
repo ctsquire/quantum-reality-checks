@@ -1,0 +1,9 @@
+distribution,query,overhead_ms,rows_per_second,extrapolated_rows,extrapolated_seconds,cpu,logical_cores,memory_gib,duckdb_version,source
+uniform,first match,0.4019,3330200478,1099511627776,330.2,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706
+uniform,no match,0.3501,3481166887,1099511627776,315.8,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706
+uniform,minimum,0.2556,3884668508,1099511627776,283.0,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706
+uniform,count,0.374,2953734669,1099511627776,372.2,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706
+skewed,first match,0.5416,3290183190,1099511627776,334.2,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706
+skewed,no match,0.5287,3527018924,1099511627776,311.7,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706
+skewed,minimum,0.4099,4027097894,1099511627776,273.0,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706
+skewed,count,0.4687,2980754263,1099511627776,368.9,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706

@@ -30,6 +30,11 @@ namespace RealityChecks.Shared {
     /// Estimator-only counterpart of LoadTable. Charge one logical measurement step.
     operation LoadTableFree(table : Int[], address : Qubit[], target : Qubit[]) : Unit is Adj {
         CheckLookupShape(table, Length(address), Length(target));
+        ChargeFreeRead(address, target);
+    }
+
+    /// The charge for one free read. It depends on no table, so it works at any address width.
+    operation ChargeFreeRead(address : Qubit[], target : Qubit[]) : Unit is Adj {
         AccountForEstimates([MeasurementCount(1)], PSSPCLayout(), address + target);
     }
 

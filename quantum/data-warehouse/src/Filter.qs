@@ -1,0 +1,120 @@
+/// A SQL filter as a quantum search: `SELECT * FROM t WHERE amount > :bound`.
+namespace RealityChecks.DataWarehouse {
+    import Shared.RealityChecks.Shared.*;
+    import Std.Arithmetic.ApplyIfGreaterL;
+    import Std.Arithmetic.ApplyIfLessL;
+    import Std.Convert.IntAsBigInt;
+    import Std.Diagnostics.Fact;
+    import Std.Math.BitSizeI;
+
+    /// Flip `flag` when the value is above the bound, or below it if `below` is true.
+    /// The value is unsigned with its lowest bit first, and is left unchanged.
+    operation FlagMatch(bound : Int, below : Bool, value : Qubit[], flag : Qubit) : Unit is Adj {
+        Fact(bound >= 0, "Bounds are unsigned.");
+        // The library names describe the bound: "less" means bound < value.
+        if below {
+            ApplyIfGreaterL(X, IntAsBigInt(bound), value, flag);
+        } else {
+            ApplyIfLessL(X, IntAsBigInt(bound), value, flag);
+        }
+    }
+
+    /// The oracle: flip `flag` for every row that passes the filter. Reads the table once and
+    /// then clears what it read, so nothing but the flag changes.
+    operation MarkMatchingRows(
+        load : (Qubit[], Qubit[]) => Unit is Adj,
+        valueBits : Int,
+        bound : Int,
+        below : Bool,
+        address : Qubit[],
+        flag : Qubit
+    ) : Unit is Adj {
+        use value = Qubit[valueBits];
+        within {
+            load(address, value);
+        } apply {
+            FlagMatch(bound, below, value, flag);
+        }
+    }
+
+    /// Search once with a chosen number of Grover steps and return the row number measured.
+    /// The caller must check that row, because the result is only probably a match.
+    operation SearchOnce(
+        table : Int[],
+        valueBits : Int,
+        bound : Int,
+        below : Bool,
+        steps : Int
+    ) : Int {
+        Fact(Length(table) >= 2, "A search needs at least two rows.");
+        use address = Qubit[BitSizeI(Length(table) - 1)];
+        let mark = MarkMatchingRows(LoadTable(table, _, _), valueBits, bound, below, _, _);
+        PrepareAmplified(PrepareUniformSuperposition, mark, steps, address);
+        return MeasureInteger(address);
+    }
+
+    /// `SELECT COUNT(*)` with the same filter: run `power` Grover steps `shots` times and return how
+    /// often the measured row matched. Each measured row is an ordinary number, so it is checked with
+    /// one ordinary look at the table. A shot therefore makes `power` oracle calls and no more.
+    operation CountMatches(
+        table : Int[],
+        valueBits : Int,
+        bound : Int,
+        below : Bool,
+        power : Int,
+        shots : Int
+    ) : Int {
+        mutable good = 0;
+        for _ in 1..shots {
+            let row = SearchOnce(table, valueBits, bound, below, power);
+            // Spare addresses read zero in the oracle, so they must here too.
+            let value = row < Length(table) ? table[row] | 0;
+            if below ? value < bound | value > bound {
+                set good += 1;
+            }
+        }
+        return good;
+    }
+
+    /// Resource estimation only: one oracle call, or one whole Grover step around it.
+    operation RunFilterOnce(
+        load : (Qubit[], Qubit[]) => Unit is Adj,
+        addressBits : Int,
+        valueBits : Int,
+        bound : Int,
+        below : Bool,
+        wholeStep : Bool
+    ) : Unit {
+        let mark = MarkMatchingRows(load, valueBits, bound, below, _, _);
+        use address = Qubit[addressBits];
+        if wholeStep {
+            GroverStep(PrepareUniformSuperposition, mark, address);
+        } else {
+            use flag = Qubit();
+            mark(address, flag);
+        }
+    }
+
+    /// Resource estimation only: the filter with real table reads.
+    operation EstimateCostedFilter(
+        table : Int[],
+        valueBits : Int,
+        bound : Int,
+        below : Bool,
+        wholeStep : Bool
+    ) : Unit {
+        let addressBits = BitSizeI(Length(table) - 1);
+        RunFilterOnce(LoadTable(table, _, _), addressBits, valueBits, bound, below, wholeStep);
+    }
+
+    /// Resource estimation only: the filter with free reads, for a table of any size.
+    operation EstimateFreeFilter(
+        addressBits : Int,
+        valueBits : Int,
+        bound : Int,
+        below : Bool,
+        wholeStep : Bool
+    ) : Unit {
+        RunFilterOnce(ChargeFreeRead, addressBits, valueBits, bound, below, wholeStep);
+    }
+}

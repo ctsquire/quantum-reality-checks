@@ -1,0 +1,9 @@
+{
+    "author": "Callum Squire",
+    "license": "MIT",
+    "dependencies": {
+        "Shared": {
+            "path": "../shared"
+        }
+    }
+}

@@ -1,0 +1,31 @@
+name: Classical baseline
+
+# Times the database queries on a GitHub runner. The committed results come from the uploaded
+# files, so run this again when the benchmark changes.
+on:
+  push:
+    paths:
+      - src/reality_checks/data_warehouse/classical.py
+      - .github/workflows/classical-baseline.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  benchmark:
+    name: Time the queries on DuckDB
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e .
+      - run: classical-baseline --output baseline
+      - uses: actions/upload-artifact@v7
+        with:
+          name: classical-baseline
+          path: baseline/
