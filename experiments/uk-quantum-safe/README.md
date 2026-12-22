@@ -47,6 +47,8 @@ The fix is **post-quantum cryptography**: encryption that runs on ordinary compu
 to resist quantum ones. Moving to it is called **migration**. It can take a large organisation
 years, because encryption is buried in so many systems.
 
+New to the words? The [glossary](../../GLOSSARY.md) explains each one.
+
 ## How we worked it out
 
 **Mosca's inequality**, named after the researcher

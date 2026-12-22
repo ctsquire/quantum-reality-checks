@@ -710,6 +710,8 @@ def prose() -> list[str]:
         f"from {big(ahead[0])} to {big(ahead[1])} rows it is slightly ahead, by "
         f"{figure(1 / float(tie['least_times_slower']))} times at most",
         f"when {tie['usual_sample_rows']} would do",
+        f"quantum is ahead from about {big(tie['slow_machine_wins_from_rows'])} to "
+        f"{big(tie['slow_machine_wins_to_rows'])} rows",
         f"it is {figure(float(coarsest['times_slower_at_2^40']))} times quicker than the best",
         f"at ±1 point {figure(float(at_once(0.01, 'free')['times_slower_at_2^40']))} times",
         f"still takes {duration(in_batches['quantum_seconds_at_2^40'])} on fast gates, "

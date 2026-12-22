@@ -55,7 +55,7 @@ value and `COUNT` counts matching rows.
    exist one day, and tables from about 1,000 rows to more than a million trillion. "A trillion rows" here
    means 2^40, about 1.1 trillion.
 
-**What the words mean**
+**What the words mean** ([full glossary](../../GLOSSARY.md))
 
 - A **qubit** is the quantum version of a bit. It can be in a mix of 0 and 1. A group of qubits can hold
   a mix of every row number at once, called a **superposition**. Looking at it gives only one of them.

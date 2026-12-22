@@ -161,7 +161,8 @@ on the best hardware, and did not look at using even more machines.
 - *With free reads there is one near-tie.* On the best hardware, ±5 points would take 1.066
   milliseconds, against 1.055 for a cheap sample. That needs 3.2 million physical qubits. On tables
   from 1.3 million to 620 billion rows it is slightly ahead, by 1.3 times at most. Those sample times
-  are the least we timed, for about 98,000 rows when 163 would do.
+  are the least we timed, for about 98,000 rows when 163 would do. Against the slowest ordinary
+  computer, quantum is ahead from about 240,000 to 230 trillion rows.
 - *Everywhere else a cheap sample stays ahead at a trillion rows.* At ±10 points it is 1.8 times
   quicker than the best hardware, and at ±1 point 38 times. On small tables, ±10 points can also be
   a narrow quantum win over the slowest ordinary computer.
