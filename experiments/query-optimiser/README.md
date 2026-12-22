@@ -16,26 +16,27 @@ orange lines are a single quantum run. The dark lines are the whole job on an or
 
 - **It is slow to set up.** QAOA needs settings that take many runs to find. In our estimates, that alone took longer
   than ordinary planning at every size, from 4 to 18 tables, even in an ideal case.
-- **There was little to gain on these queries.** DuckDB picked each order in under 0.3 milliseconds. By the usual score,
-  its plan was the best possible for six of the seven queries we checked, and 4% worse for the other.
+- **There was little to gain on these queries.** DuckDB picked each order in under 0.3 milliseconds. Judged by
+  how many rows it would handle, its plan was the best possible for six of the seven queries we checked, and 4% worse for
+  the other.
 - **No speed-up has been proven**, but this does not rule one out. Bigger queries are much harder for ordinary computers,
   and we could not simulate QAOA on those.
 
 ## Why it matters
 
 Every order gives the same answer, but some take far more work. The number of possible orders also shoots up: 12 for
-four tables, but 360 for six. That makes it a natural job to try on a quantum computer.
+four tables, but 360 for six. So it is a natural job for quantum.
 
 Research groups have [already explored this](#what-others-found), and the idea is not ours. We add a version in Q#,
 Microsoft's quantum language, that anyone can run again. We compare it with a real database and with random picks, and
-estimate its time on future hardware.
+estimate its time.
 
 ## How we tested it
 
 1. **We took queries from TPC-H**, a standard set of database test questions. [DuckDB](https://duckdb.org) gave us its
    plans and its row estimates. We checked seven queries, of 3 to 6 tables, and gave the five smallest to QAOA.
 2. **We scored every order** by adding up the rows that each join is expected to produce. Fewer is better.
-3. **We simulated QAOA.** We worked out its exact chance of success, then ran the Q# circuit to check. For query Q10,
+3. **We simulated QAOA.** We worked out its exact chance of success, then ran the Q# program to check. For query Q10,
    69 of 1,000 runs gave the best order, where 7.6% was expected.
 4. **We estimated the time on future hardware** with Microsoft's resource estimator, for up to 18 tables. We timed
    ordinary planning on made-up queries of the same sizes.
@@ -70,16 +71,14 @@ estimate its time on future hardware.
 | Q21 | 4 | 8.3% | 7.6% | 58% | 54% |
 | Q2 | 5 | 1.7% | 0.83% | 15% | 8% |
 
-Random orders are the fair rival, because an ordinary computer can make them by shuffling the tables. Exact search
-always finds the best left-deep order.
+Random orders are the fair rival, as shuffling the tables is easy. Exact search always finds the best left-deep order.
 
 QAOA did learn something. Setting every choice by a coin toss gives the best order only 0.39% of the time with four
 tables, and 0.0031% with five. But with four or more tables, QAOA mostly learned to give valid orders, not cheap ones.
 
 ### How long would it take?
 
-These are for one layer, the quickest version, on fast hardware. The ideal case lets more work
-happen side by side.
+These are for one layer, the quickest version, on fast hardware. The ideal case lets more work happen side by side.
 
 | Tables | DuckDB | Exact search | One QAOA run | Finding the angles | Finding the angles, ideal case |
 |---|---|---|---|---|---|
@@ -88,10 +87,11 @@ happen side by side.
 | 18 | 1.33 ms | 986 ms | 11 ms | 6.8 minutes | 37 seconds |
 
 - **The angles are the biggest cost at every size.** We assumed 37,000 runs to find them, based on our five-table query. A
-  real search would probably need more. Reusing angles from a similar query could save most of this. We did not test it.
-- **Without that cost, there is an opening on paper.** At 18 tables, 89 runs fit in the time of the exact search. QAOA
-  would then need a 5% chance of success in each run. With one layer it managed 2% at four tables and 0.066% at five. We
-  do not know its chance at 18. DuckDB leaves time for one run at most, even in the ideal case.
+  real search would probably need more. Reusing angles from a similar query could save most of this, but is untested.
+- **DuckDB is quicker at 18 tables than at 10**, as it switches to a rough shortcut from 12 tables.
+- **Without the angles, there is an opening on paper.** At 18 tables, 89 runs fit in the time of the exact search. QAOA
+  would then need a 5% chance of success in each run. With one layer it managed 2% at four tables and 0.066% at five. Its
+  chance at 18 is unknown. At 18 tables, DuckDB leaves time for one run at most, even in the ideal case.
 - **The machine would be large.** For 18 tables the program uses 288 qubits, but needs 406,210 real ones, because of
   **error correction**: fixing the mistakes that real qubits make.
 
@@ -100,14 +100,14 @@ happen side by side.
 - **The queries are few and small.** QAOA ran on five, with up to five tables. Bigger ones may differ.
 - **It covers left-deep plans only.** For the five-table query, DuckDB found a plan of another shape at about half the cost
   of the best left-deep one.
-- **It ran on a simulator, not real hardware.** Our simulation has no errors, which flatters QAOA.
+- **It ran on a simulator, not real hardware.** That has no errors, which flatters QAOA.
 - **QAOA is a heuristic, and we tried one version.** Other versions, or more layers, might do better. When we tuned the
-  angles using the right answer, it clearly beat random picks with four tables. Nobody could do that in practice, but it
+  angles using the right answer, it clearly beat random picks with four tables. That is impossible in practice, but
   shows room to improve.
 - **The score we gave QAOA is a simpler one** that fits a QUBO at any size. It picks the best left-deep order for six of
   the seven queries. For the five-table query it prefers one that costs 3.2 times as much. Judged by that choice,
   QAOA still lost to random picks.
-- **Costs are estimated rows**, not run times. Our exact search is plain Python, so it could be faster.
+- **Costs are estimated rows**, not run times. Our exact search, in plain Python, could be faster.
 
 ## What others found
 
@@ -124,8 +124,7 @@ happen side by side.
 
 - **Qubits.** Our QUBO needs n × (n − 2) qubits for n tables: 15 for five tables and 24 for six.
 - **Orders.** There are n! ÷ 2, because swapping the first two tables changes nothing.
-- **Scores.** The usual score adds up row counts. Ours adds up their logarithms, because a QUBO can only multiply two
-  choices at a time.
+- **Scores.** The usual score adds up row counts. Ours adds up their logarithms, as a QUBO can only multiply two choices.
 - **Tries needed.** If each try succeeds with chance p, being 99% sure takes ln(0.01) ÷ ln(1 − p) tries. For five
   tables that is 555 runs of QAOA, or 275 random valid orders.
 

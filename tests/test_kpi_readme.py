@@ -76,7 +76,31 @@ NOT_OUR_RESULTS = (
     "√(p × (1 − p) ÷ rows)",
     "about 1 ÷ e",
     "Python 3.10 to 3.13",
+    "three prices for a sample",
+    "eight models",
+    "about two standard errors either way",
+    "quicker of two ways we costed",
+    "so we tried three",
+    "any of the three prices",
+    "tables thousands of times bigger",
+    "We estimated two ideas",
+    "its two parts separately",
+    "More on the last two",
 )
+
+
+#: Digits, and the numbers written as words. "One" is left out, as it is seldom a number.
+NUMBERS = re.compile(
+    r"\d+|\b(?:two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|half|hundreds|thousands)\b",
+    re.IGNORECASE,
+)
+
+
+def unknown_numbers(text: str, known: list[str]) -> list[str]:
+    """Where a number is left once every known phrase is taken out."""
+    for phrase in sorted(known, key=len, reverse=True):
+        text = text.replace(phrase, " ")
+    return [text[max(0, m.start() - 40) : m.end() + 20] for m in NUMBERS.finditer(text)]
 
 
 def plain(text: str) -> str:
@@ -219,10 +243,7 @@ def test_every_number_in_the_readme_comes_from_the_results() -> None:
     checked = [*results_table(), *price_table(), *headline(), *prose()]
     missing = [phrase for phrase in (*checked, *NOT_OUR_RESULTS) if phrase not in text]
     assert not missing
-    for phrase in sorted([*checked, *NOT_OUR_RESULTS], key=len, reverse=True):
-        text = text.replace(phrase, " ")
-    unchecked = [text[max(0, m.start() - 40) : m.end() + 20] for m in re.finditer(r"\d+", text)]
-    assert not unchecked
+    assert unknown_numbers(text, [*checked, *NOT_OUR_RESULTS]) == []
     print(f"{len(checked)} statements in the README match the results files")
 
 

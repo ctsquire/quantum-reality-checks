@@ -12,7 +12,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 from break_even import BEST_CASE, BLOCKS
 from kpi_sampling import BEST, CHEAP, DEAR, MEASURED, SAMPLES, TYPICAL, WINNERS, WORK
+from test_kpi_readme import plain, unknown_numbers
 from test_kpi_sampling import Row, big, committed, duration, pick
+from test_optimiser_readme import WORDS
+from test_uk_exposure import as_range
 from where_search import ROOT
 
 FRONT = ROOT / "README.md"
@@ -31,16 +34,15 @@ NOT_OUR_RESULTS = (
     "#38",
     "#39",
 )
+#: Checked by ``test_the_opening_answer_holds``.
+OPENING = (
+    "for the three data jobs we tested",
+    "only on tables of thousands of trillions of rows, or if reading a table cost it nothing",
+)
 
 
 def results(experiment: str, name: str) -> list[Row]:
     return committed(EXPERIMENTS[experiment] / "results" / f"{name}.csv")
-
-
-def plain(text: str) -> str:
-    """The words a reader sees on one line, without code blocks or link targets."""
-    text = re.sub(r"```.*?```|\]\([^)]*\)", " ", text, flags=re.DOTALL)
-    return " ".join(text.replace("**", "").split())
 
 
 def top() -> str:
@@ -82,7 +84,6 @@ def claims() -> list[str]:
         for row in results("query-optimiser", "join-order-timings")
         if row["step"] == "DuckDB chooses the join order"
     ]
-    assert len(plans) == 7
     assert 0.2 < max(plans) < 0.3
     largest = max(int(row["rows"]) for row in results("data-warehouse", "classical-timings"))
     simulated = [
@@ -92,13 +93,13 @@ def claims() -> list[str]:
         *results("kpi-sampling", "quantum-small-tables"),
     ]
     joined = max(int(row["tables"]) for row in results("query-optimiser", "qaoa-results"))
-    assert joined == 5  # "up to five tables"
     seconds = "quantum_seconds_at_2^40"
     return [
         f"quantum needs {steps:,} steps and a random sample needs "
         f"{int(kpi['usual_sample_rows']):,} rows",
         f"would take {duration(free[seconds])}, not {duration(real[seconds])}",
-        "in under 0.3 milliseconds",
+        f"for each of {WORDS[len(plans)]} queries in under 0.3 milliseconds",
+        f"queries that combine up to {WORDS[joined]} tables",
         f"tables of up to {big(largest)} rows",
         f"tables of up to {max(int(row['rows']) for row in simulated)} rows",
         f"first estimated {duration(first[seconds])} to find one row, "
@@ -110,18 +111,17 @@ def test_every_number_below_the_answers_comes_from_the_results() -> None:
     text = plain("\n".join(line for line in top().splitlines() if not line.startswith("|")))
     text = text[text.index("Does a quantum computer") :]  # leave out the title and badges
     checked = claims()
-    assert [phrase for phrase in (*checked, *NOT_OUR_RESULTS[:1]) if phrase not in text] == []
-    for phrase in (*checked, *NOT_OUR_RESULTS):
-        text = text.replace(phrase, " ")
-    unchecked = [text[max(0, m.start() - 40) : m.end() + 20] for m in re.finditer(r"\d+", text)]
-    assert not unchecked
+    known = [*checked, *NOT_OUR_RESULTS[:1], *OPENING]
+    assert [phrase for phrase in known if phrase not in text] == []
+    assert unknown_numbers(text, [*known, *NOT_OUR_RESULTS]) == []
     print(f"{len(checked)} statements below the answers match the results files")
 
 
 def test_the_opening_answer_holds() -> None:
     """Quantum won only on thousands of trillions of rows, or with free reads."""
     text = plain(top())
-    assert "only on tables of thousands of trillions of rows, or if reading a table cost it" in text
+    assert all(words in text for words in OPENING)
+    assert len(EXPERIMENTS) - 1 == 3  # every experiment but the UK one
     wins = [
         float(row[column])
         for rows in (results("data-warehouse", "break-even"), committed(WINNERS))
@@ -141,32 +141,105 @@ def test_the_opening_answer_holds() -> None:
         assert int(row["duckdb_plan_cost"]) <= int(row["best_left_deep_cost"])
 
 
-def test_the_kpi_row_gives_all_its_times() -> None:
-    row = {
-        sampling: pick(
+def warehouse_row() -> list[str]:
+    real = find_one_row(BLOCKS)
+    fast, slow = (
+        duration(real[f"ordinary_seconds{machine}_at_2^40"]) for machine in ("", "_slow_runner")
+    )
+    counts = [
+        row
+        for row in results("data-warehouse", "break-even")
+        if row["query"].startswith("COUNT") and row["loading"] == "select-swap"
+    ]
+    # "It might beat a full count of an enormous table, but" a sample is sooner.
+    assert any(row["break_even_rows"] for row in counts if row["ordinary_method"] == "exact count")
+    sampled = [row for row in counts if row["ordinary_method"] != "exact count"]
+    assert sampled
+    assert not any(row["break_even_rows_slow_runner"] for row in sampled)
+    assert fast.split()[1] == slow.split()[1]
+    return [
+        f"an ordinary database would take {fast.split()[0]} to {slow} to find one row",
+        f"would take about {duration(real['quantum_seconds_at_2^40'])}.",
+    ]
+
+
+def kpi_row() -> list[str]:
+    def at(sampling: str, profile: str) -> Row:
+        return pick(
             committed(WINNERS),
             target_precision=0.01,
             loading="select-swap",
-            profile=TYPICAL,
+            profile=profile,
             sampling=sampling,
         )
-        for sampling in (CHEAP, MEASURED, DEAR)
-    }
-    _, answer, _ = table()["kpi-sampling"]
-    ordinary, slower = (duration(row[s]["ordinary_seconds_at_2^40"]) for s in (CHEAP, MEASURED))
-    assert f"about {ordinary} if bigger tables cost nothing extra, or {slower} if" in answer
-    assert f"about {duration(row[CHEAP]['quantum_seconds_at_2^40'])}." in answer
+
     # "Sooner, in practice, no" holds at every price of a sample, on the best hardware too.
-    for sampling, cost in row.items():
-        assert float(cost["times_slower_at_2^40"]) > 100, sampling
-        best = pick(
-            committed(WINNERS),
-            target_precision=0.01,
-            loading="select-swap",
-            profile=BEST,
-            sampling=sampling,
+    for sampling in (CHEAP, MEASURED, DEAR):
+        for profile in (TYPICAL, BEST):
+            assert float(at(sampling, profile)["times_slower_at_2^40"]) > 100
+    cheap, slower = at(CHEAP, TYPICAL), at(MEASURED, TYPICAL)
+    ordinary = "ordinary_seconds_at_2^40"
+    return [
+        f"would take about {duration(cheap[ordinary])} if bigger tables cost nothing extra, "
+        f"or {duration(slower[ordinary])} if they slow it down",
+        f"would take about {duration(cheap['quantum_seconds_at_2^40'])}.",
+    ]
+
+
+def uk_row() -> list[str]:
+    today = {
+        row["years_secret"]: as_range(row)
+        for row in results("uk-quantum-safe", "chance-by-years-secret")
+        if row["migration_years"] == "0"
+    }
+    return [
+        f"{today['30'].replace('least', 'least an')} chance that a code-breaking quantum computer "
+        f"arrives within 30 years of the start of 2027, and a {today['6']} chance within 6.",
+    ]
+
+
+def optimiser_row() -> list[str]:
+    rows = results("query-optimiser", "qaoa-results")
+    sizes: dict[str, set[str]] = {"better": set(), "same": set(), "half": set()}
+    for query in {row["query"] for row in rows}:
+        guess = pick(rows, query=query, method="random valid order")
+        found = pick(
+            rows,
+            query=query,
+            method="QAOA",
+            score="log",
+            depth=5,
+            tuned_for="lowest average score",
         )
-        assert float(best["times_slower_at_2^40"]) > 100
+        ratio = float(found["chance_of_best_order"]) / float(guess["chance_of_best_order"])
+        verdict = "better" if ratio > 1.2 else "same" if ratio > 0.8 else "half"
+        assert ratio > 0.4
+        assert verdict != "half" or ratio < 0.6
+        sizes[verdict].add(WORDS[int(found["tables"])])
+    ((better,), (same,), (half,)) = sizes.values()
+    return [
+        f"On {WORDS[len({row['query'] for row in rows})]} small queries",
+        f"better with {better} tables, about the same with {same} and about half as good with "
+        f"{half}.",
+    ]
+
+
+ROWS = {
+    "data-warehouse": warehouse_row,
+    "kpi-sampling": kpi_row,
+    "uk-quantum-safe": uk_row,
+    "query-optimiser": optimiser_row,
+}
+
+
+@pytest.mark.parametrize("name", EXPERIMENTS)
+def test_each_answer_is_built_from_the_results(name: str) -> None:
+    question, answer, _ = table()[name]
+    text = plain(answer)
+    checked = ROWS[name]()
+    assert [phrase for phrase in checked if phrase not in text] == []
+    assert unknown_numbers(text, checked) == []
+    assert unknown_numbers(question, ["±1 percentage point"]) == []
 
 
 @pytest.mark.parametrize("name", EXPERIMENTS)
@@ -183,8 +256,6 @@ def test_each_answer_agrees_with_its_experiment_readme(name: str) -> None:
     }[name]
     assert opening.lower() in answer.replace("**", "").lower()
     assert opening.lower() in readme.lower()
-    for number in re.findall(r"\d[\d.,]*\d%?|\d%?", answer.replace("±1 ", " ")):
-        assert re.search(rf"(?<![\d.]){re.escape(number)}", readme), number
 
 
 @pytest.mark.parametrize("name", EXPERIMENTS)

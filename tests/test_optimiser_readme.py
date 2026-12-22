@@ -23,6 +23,7 @@ from qaoa_join_order import (
     read,
 )
 from test_join_order import committed
+from test_kpi_readme import plain, unknown_numbers
 from test_qaoa import FAST, NOTE, QUERIES, milliseconds, percent, waiting
 
 Row = dict[str, str]
@@ -32,6 +33,7 @@ QUBO_NOTE = FOLDER / "notes/join-order-qubo.md"
 BEST = "chance_of_best_order"
 IDEAL = "_if_parallel"
 SIZES = ("4", "10", "18")
+WORDS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight"}
 
 #: Numbers in the README that are settings, definitions, formulas or facts from other papers.
 NOT_OUR_RESULTS = (
@@ -39,8 +41,18 @@ NOT_OUR_RESULTS = (
     "from 4 to 18 tables",
     "for up to 18 tables",
     "At 18 tables, ",
+    "quicker at 18 tables than at 10",
+    "joins two at a time",
+    "starts with two tables",
+    "QAOA has five layers here",
+    "with four or more tables",
+    "random picks with four tables",
+    "| Ten tries: random valid order | Ten tries: QAOA |",
+    "thousands of queries",
+    "swapping the first two tables",
+    "only multiply two choices",
     "For 18 tables the program",
-    "do not know its chance at 18.",
+    "chance at 18 is unknown",
     "(2023)",
     "(2026)",
     "(2025)",
@@ -52,13 +64,6 @@ NOT_OUR_RESULTS = (
     "being 99% sure takes ln(0.01) ÷ ln(1 − p) tries",
     "Python 3.10 to 3.13",
 )
-
-
-def plain(text: str) -> str:
-    """The words a reader sees on one line, without code blocks, link targets or list numbers."""
-    text = re.sub(r"```.*?```|\]\([^)]*\)", " ", text, flags=re.DOTALL)
-    text = re.sub(r"^\d+\. ", "", text, flags=re.MULTILINE)
-    return " ".join(text.replace("**", "").split())
 
 
 def pick(rows: list[Row], /, **wanted: str) -> Row:
@@ -125,6 +130,13 @@ def time_table() -> list[str]:
     return [" ".join(lines)]
 
 
+#: Checked by ``test_the_comparison_with_random_picks_holds``.
+COMPARISON = (
+    "With three tables it found the best order more often than picking",
+    "With four it was about the same, and with five about half as good",
+)
+
+
 def prose() -> list[str]:
     """Every other phrase that quotes a result."""
     plans, sizes = committed("join-order-plans.csv"), committed("join-order-encodings.csv")
@@ -135,9 +147,15 @@ def prose() -> list[str]:
     ]
     assert 0.2 < max(choosing) < 0.3
     ratios = [float(row["duckdb_cost"]) / float(row["best_any_shape_cost"]) for row in plans]
-    assert len(plans) == len(choosing) == 7
-    assert sum(ratio == 1 for ratio in ratios) == 6
-    assert sum(row["log_choice_is_best"] == "True" for row in plans) == 6
+    assert len(plans) == len(choosing)
+    every = WORDS[len(plans)]
+    best_plans = WORDS[sum(ratio == 1 for ratio in ratios)]
+    best_scores = WORDS[sum(row["log_choice_is_best"] == "True" for row in plans)]
+    tried = WORDS[len(QUERIES)]
+    most_joined = WORDS[max(len(query.tables) for query in QUERIES.values())]
+    planning = {row["tables"]: float(row["duckdb_ms"]) for row in read(BREAK_EVEN)}
+    # The switch itself is in DuckDB's source code, which the note links to.
+    assert planning["12"] < planning["18"] < planning["10"]
     orders = {row["tables"]: row["valid_assignments"] for row in sizes if row["cost"] == "log"}
     qubits = {row["tables"]: row["qubits"] for row in sizes if row["cost"] == "log"}
     for tables, count in orders.items():
@@ -147,14 +165,21 @@ def prose() -> list[str]:
     five = pick(plans, query="Q2")
     measured, large = qaoa("Q10"), timed("18")
     machine = pick(read(COSTS), tables="18", depth="1", profile=FAST, error_budget="0.01")
-    # "DuckDB leaves time for one run at most, even in the ideal case"
-    assert (large["runs_in_duckdb_time"], large["runs_in_duckdb_time" + IDEAL]) == ("0", "1")
+    assert int(large["runs_in_duckdb_time"]) <= int(large["runs_in_duckdb_time" + IDEAL])
     needed = 100 * float(large["chance_needed_to_match_exact_search"])
     return [
         "in under 0.3 milliseconds",
+        f"the best possible for {best_plans} of the {every} queries we checked, "
         f"and {100 * (max(ratios) - 1):.0f}% worse for the other",
+        f"best left-deep order for {best_scores} of the {every} queries",
+        f"We checked {every} queries",
+        f"on {tried} small queries",
+        f"QAOA ran on {tried}, with up to {most_joined} tables",
+        *(f"{WORDS[len(QUERIES['Q2'].tables)]}{words}" for words in ("-table query", " tables")),
+        "at about half the cost",
+        "it switches to a rough shortcut from 12 tables",
         f"{orders['4']} for four tables, but {orders['6']} for six",
-        f"of {tables_checked[0]} to {tables_checked[-1]} tables, and gave the five smallest",
+        f"of {tables_checked[0]} to {tables_checked[-1]} tables, and gave the {tried} smallest",
         f"For query Q10, {measured['runs_best_order']} of {int(measured['runs']):,} runs gave the "
         f"best order, where {percent(measured[BEST])} was expected",
         f"only {percent(guess('Q10', 'random yes/no choices')[BEST])} of the time with four",
@@ -162,6 +187,8 @@ def prose() -> list[str]:
         f"assumed {int(large['angle_search_runs']):,} runs",
         f"{large['runs_in_exact_search_time']} runs fit in the time of the exact search",
         f"need a {needed:.0f}% chance of success",
+        f"At 18 tables, DuckDB leaves time for {WORDS[int(large['runs_in_duckdb_time' + IDEAL])]} "
+        "run at most, even in the ideal case",
         f"managed {percent(qaoa('Q10', 1)[BEST])} at four tables and "
         f"{percent(qaoa('Q2', 1)[BEST])} at five",
         f"uses {machine['logical_qubits']} qubits, but needs "
@@ -175,19 +202,16 @@ def prose() -> list[str]:
 
 def test_every_number_in_the_readme_comes_from_the_results() -> None:
     text = plain(README.read_text(encoding="utf-8"))
-    checked = [*chance_table(), *time_table(), *prose()]
+    checked = [*chance_table(), *time_table(), *prose(), *COMPARISON]
     missing = [phrase for phrase in (*checked, *NOT_OUR_RESULTS) if phrase not in text]
     assert not missing
-    for phrase in sorted([*checked, *NOT_OUR_RESULTS], key=len, reverse=True):
-        text = text.replace(phrase, " ")
-    text = re.sub(r"\bquery Q10\b", " ", text)
-    unchecked = [text[max(0, m.start() - 40) : m.end() + 20] for m in re.finditer(r"\d+", text)]
-    assert not unchecked
+    assert unknown_numbers(text, [*checked, *NOT_OUR_RESULTS]) == []
     print(f"{len(checked)} statements in the README match the results files")
 
 
 def test_the_comparison_with_random_picks_holds() -> None:
-    """Better with three tables, about the same with four, about half as good with five."""
+    text = plain(README.read_text(encoding="utf-8"))
+    assert all(words in text for words in COMPARISON)
 
     def ratio(query: str) -> float:
         return float(qaoa(query)[BEST]) / float(guess(query)[BEST])
