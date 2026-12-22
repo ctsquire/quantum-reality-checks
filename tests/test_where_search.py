@@ -1,0 +1,100 @@
+"""Check the Grover filter against theory on small tables, and rebuild both results files."""
+
+from __future__ import annotations
+
+import csv
+import math
+import sys
+from pathlib import Path
+from random import Random
+from typing import Any
+
+import pytest
+from qdk import Context
+
+from reality_checks.data_warehouse.search import attempts_at_limit, find_match
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+
+from where_search import ESTIMATES, ROOT, SEARCHES, cost, measure
+
+
+@pytest.fixture(scope="module")
+def context() -> Context:
+    return Context(project_root=str(ROOT / "quantum/data-warehouse"))
+
+
+@pytest.fixture(scope="module")
+def searches() -> list[dict[str, Any]]:
+    return measure()
+
+
+def as_text(records: list[dict[str, Any]]) -> list[dict[str, str]]:
+    return [{key: str(value) for key, value in record.items()} for record in records]
+
+
+def committed(path: Path) -> list[dict[str, str]]:
+    with path.open(encoding="utf-8", newline="") as source:
+        return list(csv.DictReader(source))
+
+
+@pytest.mark.parametrize(("matches", "steps"), [(1, 0), (1, 1), (1, 2), (1, 3), (3, 1), (3, 2)])
+def test_one_search_succeeds_as_often_as_theory_says(
+    context: Context, matches: int, steps: int
+) -> None:
+    """With t matches in N rows, j steps find one with chance sin²((2j + 1)·asin(√(t/N)))."""
+    rows, shots = 16, 400
+    table = [200] * matches + [50] * (rows - matches)
+    context.set_quantum_seed(steps)
+    search = context.code.RealityChecks.DataWarehouse.SearchOnce
+    hits = sum(table[search(table, 8, 100, False, steps)] > 100 for _ in range(shots))
+    expected = math.sin((2 * steps + 1) * math.asin(math.sqrt(matches / rows))) ** 2
+    print(f"{matches} of {rows} rows, {steps} steps: {hits / shots:.3f}, theory {expected:.3f}")
+    assert abs(hits / shots - expected) <= 4 * math.sqrt(expected * (1 - expected) / shots)
+
+
+def test_searches_meet_the_promised_success_rate(searches: list[dict[str, Any]]) -> None:
+    for record in searches:
+        assert record["correct"] / record["runs"] >= 0.99, record
+        if record["matching_rows"] == 0:
+            assert record["found"] == 0
+
+
+def test_average_calls_stay_within_the_published_bound(searches: list[dict[str, Any]]) -> None:
+    bounded = [record for record in searches if record["paper_bound_calls"] != ""]
+    assert len(bounded) == 6
+    for record in bounded:
+        assert record["mean_oracle_calls"] <= record["paper_bound_calls"], record
+
+
+def test_searches_reproduce_the_committed_csv(searches: list[dict[str, Any]]) -> None:
+    assert as_text(searches) == committed(SEARCHES)
+
+
+def test_estimates_reproduce_the_committed_csv() -> None:
+    assert as_text(cost()) == committed(ESTIMATES)
+
+
+def test_finds_a_value_below_the_bound(context: Context) -> None:
+    result = find_match(context, [9, 8, 1, 9, 12], 5, Random(1), below=True)
+    assert result.row == 2
+
+
+def test_a_table_that_is_not_a_power_of_two_never_returns_a_padded_row(context: Context) -> None:
+    # Unused addresses read zero, which is below the bound but is not a row in the table.
+    result = find_match(context, [9, 8, 7, 9, 12], 5, Random(1), below=True)
+    assert result.row is None
+
+
+def test_attempts_at_limit() -> None:
+    assert 0.75 ** attempts_at_limit(0.01) <= 0.01 < 0.75 ** (attempts_at_limit(0.01) - 1)
+    with pytest.raises(ValueError, match="chance of a miss"):
+        attempts_at_limit(0)
+
+
+@pytest.mark.parametrize(
+    ("table", "bound"), [([1], 0), ([], 0), ([1, -1], 0), ([1, 2], -1), ([1, 2**62], 0)]
+)
+def test_rejects_invalid_input(context: Context, table: list[int], bound: int) -> None:
+    with pytest.raises(ValueError, match=r"two rows|unsigned"):
+        find_match(context, table, bound, Random(0))
