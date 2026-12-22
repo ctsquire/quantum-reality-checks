@@ -12,7 +12,8 @@ the same assumptions for all of them. On one common machine model (fast gates, 1
 operations):
 
 - **Those two RSA designs become identical:** 6.6 million physical qubits and 2.8 days. They run the
-  same calculation. The whole difference between them is the hardware each paper assumes.
+  same calculation. The difference comes from the hardware, error correction and layout each paper
+  assumes, not from the calculation itself.
 - **Newer RSA methods save qubits.** The 2019 design needs 25 million physical qubits and the 2025
   one 6.6 million, on the same hardware.
 - **Elliptic curves need less.** The smallest elliptic curve design needs 4.2 million physical qubits
@@ -115,7 +116,7 @@ common results for those rows are upper limits too.
 **A bigger number in the common columns does not mean the paper is wrong.** The common model leaves
 out each paper's own improvements, such as denser error correction or doing many gates at once. That
 is the point: it shows how much of each saving comes from the calculation and how much from the
-hardware.
+hardware, error correction and layout.
 
 ## Does the machine model change the answer?
 
