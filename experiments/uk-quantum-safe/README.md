@@ -52,7 +52,7 @@ in 8. The last data sent the old way stays sensitive until 14 years from now. If
 sooner than that, the data is exposed.
 
 1. **How long data must stay secret** comes from [36 published UK
-   periods](data/README.md#uk_retentioncsv), mostly laws and NHS guidance. We could use 31.
+   periods](data/README.md#uk_retentioncsv), mostly laws and official guidance. We could use 31.
 2. **When the machine might exist** comes from [the expert survey](data/README.md#expert_timelinescsv).
    Experts chose bands, such as "about 50%". The survey averages them twice, using the low and then
    the high end of each band. We use both, so every result is a range.
