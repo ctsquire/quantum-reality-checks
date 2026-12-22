@@ -10,15 +10,19 @@ Schönberger, Trummer & Mauerer, "Quantum-Inspired Digital Annealing for Join Or
 - Section 4.3: the penalty weight is the largest possible cost plus a little (A = C_max + ε), so
   breaking a rule can never pay off.
 
-Two things differ from the paper. The last join always holds every table, so it gets no choices.
-And the paper approximates the cost with thresholds, extra choices for each join condition and
-extra "buffer" choices (Section 4.2). Here the cost needs no extra choices, because it is one of:
+The last join always holds every table, so it gets no choices. The paper's own count of its
+variables, (R + P)(J - 1) in Section 4.3, leaves it out too.
+
+The cost differs from the paper, which approximates it with thresholds, extra choices for each join
+condition and extra "buffer" choices (Section 4.2). Here it needs no extra choices, because it is
+one of:
 
 - ``"log"``: the logarithm of every join's row count, added up. This is the paper's LogIntCard
   (Section 4.2.1), with its predicate choice paj(p, j) replaced by the product of the two table
   choices that it stands for. It works for any number of tables but is not the usual cost.
 - ``"c_out"``: the usual cost, the row counts themselves added up, with no approximation. This
-  works for up to five tables. See ``_c_out_terms`` for why.
+  works for up to five tables (see ``_c_out_terms``), unless the tables are so large that rounding
+  could change which order is best (see ``_check_precision``).
 """
 
 from __future__ import annotations
@@ -32,7 +36,12 @@ from typing import Literal, TypeAlias
 import numpy as np
 import numpy.typing as npt
 
-from reality_checks.query_optimiser.joins import JoinQuery, Measure, row_count
+from reality_checks.query_optimiser.joins import (
+    JoinQuery,
+    Measure,
+    left_deep_orders,
+    row_count,
+)
 
 Floats: TypeAlias = npt.NDArray[np.float64]
 Cost: TypeAlias = Literal["c_out", "log"]
@@ -40,6 +49,10 @@ Cost: TypeAlias = Literal["c_out", "log"]
 MEASURES: dict[Cost, Measure] = {"c_out": row_count, "log": math.log10}
 #: Beyond this, a table of every assignment's energy would not fit in ordinary memory.
 MOST_QUBITS_TO_ENUMERATE = 26
+
+
+class PrecisionError(ValueError):
+    """The costs are too small beside the penalty for ordinary (64-bit) numbers to hold both."""
 
 
 @dataclass(frozen=True)
@@ -63,6 +76,18 @@ class Qubo:
     coefficients: Floats
     offset: float
     penalty: float
+
+    @property
+    def rounding_error(self) -> float:
+        """The furthest that rounding can move an energy, here or in the ±1 form.
+
+        Each addition or multiplication is wrong by at most half of ``eps`` times the numbers in
+        it. Building and adding up the score puts no number through more than about 4 operations
+        per choice, plus a few. The sizes of all the numbers together limit any partial sum.
+        """
+        operations = 4 * len(self.choices) + 16
+        largest_sum = abs(self.offset) + float(np.abs(self.coefficients).sum())
+        return operations * float(np.finfo(np.float64).eps) / 2 * largest_sum
 
     def energies(self, assignments: npt.ArrayLike) -> Floats:
         """The energy of each row of 0s and 1s."""
@@ -158,12 +183,43 @@ def _c_out_terms(query: JoinQuery, size: int) -> _JoinTerms:
     return _JoinTerms(float(constant), linear, pairs, 0.0, float(highest))
 
 
+def _check_precision(query: JoinQuery, qubo: Qubo) -> None:
+    """Refuse an exact C_out encoding if rounding could change which order is best.
+
+    Costs are stored in the same numbers as the penalty, which can be a trillion times larger, so
+    their last digits are lost. That is harmless while the best order beats the next by more than
+    the error on both. There are at most 60 orders to look at, because this encoding stops at five
+    tables. The last join costs the same for every order, so it is left out.
+    """
+    costs = []
+    for order in left_deep_orders(len(query.tables)):
+        members, cost = 1 << order[0], 0.0
+        for table in order[1:-1]:
+            members |= 1 << table
+            cost += query.sizes[members]
+        costs.append(cost)
+    best = min(costs)
+    # Orders with truly equal costs can differ in the last few digits. Either is a right answer.
+    tie = best * (1 + 64 * float(np.finfo(np.float64).eps))
+    gap = min((cost - best for cost in costs if cost > tie), default=math.inf)
+    if gap <= 2 * qubo.rounding_error:
+        raise PrecisionError(
+            f"These tables are too large for the exact C_out encoding. The two cheapest orders "
+            f"differ by {gap:.3g} rows, but rounding can move each score by up to "
+            f"{qubo.rounding_error:.3g}. Use the log cost instead."
+        )
+
+
 def encode(query: JoinQuery, cost: Cost) -> Qubo:
     """Build the QUBO. For every valid order its energy, offset included, is the plan's cost.
 
     There is one choice per table and join, except for the last join: choice
     ``(join - 1) * tables + table`` says whether that table is present in that join. The constant
     part, ``offset``, is the same for every order, so an optimiser may ignore it.
+
+    Raises PrecisionError if ``"c_out"`` would be too inexact. The log cost needs no such check:
+    its penalty is only a few times its costs, so rounding cannot shift an order's row counts by
+    more than a tiny share.
     """
     count = len(query.tables)
     if count < 3:
@@ -191,7 +247,10 @@ def encode(query: JoinQuery, cost: Cost) -> Qubo:
             coefficients[before, before] += penalty * np.eye(count)
             coefficients[before, here] -= penalty * np.eye(count)
     choices = tuple(f"{table} is in join {join}" for join in joins for table in query.tables)
-    return Qubo(choices, coefficients, offset, penalty)
+    qubo = Qubo(choices, coefficients, offset, penalty)
+    if cost == "c_out":
+        _check_precision(query, qubo)
+    return qubo
 
 
 def order_to_bits(order: Sequence[int]) -> tuple[int, ...]:

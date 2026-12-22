@@ -36,6 +36,7 @@ from reality_checks.query_optimiser.qubo import (
     MEASURES,
     Cost,
     Floats,
+    PrecisionError,
     Qubo,
     encode,
     order_to_bits,
@@ -163,17 +164,30 @@ def check_encodings(instances: Sequence[dict[str, Any]]) -> list[dict[str, Any]]
     return records
 
 
+def exact_encoding_refuses(query: JoinQuery) -> bool:
+    """Whether the tables are too large for the exact C_out encoding's arithmetic."""
+    try:
+        encode(query, "c_out")
+    except PrecisionError:
+        return True
+    return False
+
+
 def measure_agreement() -> list[dict[str, Any]]:
-    """How often the best order by log cost is also the best by the usual cost."""
+    """How often the best order by log cost is also the best by the usual cost.
+
+    Also counts the queries that the exact encoding refuses. It never covers six tables.
+    """
     random = Random(SEED)
     records = []
     for count in (3, 4, 5, 6):
         for shape in get_args(Shape):
-            ratios = []
+            ratios, refused = [], 0
             for _ in range(RANDOM_QUERIES):
                 query = random_query(count, shape, random)
                 chosen = plan_cost(query, left_deep(log_choice(query)))
                 ratios.append(chosen / plan_cost(query, best_plan(query)))
+                refused += count <= 5 and exact_encoding_refuses(query)
             records.append(
                 {
                     "tables": count,
@@ -182,6 +196,7 @@ def measure_agreement() -> list[dict[str, Any]]:
                     "log_choice_is_best": sum(ratio <= SAME for ratio in ratios),
                     "within_twice_the_best_cost": sum(ratio <= 2 for ratio in ratios),
                     "worst_ratio_to_best_cost": round(max(ratios), 2),
+                    "exact_encoding_refused": refused if count <= 5 else "",
                 }
             )
     return records

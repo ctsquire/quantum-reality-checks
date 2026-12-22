@@ -32,7 +32,8 @@ two tables and adds one table at a time. A plan of any shape may also join two g
 | Q7 | 6 | 110,458 | 110,458 | 115,232 | 0.19 ms | 16.4 ms |
 
 Costs are estimated rows, all scored by the same formula. Times are the middle of nine runs on a
-four-core GitHub machine. The run time includes planning.
+four-core GitHub machine. The run time includes planning. These are cut-down queries that only count
+the joined rows (`SELECT count(*)`), so they are not run times for the real TPC-H questions.
 
 - **Left-deep plans can miss the best plan.** For Q2 the best one costs twice as much as DuckDB's.
   The quantum encoding here can only describe left-deep plans.
@@ -59,7 +60,7 @@ scores that need none:
 
 | Score | What the QUBO's energy equals | Works for |
 |---|---|---|
-| `c_out` | C_out itself, with no approximation | 3 to 5 tables |
+| `c_out` | C_out itself, with no approximation | 3 to 5 tables, unless they are too large (see the limits below) |
 | `log` | The **logarithm** of each join's row count, added up | Any number of tables |
 
 **Why C_out fits up to five tables.** When a join holds exactly two tables, each pair can carry its
@@ -103,18 +104,25 @@ and deliberately awkward ones:
 | 6 | 24 | 16,777,216 | 360 | 44 (Q7) or 48 (Q5) |
 
 Swapping the first two tables changes nothing, so half of all orders are duplicates. The last join
-always holds every table, so it needs no choices.
+always holds every table, so it needs no choices. The paper's count leaves it out too.
 
 The penalty is worked out, not guessed. As in Section 4.3 of the paper, it is the largest possible
 cost plus a little, so no saving can pay for breaking a rule.
 
 ## What this does and doesn't show
 
-- **Exact C_out is hard on quantum hardware.** Its penalty must exceed the worst order's cost, which
-  is enormous. For Q10 it is about 700,000 times the best cost, so the differences that matter are
-  tiny beside it. For the log score the penalty is 2 to 10 times the best cost.
-- The paper notes that smaller penalties often work in practice. They would break the promise that
-  every invalid answer scores worse, so they are not used here.
+- **Exact C_out is likely to be hard on quantum hardware**, though this has not been tested. Its
+  penalty must exceed the worst order's cost, which is enormous. For Q10 it is about 700,000 times
+  the best cost, so the differences that matter are tiny beside it. For the log score the penalty is
+  2 to 10 times the best cost.
+- **Exact C_out also runs out of digits on large tables.** Ordinary computer numbers hold about 16
+  digits. When the penalty is a trillion times the cost, the last digits of the cost are rounded
+  away and the wrong order can come out best. `encode` works out the largest possible rounding error
+  and refuses, with a clear message, if that could change the best order. The limit is cautious: it
+  refused 66 of the 600 random five-table queries, 2 of the 600 with four tables and none with
+  three. It gets worse with bigger tables. None of the TPC-H queries here is affected.
+- The paper recommends finding a suitable, smaller penalty by experiment. That would give up the
+  promise that every invalid answer scores worse, so it is not done here.
 - All costs are **estimates**. Q2 was expected to return 5,131 rows and really returned 642. A better
   score does not always mean a faster query, and only DuckDB's own plans were run.
 - Row counts are modelled as table sizes multiplied by one share per join condition. DuckDB's own
@@ -122,6 +130,8 @@ cost plus a little, so no saving can pay for breaking a rule.
   because it expects 278,397 final rows. The model expects 10,707 and the true answer is 7,243.
 - The queries are simplified: subqueries are dropped, one condition in Q5 is written in an
   equivalent way, and Q7 keeps one of its two country pairings.
+- Two TPC-H queries of this size are left out. Q18 joins the same three tables as Q3, and its only
+  filter is a subquery, so without it there is little new to test. Q9 is explained next.
 - The model only knows the conditions a query spells out. If a = b and b = c, it does not notice
   that a = c. In Q5 a test shows this does not change the best order. Q9 is left out because
   DuckDB's plan relies on such a hidden condition and would be scored unfairly.

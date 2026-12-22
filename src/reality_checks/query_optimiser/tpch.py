@@ -44,11 +44,12 @@ class Source:
 CUSTOMER_ORDERS = {("customer", "orders"): "c_custkey = o_custkey"}
 ORDER_LINES = {("orders", "lineitem"): "l_orderkey = o_orderkey"}
 
-#: TPC-H questions with three to six tables. In Q5, `c_nationkey = s_nationkey` is written as the
-#: equivalent `c_nationkey = n_nationkey`, which is how DuckDB runs it. Q7 keeps one of its two
-#: country pairings, and `nation2` is a real copy of the nation table. Q9 is left out: its
+#: TPC-H questions with three to six tables. Q18 is left out because it joins the same three tables
+#: as Q3, and its only filter is a subquery, which is not kept here. Q9 is left out because its
 #: conditions imply two more (such as `ps_suppkey = s_suppkey`) that DuckDB uses and a plain
-#: product of selectivities would miss.
+#: product of selectivities would miss. In Q5, `c_nationkey = s_nationkey` is written as the
+#: equivalent `c_nationkey = n_nationkey`, which is how DuckDB runs it. Q7 keeps one of its two
+#: country pairings, and `nation2` is a real copy of the nation table.
 SOURCES = (
     Source(
         "Q3",

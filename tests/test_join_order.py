@@ -16,6 +16,7 @@ import duckdb
 import numpy as np
 import pytest
 
+from reality_checks.query_optimiser import qubo as qubo_module
 from reality_checks.query_optimiser import tpch
 from reality_checks.query_optimiser.joins import (
     JoinQuery,
@@ -32,6 +33,7 @@ from reality_checks.query_optimiser.joins import (
 from reality_checks.query_optimiser.qubo import (
     MEASURES,
     Cost,
+    PrecisionError,
     all_bits,
     bits_to_order,
     encode,
@@ -49,6 +51,7 @@ from join_order import (
     TIMINGS,
     check_encodings,
     compare_plans,
+    exact_encoding_refuses,
     main,
     measure_agreement,
     read_instances,
@@ -62,17 +65,22 @@ RANDOM = [
     for shape in get_args(Shape)
     for seed in range(3)
 ]
+#: One made-up query is too lopsided for the exact encoding. Refusals have their own tests, and the
+#: committed benchmark queries must never be refused.
+REFUSED = [query for query in RANDOM if exact_encoding_refuses(query)]
 #: Extremes that could upset the penalty: nothing to choose between, and very lopsided tables.
 AWKWARD = [
     JoinQuery("all alike", ("a", "b", "c", "d"), (1, 1, 1, 1), {}),
     JoinQuery("no conditions", ("a", "b", "c", "d"), (1, 10**6, 2, 10**5), {}),
     JoinQuery("harsh", ("a", "b", "c", "d"), (10**6,) * 4, {(0, 1): 1e-12, (2, 3): 1e-12}),
+    # An invalid answer's log cost can fall far below zero here, and the penalty must cover that.
+    JoinQuery("tiny", ("a", "b", "c"), (10**4,) * 3, dict.fromkeys([(0, 1), (0, 2), (1, 2)], 1e-8)),
 ]
 CASES = [
     pytest.param(query, cost, id=f"{query.name}-{len(query.tables)}-{number}-{cost}")
     for number, query in enumerate((*BENCHMARK, *RANDOM, *AWKWARD))
     for cost in get_args(Cost)
-    if cost == "log" or len(query.tables) <= 5
+    if cost == "log" or (len(query.tables) <= 5 and query not in REFUSED)
 ]
 
 
@@ -111,7 +119,9 @@ def test_the_energy_of_every_order_is_its_cost(query: JoinQuery, cost: Cost) -> 
     energies = qubo.energies([order_to_bits(order) for order in orders])
     costs = [slow_cost(query, order, cost) for order in orders]
     # The offset is the stated constant. Rounding error grows with the penalty, not the cost.
-    assert energies == pytest.approx(costs, rel=1e-9, abs=1e-13 * qubo.penalty)
+    assert energies == pytest.approx(costs, rel=1e-12, abs=qubo.rounding_error)
+    # Whatever the rounding, the lowest energy must still belong to a cheapest order.
+    assert costs[int(energies.argmin())] == pytest.approx(min(costs), rel=1e-12)
 
 
 @pytest.mark.parametrize(("query", "cost"), CASES)
@@ -126,7 +136,7 @@ def test_every_invalid_assignment_scores_worse_than_every_valid_one(
     # The same gap as the derivation promises, less a little for rounding.
     assert invalid.min() - valid.max() >= 0.99
     exact = plan_cost(query, best_plan(query, MEASURES[cost]), MEASURES[cost])
-    assert valid.min() == pytest.approx(exact, rel=1e-9, abs=1e-13 * qubo.penalty)
+    assert valid.min() == pytest.approx(exact, rel=1e-12, abs=qubo.rounding_error)
 
 
 @pytest.mark.parametrize("count", [3, 4, 5])
@@ -157,14 +167,14 @@ def test_both_ways_of_listing_energies_and_the_ising_form_agree(cost: Cost) -> N
     qubo = encode(random_query(4, "cycle", Random(1)), cost)
     bits = all_bits(8)
     energies = qubo.energies(bits)
-    rounding = 1e-12 * qubo.penalty
-    assert qubo.every_energy() == pytest.approx(energies, rel=1e-9, abs=rounding)
+    rounding = qubo.rounding_error
+    assert qubo.every_energy() == pytest.approx(energies, rel=1e-12, abs=rounding)
     ising = qubo.to_ising()
     spins = 1 - 2 * bits
     from_spins = (
         ising.constant + spins @ ising.fields + ((spins @ ising.couplings) * spins).sum(axis=1)
     )
-    assert from_spins == pytest.approx(energies, rel=1e-9, abs=rounding)
+    assert from_spins == pytest.approx(energies, rel=1e-12, abs=rounding)
     assert not np.tril(ising.couplings).any()
 
 
@@ -217,6 +227,48 @@ def test_the_condition_q5_leaves_unstated_does_not_change_its_best_order() -> No
     best = min(true_cost(order) for order in permutations(range(6)))
     assert true_cost(leaves(best_plan(query))) == pytest.approx(best)
     assert plan_cost(query, best_plan(query)) == pytest.approx(best)
+
+
+def large_key_join(random: Random) -> JoinQuery:
+    """Five tables of 10,000 to 1,000,000,000 rows, each joined to the next by a key."""
+    rows = tuple(float(round(10 ** random.uniform(4, 9))) for _ in range(5))
+    shares = {(a, a + 1): 1 / max(rows[a], rows[a + 1]) for a in range(4)}
+    return JoinQuery("large", ("a", "b", "c", "d", "e"), rows, shares)
+
+
+@pytest.mark.parametrize("kind", ["large key joins", "random"])
+def test_the_exact_encoding_refuses_whenever_rounding_picks_a_worse_order(
+    kind: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    random = Random(37)
+    if kind == "random":
+        queries = [random_query(5, shape, random) for shape in get_args(Shape) for _ in range(300)]
+    else:
+        queries = [large_key_join(random) for _ in range(300)]
+    refused = [exact_encoding_refuses(query) for query in queries]
+    monkeypatch.setattr(qubo_module, "_check_precision", lambda query, qubo: None)
+    orders = list(permutations(range(5)))
+    wrong = []
+    for query in queries:
+        energies = encode(query, "c_out").energies([order_to_bits(order) for order in orders])
+        # Leave out the last join. It is the same for every order, and can hide the difference.
+        costs = [
+            sum(query.sizes[sum(1 << t for t in order[:joined])] for joined in (2, 3, 4))
+            for order in orders
+        ]
+        wrong.append(costs[int(energies.argmin())] > min(costs) * (1 + 1e-12))
+    print(f"{kind}: {sum(wrong)} of {len(wrong)} wrong unchecked, {sum(refused)} refused")
+    assert any(wrong)
+    assert not all(refused)
+    assert all(no for bad, no in zip(wrong, refused, strict=True) if bad)
+
+
+def test_the_refusal_says_what_to_do() -> None:
+    assert len(REFUSED) == 1
+    query = REFUSED[0]
+    with pytest.raises(PrecisionError, match="Use the log cost"):
+        encode(query, "c_out")
+    assert encode(query, "log").rounding_error < 1e-9
 
 
 def test_six_tables_are_beyond_the_exact_encoding() -> None:
@@ -309,6 +361,24 @@ def test_instances_hold_the_estimates_and_plan_duckdb_gives() -> None:
     for timing in timings:
         assert timing.repeats == 3
         assert 0 <= timing.fastest_ms <= timing.median_ms <= timing.slowest_ms
+
+
+@pytest.mark.parametrize(
+    ("condition", "own_step"),
+    [("c_mktsegment LIKE '%BUILD%'", False), ("c_custkey > c_nationkey", True)],
+)
+def test_table_estimates_include_every_filter(condition: str, own_step: bool) -> None:
+    """DuckDB runs some filters while reading the table, and others as a step of their own."""
+    source = tpch.Source("filtered", {"customer": condition}, {})
+    with tiny_tpch() as connection:
+        connection.execute("ALTER TABLE customer ADD COLUMN c_nationkey INTEGER DEFAULT 3")
+        sql = source.sql(select="*")
+        text = connection.execute(f"EXPLAIN {sql}").fetchall()[0][1]
+        rows = tpch.explain(connection, sql).rows
+        unfiltered = tpch.explain(connection, "SELECT * FROM customer").rows
+    assert ("FILTER" in text) == own_step
+    assert unfiltered == 100
+    assert rows == 20  # DuckDB assumes that such a filter keeps one row in five
 
 
 def test_a_plan_that_misses_a_table_is_refused() -> None:
