@@ -1,0 +1,73 @@
+rows,distribution,query,repeats,median_ms,fastest_ms,slowest_ms,sample_rows,error_points,empty_samples,cpu,logical_cores,memory_gib,duckdb_version,source
+100000,uniform,first match,9,0.3466,0.2616,3.2033,,,,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706
+100000,uniform,no match,9,0.352,0.2713,0.3783,,,,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706
+100000,uniform,"first match, blocks skipped",9,0.3536,0.2545,1.276,,,,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706
+100000,uniform,minimum,9,0.3643,0.3438,3.1469,,,,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706
+100000,uniform,count,9,0.348,0.3117,0.483,,,,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706
+100000,uniform,"block sample, 10,000 rows",25,0.3862,0.2811,1.7872,11726,0.2558,0,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706
+100000,uniform,"row sample, 10,000 rows",25,1.3146,0.9255,3.2768,10000,0.3592,0,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706
+100000,skewed,first match,9,0.4035,0.3719,0.4326,,,,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706
+100000,skewed,no match,9,0.4087,0.3731,0.4507,,,,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706
+100000,skewed,"first match, blocks skipped",9,0.3765,0.3483,0.4069,,,,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706
+100000,skewed,minimum,9,0.3749,0.3491,0.421,,,,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706
+100000,skewed,count,9,0.4488,0.4182,0.4813,,,,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706
+100000,skewed,"block sample, 10,000 rows",25,0.4035,0.3336,0.495,11726,0.3161,0,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706
+100000,skewed,"row sample, 10,000 rows",25,0.9712,0.8894,1.3703,10000,0.2461,0,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706
+1000000,uniform,first match,9,0.5464,0.5131,0.5958,,,,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706
+1000000,uniform,no match,9,0.5149,0.4723,0.5994,,,,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706
+1000000,uniform,"first match, blocks skipped",9,0.2554,0.2452,0.295,,,,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706
+1000000,uniform,minimum,9,0.4519,0.4356,0.4739,,,,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706
+1000000,uniform,count,9,0.5894,0.5709,0.6206,,,,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706
+1000000,uniform,"block sample, 10,000 rows",25,0.3154,0.2651,0.3674,10568,0.2444,0,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706
+1000000,uniform,"row sample, 10,000 rows",25,5.7508,5.5215,7.6155,10000,0.336,0,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706
+1000000,uniform,"block sample, 100,000 rows",25,0.3758,0.3468,0.4199,105277,0.0707,0,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706
+1000000,uniform,"row sample, 100,000 rows",25,59.4171,56.9131,69.7357,100000,0.0898,0,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706
+1000000,skewed,first match,9,0.5368,0.5267,0.5684,,,,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706
+1000000,skewed,no match,9,0.499,0.4748,0.513,,,,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706
+1000000,skewed,"first match, blocks skipped",9,0.2625,0.2484,0.2771,,,,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706
+1000000,skewed,minimum,9,0.4733,0.4308,0.5601,,,,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706
+1000000,skewed,count,9,0.5638,0.5548,0.5909,,,,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706
+1000000,skewed,"block sample, 10,000 rows",25,0.3016,0.2789,0.3834,11288,0.2697,1,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706
+1000000,skewed,"row sample, 10,000 rows",25,6.0253,5.8103,7.6871,10000,0.2448,0,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706
+1000000,skewed,"block sample, 100,000 rows",25,0.3969,0.3455,0.4554,106296,0.0743,0,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706
+1000000,skewed,"row sample, 100,000 rows",25,57.3519,54.5936,65.638,100000,0.091,0,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706
+10000000,uniform,first match,9,3.4047,3.2975,3.8657,,,,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706
+10000000,uniform,no match,9,3.2227,3.1517,3.3715,,,,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706
+10000000,uniform,"first match, blocks skipped",9,0.2661,0.2442,0.3117,,,,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706
+10000000,uniform,minimum,9,2.8298,2.7776,2.977,,,,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706
+10000000,uniform,count,9,3.7595,3.6545,3.9033,,,,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706
+10000000,uniform,"block sample, 10,000 rows",25,0.3908,0.3446,0.4372,13312,0.2963,7,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706
+10000000,uniform,"row sample, 10,000 rows",25,11.6569,11.0407,16.545,10000,0.3036,0,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706
+10000000,uniform,"block sample, 100,000 rows",25,0.4338,0.3973,0.4888,96748,0.0853,0,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706
+10000000,uniform,"row sample, 100,000 rows",25,105.9934,103.2589,122.9132,100000,0.0921,0,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706
+10000000,uniform,"block sample, 1,000,000 rows",25,1.049,0.936,2.1591,999788,0.0338,0,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706
+10000000,skewed,first match,9,3.5809,3.466,3.8394,,,,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706
+10000000,skewed,no match,9,3.364,3.2503,3.5739,,,,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706
+10000000,skewed,"first match, blocks skipped",9,0.2681,0.2494,0.3347,,,,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706
+10000000,skewed,minimum,9,2.8931,2.802,2.9988,,,,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706
+10000000,skewed,count,9,3.8236,3.7402,3.8801,,,,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706
+10000000,skewed,"block sample, 10,000 rows",25,0.3852,0.3423,0.4641,12971,0.2632,7,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706
+10000000,skewed,"row sample, 10,000 rows",25,11.8943,11.0499,16.1973,10000,0.3121,0,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706
+10000000,skewed,"block sample, 100,000 rows",25,0.455,0.396,0.498,97388,0.102,0,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706
+10000000,skewed,"row sample, 100,000 rows",25,106.1577,102.4642,150.4037,100000,0.0983,0,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706
+10000000,skewed,"block sample, 1,000,000 rows",25,0.9818,0.8708,1.1212,999311,0.0339,0,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706
+100000000,uniform,first match,9,30.4301,30.0639,33.39,,,,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706
+100000000,uniform,no match,9,29.0761,28.9651,29.2217,,,,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706
+100000000,uniform,"first match, blocks skipped",9,0.4723,0.4183,0.9773,,,,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706
+100000000,uniform,minimum,9,25.9978,25.5768,26.4131,,,,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706
+100000000,uniform,count,9,34.2294,33.9667,37.3305,,,,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706
+100000000,uniform,"block sample, 10,000 rows",25,1.0183,0.9769,1.5581,14108,0.2456,7,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706
+100000000,uniform,"row sample, 10,000 rows",25,32.7152,31.7114,55.9174,10000,0.2327,0,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706
+100000000,uniform,"block sample, 100,000 rows",25,1.055,1.0021,1.2741,98386,0.0844,0,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706
+100000000,uniform,"row sample, 100,000 rows",25,175.7164,169.27,185.7437,100000,0.1052,0,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706
+100000000,uniform,"block sample, 1,000,000 rows",25,1.6745,1.5683,2.0133,976425,0.0342,0,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706
+100000000,skewed,first match,9,30.935,30.2116,36.3445,,,,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706
+100000000,skewed,no match,9,28.8813,28.5787,30.5458,,,,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706
+100000000,skewed,"first match, blocks skipped",9,0.4944,0.4076,0.8548,,,,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706
+100000000,skewed,minimum,9,25.2417,24.9785,25.7636,,,,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706
+100000000,skewed,count,9,34.0173,32.7368,36.5919,,,,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706
+100000000,skewed,"block sample, 10,000 rows",25,1.0005,0.947,1.4899,14108,0.3355,7,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706
+100000000,skewed,"row sample, 10,000 rows",25,32.4711,31.0463,38.4455,10000,0.2844,0,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706
+100000000,skewed,"block sample, 100,000 rows",25,1.0642,1.0285,1.3418,98550,0.0973,0,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706
+100000000,skewed,"row sample, 100,000 rows",25,171.8183,160.8896,183.2548,100000,0.1256,0,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706
+100000000,skewed,"block sample, 1,000,000 rows",25,1.6781,1.5828,2.1928,972964,0.0294,0,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 50970076706
