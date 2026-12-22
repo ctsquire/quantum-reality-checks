@@ -1,0 +1,36 @@
+query,tables,step,repeats,median_ms,fastest_ms,slowest_ms,cpu,logical_cores,memory_gib,duckdb_version,source
+Q3,3,DuckDB chooses the join order,9,0.0807,0.0779,0.0845,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 51019602658
+Q3,3,DuckDB plans the query (EXPLAIN),9,0.7549,0.7385,0.8995,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 51019602658
+Q3,3,DuckDB plans and runs the query,9,17.6428,16.5405,22.8099,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 51019602658
+Q3,3,Python finds the best left-deep order,9,0.0079,0.007,0.0364,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 51019602658
+Q3,3,Python finds the best plan of any shape,9,0.0071,0.0067,0.0081,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 51019602658
+Q11,3,DuckDB chooses the join order,9,0.059,0.0495,0.0792,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 51019602658
+Q11,3,DuckDB plans the query (EXPLAIN),9,0.6163,0.6002,0.6493,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 51019602658
+Q11,3,DuckDB plans and runs the query,9,1.4036,1.3689,1.9189,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 51019602658
+Q11,3,Python finds the best left-deep order,9,0.0076,0.0069,0.013,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 51019602658
+Q11,3,Python finds the best plan of any shape,9,0.0072,0.0066,0.0081,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 51019602658
+Q10,4,DuckDB chooses the join order,9,0.1033,0.1003,0.1298,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 51019602658
+Q10,4,DuckDB plans the query (EXPLAIN),9,0.854,0.8378,1.074,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 51019602658
+Q10,4,DuckDB plans and runs the query,9,26.4555,26.0148,27.8922,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 51019602658
+Q10,4,Python finds the best left-deep order,9,0.0141,0.0132,0.0212,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 51019602658
+Q10,4,Python finds the best plan of any shape,9,0.0148,0.0143,0.0409,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 51019602658
+Q21,4,DuckDB chooses the join order,9,0.1092,0.1077,0.133,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 51019602658
+Q21,4,DuckDB plans the query (EXPLAIN),9,0.8846,0.8614,1.0175,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 51019602658
+Q21,4,DuckDB plans and runs the query,9,19.3362,18.7435,23.5428,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 51019602658
+Q21,4,Python finds the best left-deep order,9,0.0133,0.0126,0.0219,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 51019602658
+Q21,4,Python finds the best plan of any shape,9,0.014,0.0137,0.0149,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 51019602658
+Q2,5,DuckDB chooses the join order,9,0.1122,0.1005,0.1369,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 51019602658
+Q2,5,DuckDB plans the query (EXPLAIN),9,0.9518,0.942,1.0301,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 51019602658
+Q2,5,DuckDB plans and runs the query,9,2.3783,2.3189,3.1862,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 51019602658
+Q2,5,Python finds the best left-deep order,9,0.0276,0.0264,0.0353,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 51019602658
+Q2,5,Python finds the best plan of any shape,9,0.0337,0.0333,0.05,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 51019602658
+Q5,6,DuckDB chooses the join order,9,0.2692,0.2672,0.2777,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 51019602658
+Q5,6,DuckDB plans the query (EXPLAIN),9,1.3833,1.3182,1.5849,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 51019602658
+Q5,6,DuckDB plans and runs the query,9,18.8529,18.2064,21.1259,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 51019602658
+Q5,6,Python finds the best left-deep order,9,0.0588,0.0582,0.0669,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 51019602658
+Q5,6,Python finds the best plan of any shape,9,0.0926,0.0918,0.1027,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 51019602658
+Q7,6,DuckDB chooses the join order,9,0.1915,0.1779,0.2342,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 51019602658
+Q7,6,DuckDB plans the query (EXPLAIN),9,1.2433,1.1651,1.4545,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 51019602658
+Q7,6,DuckDB plans and runs the query,9,16.4403,15.989,16.9053,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 51019602658
+Q7,6,Python finds the best left-deep order,9,0.0586,0.0571,0.0662,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 51019602658
+Q7,6,Python finds the best plan of any shape,9,0.0913,0.0906,0.1,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 51019602658

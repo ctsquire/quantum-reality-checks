@@ -1,0 +1,715 @@
+{
+  "benchmark": "TPC-H, from DuckDB's tpch extension",
+  "scale_factor": 1,
+  "duckdb_version": "1.5.6",
+  "queries": [
+    {
+      "name": "Q3",
+      "sql": "SELECT count(*) FROM customer, orders, lineitem WHERE c_mktsegment = 'BUILDING' AND o_orderdate < DATE '1995-03-15' AND l_shipdate > DATE '1995-03-15' AND c_custkey = o_custkey AND l_orderkey = o_orderkey",
+      "tables": [
+        {
+          "name": "customer",
+          "filter": "c_mktsegment = 'BUILDING'",
+          "estimated_rows": 37500
+        },
+        {
+          "name": "orders",
+          "filter": "o_orderdate < DATE '1995-03-15'",
+          "estimated_rows": 300000
+        },
+        {
+          "name": "lineitem",
+          "filter": "l_shipdate > DATE '1995-03-15'",
+          "estimated_rows": 1200243
+        }
+      ],
+      "conditions": [
+        {
+          "tables": [
+            "customer",
+            "orders"
+          ],
+          "condition": "c_custkey = o_custkey",
+          "estimated_rows": 77032
+        },
+        {
+          "tables": [
+            "orders",
+            "lineitem"
+          ],
+          "condition": "l_orderkey = o_orderkey",
+          "estimated_rows": 241441
+        }
+      ],
+      "duckdb_plan": [
+        "lineitem",
+        [
+          "orders",
+          "customer"
+        ]
+      ],
+      "duckdb_joins": [
+        {
+          "tables": [
+            "orders",
+            "customer"
+          ],
+          "estimated_rows": 77032
+        },
+        {
+          "tables": [
+            "lineitem",
+            "orders",
+            "customer"
+          ],
+          "estimated_rows": 61996
+        }
+      ],
+      "actual_rows": 30519
+    },
+    {
+      "name": "Q11",
+      "sql": "SELECT count(*) FROM partsupp, supplier, nation WHERE n_name = 'GERMANY' AND ps_suppkey = s_suppkey AND s_nationkey = n_nationkey",
+      "tables": [
+        {
+          "name": "partsupp",
+          "filter": "",
+          "estimated_rows": 800000
+        },
+        {
+          "name": "supplier",
+          "filter": "",
+          "estimated_rows": 10000
+        },
+        {
+          "name": "nation",
+          "filter": "n_name = 'GERMANY'",
+          "estimated_rows": 1
+        }
+      ],
+      "conditions": [
+        {
+          "tables": [
+            "partsupp",
+            "supplier"
+          ],
+          "condition": "ps_suppkey = s_suppkey",
+          "estimated_rows": 934033
+        },
+        {
+          "tables": [
+            "supplier",
+            "nation"
+          ],
+          "condition": "s_nationkey = n_nationkey",
+          "estimated_rows": 384
+        }
+      ],
+      "duckdb_plan": [
+        "partsupp",
+        [
+          "supplier",
+          "nation"
+        ]
+      ],
+      "duckdb_joins": [
+        {
+          "tables": [
+            "supplier",
+            "nation"
+          ],
+          "estimated_rows": 384
+        },
+        {
+          "tables": [
+            "partsupp",
+            "supplier",
+            "nation"
+          ],
+          "estimated_rows": 35924
+        }
+      ],
+      "actual_rows": 31680
+    },
+    {
+      "name": "Q10",
+      "sql": "SELECT count(*) FROM customer, orders, lineitem, nation WHERE o_orderdate >= DATE '1993-10-01' AND o_orderdate < DATE '1994-01-01' AND l_returnflag = 'R' AND c_custkey = o_custkey AND l_orderkey = o_orderkey AND c_nationkey = n_nationkey",
+      "tables": [
+        {
+          "name": "customer",
+          "filter": "",
+          "estimated_rows": 150000
+        },
+        {
+          "name": "orders",
+          "filter": "o_orderdate >= DATE '1993-10-01' AND o_orderdate < DATE '1994-01-01'",
+          "estimated_rows": 300000
+        },
+        {
+          "name": "lineitem",
+          "filter": "l_returnflag = 'R'",
+          "estimated_rows": 2000405
+        },
+        {
+          "name": "nation",
+          "filter": "",
+          "estimated_rows": 25
+        }
+      ],
+      "conditions": [
+        {
+          "tables": [
+            "customer",
+            "orders"
+          ],
+          "condition": "c_custkey = o_custkey",
+          "estimated_rows": 308130
+        },
+        {
+          "tables": [
+            "orders",
+            "lineitem"
+          ],
+          "condition": "l_orderkey = o_orderkey",
+          "estimated_rows": 402403
+        },
+        {
+          "tables": [
+            "customer",
+            "nation"
+          ],
+          "condition": "c_nationkey = n_nationkey",
+          "estimated_rows": 144230
+        }
+      ],
+      "duckdb_plan": [
+        "lineitem",
+        [
+          "orders",
+          [
+            "customer",
+            "nation"
+          ]
+        ]
+      ],
+      "duckdb_joins": [
+        {
+          "tables": [
+            "customer",
+            "nation"
+          ],
+          "estimated_rows": 144230
+        },
+        {
+          "tables": [
+            "orders",
+            "customer",
+            "nation"
+          ],
+          "estimated_rows": 296279
+        },
+        {
+          "tables": [
+            "lineitem",
+            "orders",
+            "customer",
+            "nation"
+          ],
+          "estimated_rows": 397412
+        }
+      ],
+      "actual_rows": 114705
+    },
+    {
+      "name": "Q21",
+      "sql": "SELECT count(*) FROM supplier, lineitem, orders, nation WHERE l_receiptdate > l_commitdate AND o_orderstatus = 'F' AND n_name = 'SAUDI ARABIA' AND l_orderkey = o_orderkey AND s_suppkey = l_suppkey AND s_nationkey = n_nationkey",
+      "tables": [
+        {
+          "name": "supplier",
+          "filter": "",
+          "estimated_rows": 10000
+        },
+        {
+          "name": "lineitem",
+          "filter": "l_receiptdate > l_commitdate",
+          "estimated_rows": 1200243
+        },
+        {
+          "name": "orders",
+          "filter": "o_orderstatus = 'F'",
+          "estimated_rows": 750000
+        },
+        {
+          "name": "nation",
+          "filter": "n_name = 'SAUDI ARABIA'",
+          "estimated_rows": 1
+        }
+      ],
+      "conditions": [
+        {
+          "tables": [
+            "orders",
+            "lineitem"
+          ],
+          "condition": "l_orderkey = o_orderkey",
+          "estimated_rows": 603604
+        },
+        {
+          "tables": [
+            "supplier",
+            "lineitem"
+          ],
+          "condition": "s_suppkey = l_suppkey",
+          "estimated_rows": 1401334
+        },
+        {
+          "tables": [
+            "supplier",
+            "nation"
+          ],
+          "condition": "s_nationkey = n_nationkey",
+          "estimated_rows": 384
+        }
+      ],
+      "duckdb_plan": [
+        "orders",
+        [
+          "lineitem",
+          [
+            "supplier",
+            "nation"
+          ]
+        ]
+      ],
+      "duckdb_joins": [
+        {
+          "tables": [
+            "supplier",
+            "nation"
+          ],
+          "estimated_rows": 384
+        },
+        {
+          "tables": [
+            "lineitem",
+            "supplier",
+            "nation"
+          ],
+          "estimated_rows": 53897
+        },
+        {
+          "tables": [
+            "orders",
+            "lineitem",
+            "supplier",
+            "nation"
+          ],
+          "estimated_rows": 27105
+        }
+      ],
+      "actual_rows": 75871
+    },
+    {
+      "name": "Q2",
+      "sql": "SELECT count(*) FROM part, supplier, partsupp, nation, region WHERE p_size = 15 AND p_type LIKE '%BRASS' AND r_name = 'EUROPE' AND p_partkey = ps_partkey AND s_suppkey = ps_suppkey AND s_nationkey = n_nationkey AND n_regionkey = r_regionkey",
+      "tables": [
+        {
+          "name": "part",
+          "filter": "p_size = 15 AND p_type LIKE '%BRASS'",
+          "estimated_rows": 4445
+        },
+        {
+          "name": "supplier",
+          "filter": "",
+          "estimated_rows": 10000
+        },
+        {
+          "name": "partsupp",
+          "filter": "",
+          "estimated_rows": 800000
+        },
+        {
+          "name": "nation",
+          "filter": "",
+          "estimated_rows": 25
+        },
+        {
+          "name": "region",
+          "filter": "r_name = 'EUROPE'",
+          "estimated_rows": 1
+        }
+      ],
+      "conditions": [
+        {
+          "tables": [
+            "part",
+            "partsupp"
+          ],
+          "condition": "p_partkey = ps_partkey",
+          "estimated_rows": 22854
+        },
+        {
+          "tables": [
+            "supplier",
+            "partsupp"
+          ],
+          "condition": "s_suppkey = ps_suppkey",
+          "estimated_rows": 934033
+        },
+        {
+          "tables": [
+            "supplier",
+            "nation"
+          ],
+          "condition": "s_nationkey = n_nationkey",
+          "estimated_rows": 9615
+        },
+        {
+          "tables": [
+            "nation",
+            "region"
+          ],
+          "condition": "n_regionkey = r_regionkey",
+          "estimated_rows": 5
+        }
+      ],
+      "duckdb_plan": [
+        [
+          "partsupp",
+          "part"
+        ],
+        [
+          "supplier",
+          [
+            "nation",
+            "region"
+          ]
+        ]
+      ],
+      "duckdb_joins": [
+        {
+          "tables": [
+            "partsupp",
+            "part"
+          ],
+          "estimated_rows": 22854
+        },
+        {
+          "tables": [
+            "nation",
+            "region"
+          ],
+          "estimated_rows": 5
+        },
+        {
+          "tables": [
+            "supplier",
+            "nation",
+            "region"
+          ],
+          "estimated_rows": 1923
+        },
+        {
+          "tables": [
+            "partsupp",
+            "part",
+            "supplier",
+            "nation",
+            "region"
+          ],
+          "estimated_rows": 5131
+        }
+      ],
+      "actual_rows": 642
+    },
+    {
+      "name": "Q5",
+      "sql": "SELECT count(*) FROM customer, orders, lineitem, supplier, nation, region WHERE o_orderdate >= DATE '1994-01-01' AND o_orderdate < DATE '1995-01-01' AND r_name = 'ASIA' AND c_custkey = o_custkey AND l_orderkey = o_orderkey AND l_suppkey = s_suppkey AND c_nationkey = n_nationkey AND s_nationkey = n_nationkey AND n_regionkey = r_regionkey",
+      "tables": [
+        {
+          "name": "customer",
+          "filter": "",
+          "estimated_rows": 150000
+        },
+        {
+          "name": "orders",
+          "filter": "o_orderdate >= DATE '1994-01-01' AND o_orderdate < DATE '1995-01-01'",
+          "estimated_rows": 300000
+        },
+        {
+          "name": "lineitem",
+          "filter": "",
+          "estimated_rows": 6001215
+        },
+        {
+          "name": "supplier",
+          "filter": "",
+          "estimated_rows": 10000
+        },
+        {
+          "name": "nation",
+          "filter": "",
+          "estimated_rows": 25
+        },
+        {
+          "name": "region",
+          "filter": "r_name = 'ASIA'",
+          "estimated_rows": 1
+        }
+      ],
+      "conditions": [
+        {
+          "tables": [
+            "customer",
+            "orders"
+          ],
+          "condition": "c_custkey = o_custkey",
+          "estimated_rows": 308130
+        },
+        {
+          "tables": [
+            "orders",
+            "lineitem"
+          ],
+          "condition": "l_orderkey = o_orderkey",
+          "estimated_rows": 1207209
+        },
+        {
+          "tables": [
+            "lineitem",
+            "supplier"
+          ],
+          "condition": "l_suppkey = s_suppkey",
+          "estimated_rows": 7006672
+        },
+        {
+          "tables": [
+            "customer",
+            "nation"
+          ],
+          "condition": "c_nationkey = n_nationkey",
+          "estimated_rows": 144230
+        },
+        {
+          "tables": [
+            "supplier",
+            "nation"
+          ],
+          "condition": "s_nationkey = n_nationkey",
+          "estimated_rows": 9615
+        },
+        {
+          "tables": [
+            "nation",
+            "region"
+          ],
+          "condition": "n_regionkey = r_regionkey",
+          "estimated_rows": 5
+        }
+      ],
+      "duckdb_plan": [
+        [
+          "lineitem",
+          [
+            "orders",
+            [
+              "customer",
+              [
+                "nation",
+                "region"
+              ]
+            ]
+          ]
+        ],
+        "supplier"
+      ],
+      "duckdb_joins": [
+        {
+          "tables": [
+            "nation",
+            "region"
+          ],
+          "estimated_rows": 5
+        },
+        {
+          "tables": [
+            "customer",
+            "nation",
+            "region"
+          ],
+          "estimated_rows": 28846
+        },
+        {
+          "tables": [
+            "orders",
+            "customer",
+            "nation",
+            "region"
+          ],
+          "estimated_rows": 59255
+        },
+        {
+          "tables": [
+            "lineitem",
+            "orders",
+            "customer",
+            "nation",
+            "region"
+          ],
+          "estimated_rows": 238447
+        },
+        {
+          "tables": [
+            "lineitem",
+            "orders",
+            "customer",
+            "nation",
+            "region",
+            "supplier"
+          ],
+          "estimated_rows": 278397
+        }
+      ],
+      "actual_rows": 7243
+    },
+    {
+      "name": "Q7",
+      "sql": "SELECT count(*) FROM supplier, lineitem, orders, customer, nation, nation2 WHERE l_shipdate BETWEEN DATE '1995-01-01' AND DATE '1996-12-31' AND nation.n_name = 'FRANCE' AND nation2.n_name = 'GERMANY' AND c_custkey = o_custkey AND l_orderkey = o_orderkey AND s_suppkey = l_suppkey AND s_nationkey = nation.n_nationkey AND c_nationkey = nation2.n_nationkey",
+      "tables": [
+        {
+          "name": "supplier",
+          "filter": "",
+          "estimated_rows": 10000
+        },
+        {
+          "name": "lineitem",
+          "filter": "l_shipdate BETWEEN DATE '1995-01-01' AND DATE '1996-12-31'",
+          "estimated_rows": 1200243
+        },
+        {
+          "name": "orders",
+          "filter": "",
+          "estimated_rows": 1500000
+        },
+        {
+          "name": "customer",
+          "filter": "",
+          "estimated_rows": 150000
+        },
+        {
+          "name": "nation",
+          "filter": "nation.n_name = 'FRANCE'",
+          "estimated_rows": 1
+        },
+        {
+          "name": "nation2",
+          "filter": "nation2.n_name = 'GERMANY'",
+          "estimated_rows": 1
+        }
+      ],
+      "conditions": [
+        {
+          "tables": [
+            "customer",
+            "orders"
+          ],
+          "condition": "c_custkey = o_custkey",
+          "estimated_rows": 1540652
+        },
+        {
+          "tables": [
+            "orders",
+            "lineitem"
+          ],
+          "condition": "l_orderkey = o_orderkey",
+          "estimated_rows": 1207209
+        },
+        {
+          "tables": [
+            "supplier",
+            "lineitem"
+          ],
+          "condition": "s_suppkey = l_suppkey",
+          "estimated_rows": 1401334
+        },
+        {
+          "tables": [
+            "supplier",
+            "nation"
+          ],
+          "condition": "s_nationkey = nation.n_nationkey",
+          "estimated_rows": 384
+        },
+        {
+          "tables": [
+            "customer",
+            "nation2"
+          ],
+          "condition": "c_nationkey = nation2.n_nationkey",
+          "estimated_rows": 5769
+        }
+      ],
+      "duckdb_plan": [
+        [
+          "lineitem",
+          [
+            "orders",
+            [
+              "customer",
+              "nation2"
+            ]
+          ]
+        ],
+        [
+          "supplier",
+          "nation"
+        ]
+      ],
+      "duckdb_joins": [
+        {
+          "tables": [
+            "customer",
+            "nation2"
+          ],
+          "estimated_rows": 5769
+        },
+        {
+          "tables": [
+            "orders",
+            "customer",
+            "nation2"
+          ],
+          "estimated_rows": 59255
+        },
+        {
+          "tables": [
+            "lineitem",
+            "orders",
+            "customer",
+            "nation2"
+          ],
+          "estimated_rows": 47689
+        },
+        {
+          "tables": [
+            "supplier",
+            "nation"
+          ],
+          "estimated_rows": 384
+        },
+        {
+          "tables": [
+            "lineitem",
+            "orders",
+            "customer",
+            "nation2",
+            "supplier",
+            "nation"
+          ],
+          "estimated_rows": 2141
+        }
+      ],
+      "actual_rows": 3014
+    }
+  ]
+}
