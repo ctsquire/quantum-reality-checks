@@ -48,9 +48,9 @@ little data and very large savings in steps.
 - **Taken from others:** how long UK records are kept, and when experts think encryption could be broken.
 
 Reviews found mistakes in both directions, now fixed. We first estimated 14 years to find one row, not 8.2 days
-([#38](https://github.com/ctsquire/quantum-reality-checks/pull/38)). We also undercounted quantum's work to find the
-smallest value ([#34](https://github.com/ctsquire/quantum-reality-checks/pull/34)) and to estimate a share
-([#39](https://github.com/ctsquire/quantum-reality-checks/pull/39)). A separate check rebuilt most results and compared the
+([#38](https://github.com/ctsquire/quantum-reality-checks/pull/38)). We also undercounted quantum's work to estimate
+a share ([#39](https://github.com/ctsquire/quantum-reality-checks/pull/39)), and charged its search for the smallest value
+about eight times too many steps ([#46](https://github.com/ctsquire/quantum-reality-checks/issues/46)). A separate check rebuilt most results and compared the
 pages with their sources ([#20](https://github.com/ctsquire/quantum-reality-checks/issues/20)). The problems it found are fixed.
 
 ## How this is built
