@@ -14,6 +14,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from random import Random
 
+import numpy as np
 from qdk import Context
 
 #: How fast the limit on Grover steps grows after a miss (the paper's λ).
@@ -36,15 +37,26 @@ class SearchResult:
         return self.oracle_calls + self.attempts
 
 
-def attempts_at_limit(miss_chance: float) -> int:
-    """Tries needed at the full step limit to miss an existing match at most this often.
+def attempts_needed(rows: int, miss_chance: float) -> int:
+    """Tries after which an existing match has been missed with at most this probability.
 
-    Once the limit reaches √N, each try succeeds with probability at least 1/4 (Lemma 2 and
-    Theorem 3 of the paper).
+    ``rows`` is the number of addresses searched. The chance of a miss is worked out exactly for
+    every possible number of matching rows, and the worst case decides. The paper's proof only
+    promises that a try succeeds 1 time in 4, which would mean searching far longer than needed.
     """
     if not 0 < miss_chance < 1:
         raise ValueError("The chance of a miss must be between 0 and 1.")
-    return math.ceil(math.log(miss_chance) / math.log(3 / 4))
+    angles = np.arcsin(np.sqrt(np.arange(1, rows) / rows))
+    missed = np.ones(rows - 1)
+    limit, attempts = 1.0, 0
+    while missed.max() > miss_chance:
+        choices = math.ceil(limit)
+        # Average of sin²((2j + 1)θ) over j = 0 … choices − 1 (Lemma 2 of the paper).
+        success = 0.5 - np.sin(4 * choices * angles) / (4 * choices * np.sin(2 * angles))
+        missed *= 1 - success
+        attempts += 1
+        limit = min(GROWTH * limit, math.sqrt(rows))
+    return attempts
 
 
 def find_match(
@@ -75,10 +87,7 @@ def find_match(
     largest_limit = math.sqrt(size)
     limit = 1.0
     oracle_calls = attempts = 0
-    remaining = attempts_at_limit(miss_chance)
-    while remaining > 0:
-        if limit >= largest_limit:
-            remaining -= 1
+    for _ in range(attempts_needed(size, miss_chance)):
         steps = random.randrange(math.ceil(limit))
         row = int(search_once(values, width, bound, below, steps))
         oracle_calls += steps

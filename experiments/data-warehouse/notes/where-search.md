@@ -2,20 +2,20 @@
 
 Yes, on small simulated tables. For the query
 `SELECT * FROM t WHERE amount > :threshold LIMIT 1` over 32 rows with one match, the quantum search
-applied the filter 7.75 times on average, against 16.5 for an ordinary scan in random order. The
+applied the filter 8.24 times on average, against 16.5 for an ordinary scan in random order. The
 advantage shrinks on smaller tables, and the ordinary scan did better on 8 rows with three matches
-(2.25 checks against 2.49). Two catches appear straight away:
+(2.25 checks against 2.32). Two catches appear straight away:
 
 - **Each quantum check reads the whole table.** At 4,096 rows, one check with real reads needs the
   equivalent of 16,956 **T gates** (the costly kind of quantum operation). If reads were free it
   would need 124. (The exact figure depends a little on the threshold.)
-- **Finding nothing is expensive.** With no match in 32 rows, the quantum search used 80 checks
-  before giving up, and could still have missed a match up to 1% of the time. An ordinary scan
-  checks 32 rows and is certain.
+- **It is never certain.** With no match in 32 rows, the quantum search gave up after 23.8 checks on
+  average. An ordinary scan needs all 32, but its answer is certain. The quantum search is set to
+  miss an existing match up to 1% of the time, and it did miss 6 of 600 here.
 
 These are counts of checks, not time. The break-even analysis will compare time.
 [Search results](../results/where-search.csv) · [Cost estimates](../results/where-estimates.csv) ·
-[GitHub Actions run that reproduced both](https://github.com/ctsquire/quantum-reality-checks/actions/runs/50968635399)
+[GitHub Actions run that reproduced both](https://github.com/ctsquire/quantum-reality-checks/actions/runs/RUN_ID)
 
 ## How it works
 
@@ -36,17 +36,20 @@ better than guessing.
 
 | Rows | Matching rows | Correct searches | Oracle calls | Rows measured and checked | Total checks | Ordinary scan |
 |---|---|---|---|---|---|---|
-| 8 | 1 | 100 of 100 | 1.10 | 2.98 | 4.08 | 4.5 |
-| 16 | 1 | 100 of 100 | 1.84 | 3.85 | 5.69 | 8.5 |
-| 32 | 1 | 100 of 100 | 2.86 | 4.89 | 7.75 | 16.5 |
-| 32 | 3 | 100 of 100 | 1.34 | 3.23 | 4.57 | 8.25 |
-| 32 | 0 | 100 of 100 | 53.03 | 27.00 | 80.03 | 32 |
+| 8 | 1 | 99 of 100 | 1.05 | 2.81 | 3.86 | 4.5 |
+| 16 | 1 | 98 of 100 | 1.90 | 3.98 | 5.88 | 8.5 |
+| 32 | 1 | 98 of 100 | 3.08 | 5.16 | 8.24 | 16.5 |
+| 32 | 3 | 99 of 100 | 1.32 | 3.12 | 4.44 | 8.25 |
+| 32 | 0 | 100 of 100 | 12.79 | 11.00 | 23.79 | 32 |
 
 Figures are averages. An oracle call applies the filter to every row at once. Each measured row then
 gets one ordinary check. The oracle calls also stayed under the published limit for this method,
 4.5 × √(rows ÷ matching rows), or 25.46 for one match in 32 rows
 ([Boyer, Brassard, Høyer & Tapp, 1998](https://arxiv.org/abs/quant-ph/9605034)). The CSV also has
 tables where every row matches.
+
+The search stops once the worst-case chance of having missed a match, worked out exactly from the
+paper's formula, falls to 1%.
 
 ## What this does and doesn't show
 

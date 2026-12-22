@@ -11,8 +11,9 @@ from typing import Any
 
 import pytest
 from qdk import Context
+from scipy.stats import binom
 
-from reality_checks.data_warehouse.search import attempts_at_limit, find_match
+from reality_checks.data_warehouse.search import attempts_needed, find_match
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
@@ -54,8 +55,10 @@ def test_one_search_succeeds_as_often_as_theory_says(
 
 
 def test_searches_meet_the_promised_success_rate(searches: list[dict[str, Any]]) -> None:
+    """At most 1 search in 100 may miss, allowing for luck in 100 runs (one chance in 1,000)."""
     for record in searches:
-        assert record["correct"] / record["runs"] >= 0.99, record
+        missed = record["runs"] - record["correct"]
+        assert missed <= binom.ppf(0.999, record["runs"], 0.01), record
         if record["matching_rows"] == 0:
             assert record["found"] == 0
 
@@ -104,13 +107,32 @@ def test_spare_addresses_do_not_hide_the_only_match(context: Context, below: boo
         find_match(context, table, 5 if below else 10, random, below=below).row == 16
         for _ in range(runs)
     )
-    assert found >= 0.97 * runs
+    assert runs - found <= binom.ppf(0.999, runs, 0.01)
 
 
-def test_attempts_at_limit() -> None:
-    assert 0.75 ** attempts_at_limit(0.01) <= 0.01 < 0.75 ** (attempts_at_limit(0.01) - 1)
+@pytest.mark.parametrize("rows", [2, 8, 32, 64])
+def test_attempts_needed_is_the_smallest_safe_number(rows: int) -> None:
+    """Recompute the worst miss chance term by term, without the closed formula."""
+
+    def worst_miss(attempts: int) -> float:
+        worst = 0.0
+        for matches in range(1, rows):
+            angle, missed, limit = math.asin(math.sqrt(matches / rows)), 1.0, 1.0
+            for _ in range(attempts):
+                choices = math.ceil(limit)
+                hits = [math.sin((2 * j + 1) * angle) ** 2 for j in range(choices)]
+                missed *= 1 - sum(hits) / choices
+                limit = min(1.2 * limit, math.sqrt(rows))
+            worst = max(worst, missed)
+        return worst
+
+    needed = attempts_needed(rows, 0.01)
+    assert worst_miss(needed) <= 0.01 < worst_miss(needed - 1)
+
+
+def test_attempts_needed_rejects_impossible_promises() -> None:
     with pytest.raises(ValueError, match="chance of a miss"):
-        attempts_at_limit(0)
+        attempts_needed(8, 0)
 
 
 @pytest.mark.parametrize(
