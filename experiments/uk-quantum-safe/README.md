@@ -216,3 +216,6 @@ pytest tests/test_uk_exposure.py
 
 The script reads only the committed [evidence tables](data/README.md). The tests rebuild every results
 table and check every number on this page against them.
+[This GitHub Actions run](https://github.com/ctsquire/quantum-reality-checks/actions/runs/51092769028)
+rebuilt them on four versions of Python. No quantum code is involved, so no simulator or QDK version
+affects the results.
