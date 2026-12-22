@@ -11,8 +11,7 @@ reads were free. DuckDB found the minimum of 100,000 rows in under half a millis
 
 [Search results](../results/minimum-search.csv) · [Step limits](../results/minimum-step-limit.csv) ·
 [Cost estimates](../results/minimum-estimates.csv) · [DuckDB timings](classical-baseline.md) ·
-[GitHub Actions run for an earlier version](https://github.com/ctsquire/quantum-reality-checks/actions/runs/50972336885),
-before the number of steps was corrected
+[GitHub Actions run that reproduced these files](https://github.com/ctsquire/quantum-reality-checks/actions/runs/51167394264)
 
 ## How it works
 

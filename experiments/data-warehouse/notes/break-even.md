@@ -34,8 +34,7 @@ machines.
 [Break-even table](../results/break-even.csv) · [Every estimate](../results/break-even-estimates.csv) ·
 [What would have to change](../results/break-even-sensitivity.csv) ·
 [Past 2^60 rows](../results/break-even-extrapolated.csv) · [DuckDB timings](classical-baseline.md) ·
-[GitHub Actions run that reproduced an earlier version of all four files](https://github.com/ctsquire/quantum-reality-checks/actions/runs/51088237310),
-before MIN's steps were corrected
+[GitHub Actions run that reproduced all four files](https://github.com/ctsquire/quantum-reality-checks/actions/runs/51167394264)
 
 ![Quantum and DuckDB times for WHERE as the table grows](../results/break-even-curves.png)
 
