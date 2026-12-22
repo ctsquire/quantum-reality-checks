@@ -46,6 +46,7 @@ from join_order import (
     INSTANCES,
     PLANS,
     RESULTS,
+    TIMINGS,
     check_encodings,
     compare_plans,
     main,
@@ -198,6 +199,26 @@ def test_dynamic_programming_matches_brute_force_on_tpch(query: JoinQuery) -> No
     assert plan_cost(query, best_plan(query, bushy=True)) == pytest.approx(any_shape)
 
 
+def test_the_condition_q5_leaves_unstated_does_not_change_its_best_order() -> None:
+    """Customer and supplier share a country, so each supplier matches 1 customer in 25."""
+    query = next(query for query in BENCHMARK if query.name == "Q5")
+    customer, supplier, nation = (
+        query.tables.index(name) for name in ("customer", "supplier", "nation")
+    )
+
+    def true_cost(order: tuple[int, ...]) -> float:
+        total = 0.0
+        for joined in range(2, 7):
+            present = order[:joined]
+            hidden = customer in present and supplier in present and nation not in present
+            total += query.sizes[sum(1 << t for t in present)] / (25 if hidden else 1)
+        return total
+
+    best = min(true_cost(order) for order in permutations(range(6)))
+    assert true_cost(leaves(best_plan(query))) == pytest.approx(best)
+    assert plan_cost(query, best_plan(query)) == pytest.approx(best)
+
+
 def test_six_tables_are_beyond_the_exact_encoding() -> None:
     query = random_query(6, "chain", Random(0))
     with pytest.raises(ValueError, match="three to five"):
@@ -334,3 +355,18 @@ def test_compare_command_writes_the_committed_files(tmp_path: Path) -> None:
         assert (tmp_path / name).read_bytes() == (RESULTS / name).read_bytes().replace(
             b"\r\n", b"\n"
         )
+
+
+def test_committed_timings_come_from_one_ci_run_and_cover_every_query() -> None:
+    rows = committed(TIMINGS)
+    assert len({row["source"] for row in rows}) == 1
+    assert rows[0]["source"].startswith("GitHub Actions run ")
+    assert {row["duckdb_version"] for row in rows} == {duckdb.__version__}
+    steps = {row["step"] for row in rows}
+    assert len(steps) == 5
+    assert {(row["query"], row["step"]) for row in rows} == {
+        (query.name, step) for query in BENCHMARK for step in steps
+    }
+    for row in rows:
+        times = [float(row[name]) for name in ("fastest_ms", "median_ms", "slowest_ms")]
+        assert times == sorted(times)

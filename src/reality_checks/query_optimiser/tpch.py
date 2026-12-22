@@ -44,10 +44,11 @@ class Source:
 CUSTOMER_ORDERS = {("customer", "orders"): "c_custkey = o_custkey"}
 ORDER_LINES = {("orders", "lineitem"): "l_orderkey = o_orderkey"}
 
-#: The TPC-H questions with three to six tables whose conditions form a tree, so that every row
-#: estimate is a product. In Q5, `c_nationkey = s_nationkey` is written as the equivalent
-#: `c_nationkey = n_nationkey`. Q7 keeps one of its two country pairings and reads the second copy
-#: of the nation table from a real copy, `nation2`.
+#: TPC-H questions with three to six tables. In Q5, `c_nationkey = s_nationkey` is written as the
+#: equivalent `c_nationkey = n_nationkey`, which is how DuckDB runs it. Q7 keeps one of its two
+#: country pairings, and `nation2` is a real copy of the nation table. Q9 is left out: its
+#: conditions imply two more (such as `ps_suppkey = s_suppkey`) that DuckDB uses and a plain
+#: product of selectivities would miss.
 SOURCES = (
     Source(
         "Q3",
