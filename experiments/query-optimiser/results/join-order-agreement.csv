@@ -1,0 +1,13 @@
+tables,conditions_form_a,random_queries,log_choice_is_best,within_twice_the_best_cost,worst_ratio_to_best_cost
+3,chain,200,200,200,1.0
+3,star,200,200,200,1.0
+3,cycle,200,200,200,1.0
+4,chain,200,190,197,3.88
+4,star,200,199,200,1.09
+4,cycle,200,185,196,6.56
+5,chain,200,172,198,2.36
+5,star,200,194,200,1.0
+5,cycle,200,172,197,4.23
+6,chain,200,155,199,2.78
+6,star,200,193,200,1.0
+6,cycle,200,147,198,6.86
