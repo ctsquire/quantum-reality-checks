@@ -22,6 +22,7 @@ from __future__ import annotations
 import math
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, fields, replace
+from functools import cache
 from importlib.metadata import version
 from itertools import pairwise
 from typing import Any
@@ -30,6 +31,7 @@ import numpy as np
 import numpy.typing as npt
 from qdk.estimator import LogicalCounts
 
+QDK_VERSION = version("qdk")
 ESTIMATOR_API = "qdk.estimator.LogicalCounts.estimate"
 
 # The estimator holds the runtime in a 64-bit count of nanoseconds, which silently wraps round
@@ -182,7 +184,7 @@ def estimate(
         code_distance=int(result["logicalQubit"]["codeDistance"]),
         physical_qubits=int(physical["physicalQubits"]),
         runtime_seconds=nanoseconds * batches / 1e9,
-        qdk_version=version("qdk"),
+        qdk_version=QDK_VERSION,
         estimator_api=ESTIMATOR_API,
     )
 
@@ -204,6 +206,7 @@ def sweep(
 # --- Better hardware ----------------------------------------------------------------------------
 
 
+@cache
 def published_parameters(profile: HardwareProfile) -> dict[str, Any]:
     """The operation times and error rates the QDK uses for this qubit type."""
     result = LogicalCounts(LogicalCost(1, t_gates=1).to_counts()).estimate(

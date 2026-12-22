@@ -8,8 +8,9 @@ be. ``scripts/break_even.py`` feeds it the circuit counts and writes the results
 from __future__ import annotations
 
 import math
-from collections.abc import Callable, Sequence
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
+from typing import Protocol
 
 import numpy as np
 
@@ -41,7 +42,7 @@ _CHECKED_MATCHES = 4096
 
 
 def _step_choices(rows: int, attempts: int) -> list[int]:
-    """How many different numbers of steps each attempt picks from, as ``search.find_match`` does."""
+    """How many numbers of steps each attempt picks from, as in ``search.find_match``."""
     choices, limit = [], 1.0
     for _ in range(attempts):
         choices.append(math.ceil(limit))
@@ -108,28 +109,60 @@ def time_at(rows: float, sizes: Sequence[int], seconds: Sequence[float]) -> floa
     return float(np.exp(np.interp(math.log(rows), np.log(sizes), np.log(seconds))))
 
 
+class Timed(Protocol):
+    """Anything that can say how long a table of a given size takes."""
+
+    def seconds(self, rows: int) -> float: ...
+
+
+@dataclass(frozen=True)
+class SampleOrCount:
+    """An estimated count from random rows, or an exact count when that is quicker.
+
+    A sample cannot be worth more than the table: on a small one, counting every row costs less.
+    """
+
+    sample: Speed
+    count: Speed
+
+    def seconds(self, rows: int) -> float:
+        """The time of whichever is quicker at this table size."""
+        return min(self.sample.seconds(rows), self.count.seconds(rows))
+
+
 @dataclass(frozen=True)
 class Classical:
     """How long the ordinary computer takes, at the fast and slow ends of the plausible range."""
+
+    fast: Timed
+    slow: Timed
+
+
+@dataclass(frozen=True)
+class Scan(Classical):
+    """A query that looks at every row, as the fastest and slowest GitHub runners would run it."""
 
     fast: Speed
     slow: Speed
 
     @classmethod
-    def scan(cls, timings: Sequence[Timing]) -> Classical:
-        """A query that looks at every row, timed on the fastest and slowest GitHub runner."""
+    def of(cls, timings: Sequence[Timing]) -> Scan:
         speed = fit_speed(timings)
         return cls(speed, _slower(speed))
 
-    @classmethod
-    def sample(cls, timings: Sequence[Timing]) -> Classical:
-        """A fixed number of random rows, which need not take longer on a bigger table.
 
-        DuckDB's timings did creep up with the table. The fast end holds the time measured on the
-        biggest table. The slow end lets it keep growing.
-        """
-        largest = max(timings, key=lambda timing: timing.rows)
-        return cls(Speed(largest.query, largest.median_ms, math.inf), _slower(fit_speed(timings)))
+def sample_or_count(count: Sequence[Timing], sample: Sequence[Timing]) -> Classical:
+    """The best ordinary way to estimate a count.
+
+    The rows a sample needs do not depend on the table, so the fast end holds the time measured on
+    the biggest table. DuckDB's own sampler crept up with the table, so the slow end lets it keep
+    growing at the rate measured.
+    """
+    exact, largest = Scan.of(count), max(sample, key=lambda timing: timing.rows)
+    return Classical(
+        SampleOrCount(Speed(largest.query, largest.median_ms, math.inf), exact.fast),
+        SampleOrCount(_slower(fit_speed(sample)), exact.slow),
+    )
 
 
 def _slower(speed: Speed) -> Speed:
@@ -167,24 +200,13 @@ def speed_up_needed(
     return time_at(rows, sizes, quantum_seconds) / deadline_seconds
 
 
-def reliability_needed(
-    seconds: Callable[[float], float], limit: float, most: float = 1e15
-) -> float | None:
-    """How many times rarer errors must be for a run to fit the limit, to within 1%.
+def reliability_needed(seconds: Mapping[int, float], limit: float) -> int | None:
+    """The smallest factor tried that fits a run in the limit when errors are that many times rarer.
 
-    ``seconds`` gives the run time when every error rate is divided by its argument. Fewer errors
-    allow lighter error correction, which is quicker, but only down to none at all. ``None`` means
-    that even errors ``most`` times rarer are not enough.
+    ``seconds`` gives the run time for each factor. Fewer errors allow lighter error correction,
+    which is quicker, but only down to none at all. ``None`` means that no factor tried is enough.
     """
-    if seconds(1) <= limit:
-        return 1.0
-    if seconds(most) > limit:
-        return None
-    too_few, enough = 1.0, most
-    while enough / too_few > 1.01:
-        middle = math.sqrt(too_few * enough)
-        too_few, enough = (too_few, middle) if seconds(middle) <= limit else (middle, enough)
-    return enough
+    return min((factor for factor, time in seconds.items() if time <= limit), default=None)
 
 
 def growth_power(sizes: Sequence[int], seconds: Sequence[float]) -> float:
