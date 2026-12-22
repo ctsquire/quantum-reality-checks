@@ -16,10 +16,11 @@ built a machine like that yet, and this is the search that suits quantum best.
 quantum computer. ("Majorana" and "Floquet code" are parts of one design's name.) The left panel pretends that
 reading the table is free. "Block search" and "select-swap" are two ways of really reading it.*
 
-- **Finding a row: quantum catches up in theory, but only at absurd sizes.** If we stretch our formulas far
-  beyond what we tested, our main hardware model meets the ordinary database at about 210 trillion trillion
-  rows, a number with 27 digits. Both would then take 2 billion years. Only 5 of our 8 hardware models catch
-  up at all within the range our tool can handle.
+- **Finding a row: quantum catches up in theory, but only at absurd sizes.** Most results on this page are for
+  one design of future quantum computer, with fast operations that go wrong 1 time in 10,000. We call it our main
+  hardware model. If we stretch our formulas far beyond what we tested, it meets the ordinary database at about
+  210 trillion trillion rows, a number with 27 digits. Both would then take 2 billion years. Only 5 of our
+  8 hardware models catch up at all within the range our tool can handle.
 - **Finding the smallest value: quantum catches up even later, if at all.** Only 1 of the 8 models does so within
   that range, at about 7,000 trillion trillion rows, where both take 57 billion years. Against the slowest
   ordinary machine we measured, 3 of the 8 do.
@@ -141,8 +142,9 @@ operation would have to be about 850 times faster. If errors were also 1,000 tim
 ## What others found
 
 - **[Hoefler, Häner and Troyer (2023)](https://arxiv.org/abs/2307.00523)** conclude that quantum is unlikely to
-  speed up database search, because reading the data takes too long, and that Grover-sized savings are too small to
-  be practical. Our results agree.
+  speed up database search, because reading the data takes too long. They also find the saving from Grover search
+  too small to be practical. A table 100 times bigger needs about 10 times as many steps, not 100, which is called a
+  **Grover-sized saving**. Our results agree.
 - **[Babbush et al. (2021)](https://arxiv.org/abs/2011.04149)** say much the same of Grover-sized savings on early
   error-corrected machines, unless error correction improves a lot. They do not cover the cost of loading a table.
 - **[Krol et al. (2024)](https://arxiv.org/abs/2408.02587)** study a Grover-based method for planning factory
