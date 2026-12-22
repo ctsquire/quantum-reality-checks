@@ -13,7 +13,8 @@ rows every join produces, added up. Researchers call it **C_out**. Lower is bett
 [Random queries](../results/join-order-agreement.csv) ·
 [Timings](../results/join-order-timings.csv) ·
 [DuckDB's raw estimates](../results/join-order-instances.json) ·
-[GitHub Actions run that timed the queries and rebuilt every other file](https://github.com/ctsquire/quantum-reality-checks/actions/runs/51019602658)
+[GitHub Actions run that timed the queries](https://github.com/ctsquire/quantum-reality-checks/actions/runs/51019602658) ·
+[run that rebuilt every other file](https://github.com/ctsquire/quantum-reality-checks/actions/runs/51026545907)
 
 ## The queries
 
