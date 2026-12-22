@@ -45,7 +45,7 @@ NOT_OUR_RESULTS = (
     "about 1,000 rows to more than",
     "1 error in 10,000 operations",
     "means 2^40, about 1.1 trillion",
-    "1 error in 10,000, to win",
+    "with 1 error in 10,000. To win",
     "1 match, number",
     "within 1%, against",
     "within 1% of the table's rows",
@@ -53,18 +53,16 @@ NOT_OUR_RESULTS = (
     "1,000 times rarer",
     "up to 1% of the time",
     "about 95% of the time",
-    "simulated on up to 32",
+    "run on up to 32",
     "(2023)",
     "(2021)",
     "(2024)",
     "(2026)",
-    "up to about 1,000 rows",
     "2.14 times faster",
     "(π/4) × √(N/M)",
     "4.5 × √(N/M)",
     "22.5 × √N + 1.4 × (log₂ N)²",
-    "10 times more precise takes about 100 times as many",
-    "about 10 times as many steps",
+    "10 times more precise takes about 10 times as many steps, or about 100 times as many rows",
     "1 row in 10 matches",
     "±1% took",
     "±0.1% took",
@@ -101,7 +99,7 @@ def results_table(table: list[Row]) -> list[str]:
     against = {"scan": "", "exact count": ", against an exact count", SAMPLE: ", against a sample"}
     lines = []
     for query, method in dict.fromkeys((r["query"], r["ordinary_method"]) for r in table):
-        if query == "COUNT within 0.1%":
+        if query in ("WHERE, no match", "COUNT within 0.1%"):
             continue
         at = {"query": query, "ordinary_method": method, "profile": TYPICAL}
         real, free = (one(table, **at, loading=read) for read in (best_read(query), "free"))
@@ -189,12 +187,13 @@ def comparison_claims(table: list[Row]) -> list[str]:
 
     return [
         f"or {quantum(best)} on the most favourable hardware",
-        f"still takes {quantum(best)}, or {compared(best).removesuffix(' slower')} as long",
+        f"takes {quantum(best)} in the best case, or "
+        f"{compared(best).removesuffix(' slower')} as long",
         f"meets the ordinary database at about {far_rows(typical_far)}, a number with "
         f"{len(str(int(float(typical_far['extrapolated_break_even_rows']))))} digits. "
         f"Both would then take {duration(float(typical_far['seconds']))}",
-        f"meeting point at {far_rows(typical_far)}",
-        f"it is about {far_rows(best_far)}, after {duration(float(best_far['seconds']))}",
+        f"meets our faster DuckDB machine at about {far_rows(best_far)}, "
+        f"after {duration(float(best_far['seconds']))}",
         f"from about {big(float(free['break_even_rows']))} rows, "
         f"where both take {duration(float(free['break_even_seconds']))}",
         f"from about {big(min(crossed))} rows. "
@@ -202,7 +201,7 @@ def comparison_claims(table: list[Row]) -> list[str]:
         f"Only {len(PROFILES) - never} of our {len(PROFILES)} hardware models catch up",
         f"On {never} of the {len(PROFILES)} models `WHERE` had not caught up",
         f"on {len(crossed)} of the eight models, or on {len(crossed_slow)} against",
-        f"win on {won_free} of the eight models",
+        f"win on only {won_free} of the eight models",
         f"about {big(float(size['physical_qubits']))} physical qubits",
         f"about {big(float(level['speed_up_to_stay_ahead']))} times faster",
         f"still need to be {big(float(rarer['speed_up_to_stay_ahead']))} times faster",
@@ -237,7 +236,7 @@ def other_claims() -> list[str]:
         f"about {known_match_steps(10**6)} steps",
         f"took {skipped:.2f} milliseconds, against {scan:.0f} when it could not",
         f"With 32 rows and one match, the search needed {search['mean_total_checks']} checks",
-        f"against {search['classical_expected_checks']} for an ordinary scan",
+        f"against {search['classical_expected_checks']} for checking rows one by one",
         f"in {search['correct']} of {search['runs']} runs",
         f"±1% took {int(rough['oracle_calls']):,} steps",
         f"±0.1% took {int(fine['oracle_calls']):,}",
