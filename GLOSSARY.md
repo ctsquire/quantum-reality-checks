@@ -110,3 +110,10 @@ it, so you can also read it from top to bottom. The [front page](README.md) has 
 - **Mosca's inequality**: a simple test. Data is exposed if the years it must stay secret, plus the years until
   migration finishes, come to more than the years until a code-breaking machine exists.
 - **NCSC** (National Cyber Security Centre): the UK government's cyber security adviser.
+
+## How the work is checked
+
+- **GitHub Actions**: a service that runs code on GitHub's computers. We use it to test our programs and to time
+  the ordinary ones.
+- **CI** (continuous integration): automatic checks that run in GitHub Actions on each proposed change, called a
+  pull request, before it is accepted.

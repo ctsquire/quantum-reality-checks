@@ -50,19 +50,19 @@ little data and very large savings in steps.
 Reviews found mistakes in both directions, now fixed. We first estimated 14 years to find one row, not 8.2 days
 ([#38](https://github.com/ctsquire/quantum-reality-checks/pull/38)). We also undercounted quantum's work to find the
 smallest value ([#34](https://github.com/ctsquire/quantum-reality-checks/pull/34)) and to estimate a share
-([#39](https://github.com/ctsquire/quantum-reality-checks/pull/39)). An independent check that re-runs everything is
-[still to come](https://github.com/ctsquire/quantum-reality-checks/issues/20).
+([#39](https://github.com/ctsquire/quantum-reality-checks/pull/39)). A separate check rebuilt most results and compared the
+pages with their sources ([#20](https://github.com/ctsquire/quantum-reality-checks/issues/20)). The problems it found are fixed.
 
 ## How this is built
 
-Every experiment follows the same rules, so the results can be trusted and re-run:
+Every experiment follows these rules:
 
-1. **Nothing is "done" until it has run.** The code, including any quantum code, runs in GitHub
-   Actions, and every result links to the run that produced it.
-2. **Tests come with the code, not after it.** Every quantum operation has its own Q# test
-   (`@Test()`, run from Python with `qdk.test_utils.run_tests`). All Python has pytest tests and
-   passes `mypy --strict`, `ruff check` and `ruff format --check`. CI fails if any test is skipped
-   or if no Q# tests are found.
+1. **Nothing is "done" until it has run.** All code runs on GitHub's computers (GitHub
+   Actions), and every result links to a run that produced or rebuilt it.
+2. **Tests come with the code, not after it.** Quantum operations have tests in Q#, Microsoft's
+   quantum language, or in Python if they only count costs. All Python has tests and passes
+   `mypy --strict`, `ruff check` and `ruff format --check`. CI, the automatic checks on each pull
+   request, fails if any test is skipped or no Q# tests are found.
 3. **Plain English first.** Each experiment's README starts with why it matters, explains every
    technical term the first time it appears, and keeps the maths further down.
 4. **Honest limits.** Each experiment says what is simplified, what is assumed and what doesn't
@@ -70,12 +70,11 @@ Every experiment follows the same rules, so the results can be trusted and re-ru
    the same conclusion, they are cited.
 5. **Original, not a tutorial.** Small examples are only for testing. The point is the comparison
    at realistic sizes.
-6. **Pinned versions.** Package versions are pinned, and every result records which version of
-   the Microsoft Quantum Development Kit (QDK) and which resource-estimator API produced it.
+6. **Pinned versions.** Package versions are pinned. Every result made with Microsoft's
+   Quantum Development Kit (QDK) records its version and any resource-estimator API used.
 
-Work is tracked in [the issues](https://github.com/ctsquire/quantum-reality-checks/issues): one
-issue per piece of work, one branch per issue (`issue-<number>-<short-name>`), and a pull request
-that links the passing run.
+Work is tracked in [the issues](https://github.com/ctsquire/quantum-reality-checks/issues). Each has
+a branch (`issue-<number>-<short-name>`) and a pull request linking the passing run.
 
 ### Key sources
 

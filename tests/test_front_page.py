@@ -29,6 +29,7 @@ PAGES = [FRONT, GLOSSARY, *(folder / "README.md" for folder in EXPERIMENTS.value
 #: Numbers in the front page's own sections that are settings, not results.
 NOT_OUR_RESULTS = (
     "estimate a rate of 12% to within 1 percentage point",
+    "#20",
     "#32",
     "#34",
     "#38",
@@ -269,7 +270,8 @@ def test_the_page_says_what_is_finished_and_what_is_not() -> None:
     assert len(table()) == 4
     for leftover in ("<!--", "PLACEHOLDER", "Work in progress", "In progress"):
         assert leftover not in FRONT.read_text(encoding="utf-8")
-    assert "[still to come](https://github.com/ctsquire/quantum-reality-checks/issues/20)" in text
+    assert "([#20](https://github.com/ctsquire/quantum-reality-checks/issues/20))" in text
+    assert "still to come" not in text
 
 
 def test_each_glossary_term_is_explained_once() -> None:
