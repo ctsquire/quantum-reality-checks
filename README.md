@@ -19,7 +19,7 @@ on realistic future hardware, and compares it with a measured result from an ord
 | Question | Short answer | Details |
 |---|---|---|
 | Would quantum search speed up SQL queries on a data warehouse? | *In progress* | `experiments/data-warehouse/` |
-| Can quantum estimate a KPI to ±1% with fewer reads than sampling? | *In progress* | `experiments/kpi-sampling/` |
+| Can quantum estimate a KPI to within ±1 percentage point sooner than a random sample? | **In practice, no.** On a trillion rows, a quick random sample would take about 1.1 milliseconds. The standard quantum method needs fewer steps, but would take about 3.8 days, on hardware that does not exist yet. Quantum could win where sampling is slow, mostly if reading the table were free. | [experiments/kpi-sampling](experiments/kpi-sampling/README.md) |
 | When does UK data need to be protected against future quantum attacks? | *In progress* | `experiments/uk-quantum-safe/` |
 | Can a quantum optimiser choose better query plans than a real database? | *In progress* | `experiments/query-optimiser/` |
 
