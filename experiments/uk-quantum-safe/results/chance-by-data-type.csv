@@ -63,10 +63,10 @@ nhs-adult-social-care,Adult social care records,retention,8,8,true,0,2027,5,49
 nhs-adult-social-care,Adult social care records,retention,8,8,true,4,2031,28,70
 nhs-adult-social-care,Adult social care records,retention,8,8,true,8,2035,51,86
 nhs-adult-social-care,Adult social care records,retention,8,8,true,12,2039,69,93
-nhs-children,Children's health records,retention,7,25,false,0,2027,5,93
-nhs-children,Children's health records,retention,7,25,false,4,2031,28,
-nhs-children,Children's health records,retention,7,25,false,8,2035,51,
-nhs-children,Children's health records,retention,7,25,false,12,2039,69,
+nhs-children,Children's health records,retention,8,25,false,0,2027,5,93
+nhs-children,Children's health records,retention,8,25,false,4,2031,28,
+nhs-children,Children's health records,retention,8,25,false,8,2035,51,
+nhs-children,Children's health records,retention,8,25,false,12,2039,69,
 nhs-dental,Dental care records,retention,11,11,true,0,2027,28,70
 nhs-dental,Dental care records,retention,11,11,true,4,2031,51,86
 nhs-dental,Dental care records,retention,11,11,true,8,2035,69,93

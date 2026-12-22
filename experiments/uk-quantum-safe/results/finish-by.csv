@@ -15,7 +15,7 @@ hazardous-substances-health,Health records of workers exposed to hazardous subst
 radiation-health,Health records of workers exposed to ionising radiation,retention,30,30,true,2000,2010,both
 nhs-adult-health,Adult health records,retention,8,8,true,2022,2032,cautious year
 nhs-adult-social-care,Adult social care records,retention,8,8,true,2022,2032,cautious year
-nhs-children,Children's health records,retention,7,25,false,2005,2033,cautious year
+nhs-children,Children's health records,retention,8,25,false,2005,2032,cautious year
 nhs-dental,Dental care records,retention,11,11,true,2019,2029,cautious year
 nhs-maternity,Maternity records,retention,25,25,true,2005,2015,both
 nhs-mental-health,Mental health records,retention,10,20,true,2010,2030,cautious year

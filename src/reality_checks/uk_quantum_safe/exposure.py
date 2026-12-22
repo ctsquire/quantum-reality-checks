@@ -23,8 +23,12 @@ from dataclasses import dataclass
 
 from reality_checks.uk_quantum_safe.evidence import ExpertTimeline, Retention
 
-#: Child records are made before this age, so a "kept to age 25" record lasts at least 7 years.
+#: Child records are made before this age.
 ADULT_AGE = 18
+#: Records kept to a later birthday if the patient was 17 when treatment ended. The NHS keeps
+#: children's records to the 25th birthday, or the 26th in that case. So the shortest wait is 8
+#: years: from just under 17 to 25, or from just under 18 to 26.
+BIRTHDAY_IF_17 = {"nhs-children": 26.0}
 
 
 def is_exposed(secret_years: float, migration_years: float, years_to_machine: float) -> bool:
@@ -121,7 +125,8 @@ def secret_period(record: Retention) -> SecretPeriod:
         raise ValueError(f"{record.id}: {reason}")
     stated = shortest = record.minimum_years
     if record.period_type == "to_age":
-        shortest = max(0.0, stated - ADULT_AGE)
+        until_if_17 = BIRTHDAY_IF_17.get(record.id, stated)
+        shortest = max(0.0, min(stated - (ADULT_AGE - 1), until_if_17 - ADULT_AGE))
     alternative = record.alternative_years_after_death
     if alternative is not None:
         # The person could die soon after the record is made.
