@@ -100,6 +100,14 @@ jobs:
           project = files("reality_checks.quantum").joinpath("shared")
           context = Context(project_root=str(project))
           assert read_row(context, [0, 17], 1) == 17
+
+          # This project depends on the shared one, so it also proves the packaged path works.
+          from random import Random
+          from reality_checks.data_warehouse.search import find_match
+
+          project = files("reality_checks.quantum").joinpath("data-warehouse")
+          context = Context(project_root=str(project))
+          assert find_match(context, [1, 9, 2, 3], 5, Random(1)).row == 1
           PY
       - uses: actions/upload-artifact@v7
         with:
