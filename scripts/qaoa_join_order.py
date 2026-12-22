@@ -1,6 +1,6 @@
 """Try QAOA on the TPC-H join-order problems, and work out what larger ones would cost.
 
-- ``angles`` searches for the circuit's angles. This is the slow part, about half an hour.
+- ``angles`` searches for the circuit's angles. This is the slow part, about a quarter of an hour.
 - ``results`` runs the Q# circuit with the recorded angles, next to picking answers at random.
 - ``costs`` sizes one run of the circuit on future hardware, for 3 to 18 tables.
 - ``timings`` times DuckDB and exact search on made-up queries with 4 to 18 tables.

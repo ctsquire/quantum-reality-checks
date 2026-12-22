@@ -1,0 +1,17 @@
+tables,step,repeats,median_ms,fastest_ms,slowest_ms,cpu,logical_cores,memory_gib,duckdb_version,source
+4,DuckDB chooses the join order,5,0.0661,0.0648,0.0684,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 51087515862
+4,Python finds the best left-deep order,5,0.0132,0.0114,0.0172,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 51087515862
+6,DuckDB chooses the join order,5,0.1799,0.1772,0.1858,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 51087515862
+6,Python finds the best left-deep order,5,0.0569,0.0568,0.0632,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 51087515862
+8,DuckDB chooses the join order,5,0.727,0.6998,0.7288,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 51087515862
+8,Python finds the best left-deep order,5,0.2838,0.2817,0.2929,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 51087515862
+10,DuckDB chooses the join order,5,3.5123,3.4741,3.5466,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 51087515862
+10,Python finds the best left-deep order,5,1.5345,1.5221,1.5504,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 51087515862
+12,DuckDB chooses the join order,5,0.4011,0.3782,0.4126,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 51087515862
+12,Python finds the best left-deep order,5,7.9273,7.8664,24.2432,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 51087515862
+14,DuckDB chooses the join order,5,0.5729,0.5587,0.5887,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 51087515862
+14,Python finds the best left-deep order,5,41.8067,39.4478,67.4934,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 51087515862
+16,DuckDB chooses the join order,5,0.8031,0.8011,0.8058,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 51087515862
+16,Python finds the best left-deep order,5,203.407,193.0509,224.1908,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 51087515862
+18,DuckDB chooses the join order,5,1.071,1.0585,1.08,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 51087515862
+18,Python finds the best left-deep order,5,1122.0508,1055.3052,1156.6747,AMD EPYC 9V45 96-Core Processor,4,16,1.5.6,GitHub Actions run 51087515862
