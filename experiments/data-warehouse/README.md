@@ -98,7 +98,8 @@ within 1% of the table's rows. The first row is the best case for quantum.
   time assumes that sampling stays as quick as it was on 100 million rows, and the long time assumes that DuckDB's
   sampler keeps slowing down as the table grows.
 - "Or none" means that quantum catches up only with the longer time.
-- `MIN` stops after a number of steps fixed in advance, which is enough to be right at least half the time.
+- `MIN` stops after a number of steps fixed in advance, which is enough to be right at least half the time. For
+  big tables we checked that by simulation, but did not prove it.
   `WHERE` is charged its average number of steps, and misses a match at most 1% of the time. To be right 99% of the
   time, `MIN` would need about 2.4 times as many steps.
 
@@ -166,9 +167,10 @@ Here N is the number of rows and M is the number that match.
 - **Grover steps.** With M known, the best number is about (π/4) × √(N/M). With M unknown, the search tries random
   numbers and needs at most 4.5 × √(N/M) on average, if M is not a large share of N
   ([Boyer et al.](https://arxiv.org/abs/quant-ph/9605034)). [WHERE note](notes/where-search.md)
-- **Finding the minimum.** We charge 2.7 × √N steps, which is enough to be right at least half the time. The
+- **Finding the minimum.** We charge 2.7 × √N steps, which is enough to be right at least half the time. We worked
+  that out exactly for small tables. For big ones we checked it by simulation, but did not prove it. The
   [original paper](https://arxiv.org/abs/quant-ph/9607014) proves that 22.5 × √N + 1.4 × (log₂ N)² are enough, but
-  its proof leaves a lot of room. We worked out what the search really needs. [MIN note](notes/minimum-finding.md)
+  its proof leaves a lot of room. [MIN note](notes/minimum-finding.md)
 - **Amplitude estimation.** Being 10 times more precise takes about 10 times as many steps, or about 100 times as
   many rows in a random sample. When 1 row in 10 matches, ±1% took 787 steps and ±0.1% took 8,026. A sample
   usually needs 3,458 and 345,732 rows. [COUNT note](notes/count-estimation.md)

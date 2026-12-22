@@ -64,7 +64,7 @@ is with the faster DuckDB time.
 - **MIN** is charged a fixed limit, 2.7 × √N steps for N places to search. The search cannot tell when
   it has found the smallest value, but the limit depends only on N, so it is set before the run
   starts. It is just above the average needed to reach the smallest value, and is enough to be right
-  at least half the time. The limit proved in the original paper is about 8 times higher, and we used
+  at least half the time. For big tables that is checked by simulation, not proved. The limit proved in the original paper is about 8 times higher, and we used
   to charge that. [How we worked it out](minimum-finding.md#how-many-steps-are-enough)
 - **WHERE and MIN are charged in different ways.** WHERE can see when it has found a match, so it stops,
   and is charged its average. MIN always spends its whole limit. The two charges are still close to

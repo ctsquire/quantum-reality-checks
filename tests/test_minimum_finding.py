@@ -284,7 +284,8 @@ def test_the_note_matches_the_results() -> None:
     assert float(big["mean_steps_to_reach_per_root"]) == pytest.approx(2.68, abs=0.02)
     tied = [r for r in committed(LIMITS) if r["table"] == "each value ten times"]
     assert min(float(r["chance_right"]) for r in tied) > 0.99
-    assert not re.search(r"137|138|207", text)
+    # The old answers must not come back. Links hold run numbers, so leave them out.
+    assert not re.search(r"137|138|207", re.sub(r"https?://\S+", "", text))
 
 
 @pytest.mark.parametrize("table", [[], [1], [1, -1], [1, 2**62]])

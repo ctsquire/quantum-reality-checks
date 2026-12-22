@@ -50,7 +50,7 @@ little data and very large savings in steps.
 Reviews found mistakes in both directions, now fixed. We first estimated 14 years to find one row, not 8.2 days
 ([#38](https://github.com/ctsquire/quantum-reality-checks/pull/38)). We also undercounted quantum's work to estimate
 a share ([#39](https://github.com/ctsquire/quantum-reality-checks/pull/39)), and charged its search for the smallest value
-about eight times too many steps ([#46](https://github.com/ctsquire/quantum-reality-checks/issues/46)). A separate check
+about eight times too many steps ([#51](https://github.com/ctsquire/quantum-reality-checks/pull/51)). A separate check
 rebuilt most results and compared the pages with their sources
 ([#20](https://github.com/ctsquire/quantum-reality-checks/issues/20)). The problems it found are fixed.
 

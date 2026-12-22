@@ -35,7 +35,7 @@ NOT_OUR_RESULTS = (
     "#32",
     "#38",
     "#39",
-    "#46",
+    "#51",
 )
 #: Checked by ``test_the_opening_answer_holds``.
 OPENING = (

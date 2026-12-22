@@ -55,7 +55,9 @@ So we worked out the chance of being right, instead of a limit on it:
 - **Above that we played the search out 20,000 times at each size**, drawing each result from its exact
   chance. The share right levels off at about 55%. When each value appears ten times, it is over 99%.
 - **So for big tables the limit is checked, not proved.** The safer 5.4 × √N would double every MIN
-  time, and would not change the answer at any size we tested.
+  time. With free reads, quantum would then catch up at 900 to 2,700 trillion rows, about four times
+  later. With real reads it would still never catch up by 2^60 rows. Past that, it would catch up with
+  the slower DuckDB machine on 1 of the 8 hardware models, not 3.
 - To be right 99% of the time would take about 6.4 × √N steps.
 
 ## What was tested

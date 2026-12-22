@@ -7,6 +7,7 @@ import math
 import re
 import sys
 from collections.abc import Callable
+from itertools import product
 from pathlib import Path
 from random import Random
 from typing import Any
@@ -14,6 +15,7 @@ from typing import Any
 import pytest
 from qdk import Context
 
+from reality_checks.data_warehouse import minimum
 from reality_checks.data_warehouse.break_even import (
     RUNNER_SPREAD,
     Scan,
@@ -68,8 +70,12 @@ from break_even import (
     build,
     can_run,
     classical,
+    compare,
+    curve,
+    far_records,
     read_blocks,
     read_by_swap,
+    read_free,
     runs,
     swap_cost,
     time_steps,
@@ -192,6 +198,53 @@ def test_the_minimum_is_charged_what_the_search_runs() -> None:
         assert charged(places) == step_budget(places)
     assert 2.68 * 2**20 < charged(2**40) < 3 * 2**20
     assert charged(2**40) < 2 * unknown_match_steps(2**40, 1)
+
+
+def test_the_note_gives_the_effect_of_a_safer_charge(
+    context: Context, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The charge is not proved for big tables, so the MIN note says what twice as much would do."""
+    scan = classical()["MIN", "scan"]
+    below = runs()["MIN"].marks
+    ones = runs()[BEST_CASE].marks
+    work = {
+        "free": {below: read_free(context, below)},
+        BLOCKS: {marks: read_blocks(context, marks) for marks in (ones, below)},
+    }
+    (typical,) = [profile for profile in PROFILES if profile.name == TYPICAL]
+
+    def crossings() -> tuple[list[float], list[int]]:
+        free = compare(
+            "MIN", "scan", "free", TYPICAL, curve(work, "MIN", "free", typical, SIZES).seconds, scan
+        )
+        far = [row for row in far_records(work) if row["query"] == "MIN"]
+        caught = [
+            sum(
+                bool(row["extrapolated_break_even_rows"])
+                for row in far
+                if row["duckdb_machine"] == machine
+            )
+            for machine in ("fast", "slow")
+        ]
+        for profile, machine in product(PROFILES, (scan.fast, scan.slow)):
+            line = curve(work, "MIN", BLOCKS, profile, SIZES).seconds
+            assert break_even(SIZES, line, [machine.seconds(size) for size in SIZES]) is None
+        return [free["break_even_rows_slow_runner"], free["break_even_rows"]], caught
+
+    rows, caught = crossings()
+    monkeypatch.setattr(minimum, "STEPS_PER_ROOT", 5.4)
+    safer_rows, safer_caught = crossings()
+    assert (caught, safer_caught) == ([1, 3], [1, 1])
+    assert [round(after / before) for before, after in zip(rows, safer_rows, strict=True)] == [4, 4]
+    low, high = (float(f"{count / 1e12:.2g}") for count in safer_rows)
+    note = LIMITS.parents[1] / "notes/minimum-finding.md"
+    text = " ".join(note.read_text(encoding="utf-8").split())
+    for claim in (
+        f"quantum would then catch up at {low:,.0f} to {high:,.0f} trillion rows",
+        "about four times later",
+        "on 1 of the 8 hardware models, not 3",
+    ):
+        assert claim in text
 
 
 # --- Ordinary times -------------------------------------------------------------------------------
