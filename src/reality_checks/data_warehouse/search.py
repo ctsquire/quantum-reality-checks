@@ -30,6 +30,11 @@ class SearchResult:
     #: Times the circuit was run. Each run ends with one ordinary look at the measured row.
     attempts: int
 
+    @property
+    def total_checks(self) -> int:
+        """Every time the filter was applied, by the oracle or by an ordinary look at a row."""
+        return self.oracle_calls + self.attempts
+
 
 def attempts_at_limit(miss_chance: float) -> int:
     """Tries needed at the full step limit to miss an existing match at most this often.
@@ -60,11 +65,14 @@ def find_match(
         raise ValueError("A search needs at least two rows.")
     if any(type(value) is not int or not 0 <= value < 2**62 for value in (*table, bound)):
         raise ValueError("Values and the bound must be unsigned integers that fit in 62 bits.")
-    width = max(1, max(table).bit_length())
-    search_once = context.code.RealityChecks.DataWarehouse.SearchOnce
-    values = list(table)
     # The circuit covers a power-of-two number of addresses, so that is the size being searched.
-    largest_limit = math.sqrt(2 ** (len(values) - 1).bit_length())
+    # Fill the spare ones with the bound itself, which never passes either filter. Left empty they
+    # would read zero, pass a "below" filter and crowd out the real matches.
+    size = 2 ** (len(table) - 1).bit_length()
+    values = [*table, *[bound] * (size - len(table))]
+    width = max(1, max(values).bit_length())
+    search_once = context.code.RealityChecks.DataWarehouse.SearchOnce
+    largest_limit = math.sqrt(size)
     limit = 1.0
     oracle_calls = attempts = 0
     remaining = attempts_at_limit(miss_chance)
@@ -75,7 +83,7 @@ def find_match(
         row = int(search_once(values, width, bound, below, steps))
         oracle_calls += steps
         attempts += 1
-        if row < len(values) and (values[row] < bound if below else values[row] > bound):
+        if values[row] < bound if below else values[row] > bound:
             return SearchResult(row, oracle_calls, attempts)
         limit = min(GROWTH * limit, largest_limit)
     return SearchResult(None, oracle_calls, attempts)

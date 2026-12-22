@@ -65,6 +65,13 @@ def test_average_calls_stay_within_the_published_bound(searches: list[dict[str, 
     assert len(bounded) == 6
     for record in bounded:
         assert record["mean_oracle_calls"] <= record["paper_bound_calls"], record
+        assert record["mean_oracle_calls"] > 0, record
+
+
+def test_search_beats_an_ordinary_scan_for_one_row_in_32(searches: list[dict[str, Any]]) -> None:
+    """Count every check, including the ordinary look at each measured row."""
+    record = next(r for r in searches if (r["rows"], r["matching_rows"]) == (32, 1))
+    assert record["mean_total_checks"] < record["classical_expected_checks"]
 
 
 def test_searches_reproduce_the_committed_csv(searches: list[dict[str, Any]]) -> None:
@@ -81,9 +88,23 @@ def test_finds_a_value_below_the_bound(context: Context) -> None:
 
 
 def test_a_table_that_is_not_a_power_of_two_never_returns_a_padded_row(context: Context) -> None:
-    # Unused addresses read zero, which is below the bound but is not a row in the table.
     result = find_match(context, [9, 8, 7, 9, 12], 5, Random(1), below=True)
     assert result.row is None
+
+
+@pytest.mark.parametrize("below", [False, True])
+def test_spare_addresses_do_not_hide_the_only_match(context: Context, below: bool) -> None:
+    # 17 rows use 32 addresses. If the 15 spare ones looked like matches, about 4 in 10 would miss.
+    context.set_quantum_seed(17)
+    random = Random(17)
+    table = [9] * 17
+    table[16] = 3 if below else 12
+    runs = 100
+    found = sum(
+        find_match(context, table, 5 if below else 10, random, below=below).row == 16
+        for _ in range(runs)
+    )
+    assert found >= 0.97 * runs
 
 
 def test_attempts_at_limit() -> None:

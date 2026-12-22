@@ -61,6 +61,7 @@ def measure() -> list[dict[str, Any]]:
                     "correct": correct,
                     "mean_oracle_calls": round(calls / RUNS, 2),
                     "mean_attempts": round(attempts / RUNS, 2),
+                    "mean_total_checks": round((calls + attempts) / RUNS, 2),
                     "paper_bound_calls": round(4.5 * math.sqrt(rows / matches), 2)
                     if 0 < matches <= 3 * rows / 4  # the range the paper's theorem covers
                     else "",
