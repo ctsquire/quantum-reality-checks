@@ -16,7 +16,7 @@ whatever the answer is. Two catches:
 
 [Small-table results](../results/count-comparison.csv) ·
 [Cost estimates](../results/count-estimates.csv) · [DuckDB timings](classical-baseline.md) ·
-[GitHub Actions run that reproduced both files](https://github.com/ctsquire/quantum-reality-checks/actions/runs/50973191326)
+[GitHub Actions run that reproduced both files](https://github.com/ctsquire/quantum-reality-checks/actions/runs/51021430070)
 
 ## How it works
 
