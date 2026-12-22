@@ -1,9 +1,9 @@
 # When would quantum beat an ordinary database?
 
-**For finding rows (WHERE) and the smallest value (MIN), not on any table we tested, once the
-quantum computer has to read the table.** We tested tables from 1,000 rows to 2^60, eight models of
-future hardware and three real ways to read a table. This is the best of those. It is not proof that
-nothing better exists.
+**For finding rows (WHERE) and the smallest value (MIN), not at any table size we checked, once the
+quantum computer has to read the table.** We checked tables from 1,000 rows to 2^60, eight models of
+future hardware and three real ways to read a table. These answers use the best of the three. That
+is not proof that nothing better exists.
 
 The best case for quantum is a WHERE filter that matches exactly one row, when that is known in
 advance. On a trillion rows (2^40):
@@ -16,12 +16,15 @@ advance. On a trillion rows (2^40):
 
 **Quantum does catch up as tables grow, but far too slowly to matter.** At 2^60 rows, a million times
 more, it is still 95 times slower. If we extend the formulas further, the two meet at about 2^87
-rows, after 2 billion years. On the most favourable hardware it is 2^82 rows and 43 million years,
-with 43,000 trillion physical qubits. To break even within a working day, quantum operations would have to be about 850 times faster.
+rows, after 2 billion years, with 500,000 trillion physical qubits. On the most favourable hardware
+it is 2^82 rows and 43 million years, with 43,000 trillion physical qubits.
+
+**On those fast gates, operations would have to be about 850 times faster to break even within a
+working day.** That means on 96 trillion rows, the most DuckDB can scan in that time.
 
 **If reading the table were free, quantum would win on very big tables.** On a trillion rows it
 would take 25 minutes, 4.6 times as long as DuckDB. The two would meet at about 27 trillion rows,
-where both take 2.2 hours. The quantum saving in steps is real. Reading the table uses it up.
+where both take 2.2 hours. The quantum saving in steps is real. Reading the table uses most of it up.
 
 These results assume that the quantum computer does its costly operations one after another. A
 machine with even more qubits could do many at once and be faster. So could DuckDB with more
@@ -104,10 +107,11 @@ Select-swap comes from [Low, Kliuchnikov & Schaeffer](https://arxiv.org/abs/1812
 
 ## Does better hardware change the answer?
 
-The best case on a trillion rows. "Speed-up needed" is explained below. "None" means none was found
-up to 2^60 rows.
+The best case on a trillion rows, except for "speed-up needed". That is to break even within a
+working day, on 96 trillion rows, and is explained below. "None" means none was found up to 2^60
+rows.
 
-| Hardware | Real reads | Compared | Physical qubits | Speed-up needed | Free reads | Break-even rows if reads were free |
+| Hardware | Real reads | Compared | Physical qubits | Speed-up needed (96 trillion rows) | Free reads | Break-even rows if reads were free |
 |---|---|---|---|---|---|---|
 | Slow gates, 1 error in 1,000 | 69 years | 6.6 million times slower | 51 billion | 2.5 million times | 50 days | none |
 | Slow gates, 1 error in 10,000 | 34 years | 3.2 million times slower | 12 billion | 1.3 million times | 26 days | none |
@@ -173,8 +177,8 @@ computers take only 440 milliseconds there.
 
 - It was 2.14 times faster than PostgreSQL and 13.53 times faster than SQLite on 33 join queries. The
   authors put this down to choosing better query plans.
-- On two of those queries, Q16 and Q17, it was 2.41 and 2.90 times faster when it could mix quantum
-  and ordinary steps than when it was limited to ordinary ones (Table III).
+- On queries Q16 and Q17 it was 2.41 and 2.90 times faster when it could mix quantum and ordinary
+  steps than when it was limited to ordinary ones (Table III).
 
 The quantum steps ran on Qulacs, a simulator on an ordinary server, and the system is built on
 PostgreSQL 18.4 (Section VI-A). So this shows a gain from their mixed plans on that server. It is not

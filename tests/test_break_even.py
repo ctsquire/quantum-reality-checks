@@ -376,17 +376,25 @@ def test_swap_fit_refuses_too_few_sizes() -> None:
 def test_block_search_finds_rows_in_part_filled_tables(
     context: Context, block_rows: int, below: bool
 ) -> None:
-    """Spare rows must never match, and matches that share a block must not cancel out."""
+    """Spare rows must never match, and matches that share a block must not cancel out.
+
+    Every row returned must be right. A match may be missed 1 time in 100, so misses are counted.
+    """
     context.set_quantum_seed(9)
     random = Random(9)
     ordinary_value, match = (9, 2) if below else (2, 9)
+    searches = missed = 0
     for matching_rows in ([12], [0, 1], [4, 5, 6, 7], [3, 4, 12], []):
         table = [match if row in matching_rows else ordinary_value for row in range(13)]
-        for _ in range(6):
+        for _ in range(200 if matching_rows else 6):
             found = find_match(context, table, 5, random, below=below, block_rows=block_rows)
-            # A miss is allowed 1 time in 100, but none happens with this seed.
-            assert found.row in matching_rows if matching_rows else found.row is None
+            assert found.row is None or found.row in matching_rows
             assert found.total_checks == found.oracle_calls + block_rows * found.attempts
+            if matching_rows:
+                searches += 1
+                missed += found.row is None
+    print(f"Missed a match in {missed} of {searches} searches")
+    assert missed <= 0.01 * searches + 4 * math.sqrt(0.01 * 0.99 * searches)
 
 
 def test_known_match_block_search_succeeds_as_often_as_theory_says(context: Context) -> None:
@@ -678,7 +686,12 @@ def prose(table: list[Row], needs: list[Row], estimates: list[Row], far: list[Ro
         f"{power_of_two(best['extrapolated_break_even_rows'])} and "
         f"{duration(float(best['seconds']))}",
         f"{big(float(best['physical_qubits']))} physical qubits",
-        f"would have to be about {big(float(level['speed_up_to_stay_ahead']))} times faster",
+        f"{big(float(typical['physical_qubits']))} physical qubits",
+        f"about {big(float(level['speed_up_to_stay_ahead']))} times faster to break even within a "
+        "working day",
+        f"That means on {big(float(level['largest_table_rows']))} rows",
+        f"working day, on {big(float(level['largest_table_rows']))} rows",
+        f"needed ({big(float(level['largest_table_rows']))} rows)",
         f"it would take {quantum(free)}, {slower(free)} times as long as DuckDB",
         f"at about {big(float(free['break_even_rows']))} rows",
         f"where both take {duration(float(free['break_even_seconds']))}",

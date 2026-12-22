@@ -40,7 +40,8 @@ namespace RealityChecks.DataWarehouse.Tests {
 
     /// The oracle must flip the sign of exactly the matching rows. Undoing the expected flips on
     /// a superposition of every row leaves |0…0⟩ only if no row has a wrong or missing sign and
-    /// every helper qubit is clean. Both ways of reading are checked. Rows past the end of the five-row table must never match.
+    /// every helper qubit is clean. Both ways of reading are checked. Rows past the end of the
+    /// five-row table must never match.
     @Test()
     operation OracleFlipsExactlyTheMatchingRows() : Unit {
         let five = [7, 2, 5, 0, 6];
