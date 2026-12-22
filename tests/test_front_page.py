@@ -18,6 +18,8 @@ from test_optimiser_readme import WORDS
 from test_uk_exposure import as_range
 from where_search import ROOT
 
+from reality_checks.data_warehouse.minimum import STEPS_PER_ROOT
+
 FRONT = ROOT / "README.md"
 GLOSSARY = ROOT / "GLOSSARY.md"
 EXPERIMENTS = {
@@ -31,9 +33,9 @@ NOT_OUR_RESULTS = (
     "estimate a rate of 12% to within 1 percentage point",
     "#20",
     "#32",
-    "#34",
     "#38",
     "#39",
+    "#46",
 )
 #: Checked by ``test_the_opening_answer_holds``.
 OPENING = (
@@ -105,6 +107,8 @@ def claims() -> list[str]:
         f"tables of up to {max(int(row['rows']) for row in simulated)} rows",
         f"first estimated {duration(first[seconds])} to find one row, "
         f"not {duration(real[seconds])}",
+        # Dürr & Høyer's proven limit, charged at first, against the charge used now.
+        f"about {WORDS[round(22.5 / STEPS_PER_ROOT)]} times too many steps",
     ]
 
 
