@@ -20,7 +20,7 @@ on realistic future hardware, and compares it with a measured result from an ord
 |---|---|---|
 | Would quantum search speed up SQL queries on a data warehouse? | *In progress* | `experiments/data-warehouse/` |
 | Can quantum estimate a KPI to ±1% with fewer reads than sampling? | *In progress* | `experiments/kpi-sampling/` |
-| When does UK data need to be protected against future quantum attacks? | *In progress* | `experiments/uk-quantum-safe/` |
+| When does UK data need to be protected against future quantum attacks? | For records that must stay secret for decades, probably already. Going by experts' average answers, data sent at the start of 2027 has at least an 81% chance of outlasting its encryption if it must stay secret for 30 years, and a 5% to 49% chance if for 6. Nobody knows the date. | [`experiments/uk-quantum-safe/`](experiments/uk-quantum-safe/README.md) |
 | Can a quantum optimiser choose better query plans than a real database? | *In progress* | `experiments/query-optimiser/` |
 
 ## How this is built
