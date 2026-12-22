@@ -178,12 +178,16 @@ def search_angles(
 ) -> AngleSearch:
     """Look for good angles from ``starts`` random points, and keep the best.
 
+    Every second point keeps its gammas small, up to an eighth of a turn. The more choices there
+    are, the narrower the useful range of gamma, and points spread over a whole turn mostly miss it.
     ``shallower``, the result for one layer less, adds another start: the same angles with a layer
     that does nothing. A deeper circuit therefore never does worse. See ``improve`` for ``target``.
     """
     random = np.random.default_rng([seed, depth])
     turns = np.repeat([2 * np.pi, np.pi], depth)
     points = [random.random(2 * depth) * turns for _ in range(starts)]
+    for point in points[1::2]:
+        point[:depth] /= 8
     if shallower is not None:
         gammas, betas = np.split(np.array(shallower.angles), 2)
         points.append(np.concatenate([gammas, [0.0], betas, [0.0]]))

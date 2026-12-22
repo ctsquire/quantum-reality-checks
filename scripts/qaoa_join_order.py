@@ -1,6 +1,6 @@
 """Try QAOA on the TPC-H join-order problems, and work out what larger ones would cost.
 
-- ``angles`` searches for the circuit's angles. This is the slow part, about 20 minutes.
+- ``angles`` searches for the circuit's angles. This is the slow part, about half an hour.
 - ``results`` runs the Q# circuit with the recorded angles, next to picking answers at random.
 - ``costs`` sizes one run of the circuit on future hardware, for 3 to 18 tables.
 - ``timings`` times DuckDB and exact search on made-up queries with 4 to 18 tables.
@@ -15,11 +15,12 @@ import json
 import math
 import statistics
 import time
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import asdict, replace
 from importlib.metadata import version
 from pathlib import Path
 from random import Random
+from types import MappingProxyType
 from typing import Any
 
 import duckdb
@@ -61,8 +62,8 @@ CHART = "qaoa.png"
 DEPTHS = (1, 2, 3, 4, 5)
 SEED = 17
 #: Random starting points for each angle search, and runs of the Q# circuit, by number of tables.
-STARTS = {3: 30, 4: 30, 5: 8}
-SHOTS = {3: 1000, 4: 1000, 5: 50}
+STARTS = {3: 30, 4: 30, 5: 20}
+SHOTS = {3: 1000, 4: 1000, 5: 200}
 #: What the angles were tuned for. The second needs the answer in advance, so it is only a limit.
 AVERAGE, BEST_ORDER = "lowest average score", "best order (needs the answer)"
 #: One attempt takes this many samples and keeps the cheapest valid order.
@@ -169,7 +170,7 @@ def angles_of(record: dict[str, str]) -> list[float]:
 
 
 def describe(
-    query: JoinQuery, chances: Sequence[float], costs: Sequence[float], samples: int = SAMPLES
+    chances: Sequence[float], costs: Sequence[float], samples: int = SAMPLES
 ) -> dict[str, Any]:
     """The exact chances for one way of picking answers, given each valid order's chance."""
     lowest = min(costs)
@@ -187,15 +188,16 @@ def describe(
     }
 
 
-def measure(tables: Sequence[int] = tuple(SHOTS)) -> list[dict[str, Any]]:
-    """Run the Q# circuit for every recorded set of angles, next to two ways of guessing."""
+def measure(all_shots: Mapping[int, int] = MappingProxyType(SHOTS)) -> list[dict[str, Any]]:
+    """Run the Q# circuit for every recorded set of angles, next to two ways of guessing.
+
+    ``all_shots`` says how many runs to make for each number of tables.
+    """
     context = Context(project_root=str(ROOT / "quantum/query-optimiser"))
     recorded = read(ANGLES)
     records = []
     for instance, query in small_queries():
         count = len(query.tables)
-        if count not in tables:
-            continue
         costs = order_costs(query)
         orders, lowest = list(costs), min(costs.values())
         shared = {"query": query.name, "tables": count, "qubits": count * (count - 2)}
@@ -209,7 +211,8 @@ def measure(tables: Sequence[int] = tuple(SHOTS)) -> list[dict[str, Any]]:
             ("random yes/no choices", 1 / 2 ** (count * (count - 2))),
             ("random valid order", 1 / len(orders)),
         ):
-            exact = describe(query, [chance] * len(orders), list(costs.values()))
+            exact = describe([chance] * len(orders), list(costs.values()))
+            exact["chance_of_lowest_score"] = six_digits(chance)
             blank = dict.fromkeys(("runs", "runs_best_order", "runs_valid_order"), "")
             blank |= dict.fromkeys(("tens_with_best_order", "tens_with_no_order"), "")
             row = {"method": method, "score": "", "tuned_for": "", "depth": ""}
@@ -219,8 +222,9 @@ def measure(tables: Sequence[int] = tuple(SHOTS)) -> list[dict[str, Any]]:
                 continue
             cost: Cost = "log" if angles["score"] == "log" else "c_out"
             problem = Problem.from_qubo(encode(query, cost), count)
-            chances = problem.chances(angles_of(angles))[[position(order) for order in orders]]
-            depth, shots = int(angles["depth"]), SHOTS[count]
+            every = problem.chances(angles_of(angles))
+            chances = every[[position(order) for order in orders]]
+            depth, shots = int(angles["depth"]), all_shots[count]
             answers = sample(context, problem, angles_of(angles), shots, SEED + depth)
             read_back = [bits_to_order(answer, count) for answer in answers.tolist()]
             paid = [math.inf if order is None else costs[order] for order in read_back]
@@ -239,7 +243,10 @@ def measure(tables: Sequence[int] = tuple(SHOTS)) -> list[dict[str, Any]]:
                 "tuned_for": angles["tuned_for"],
                 "depth": str(depth),
             }
-            exact = describe(query, chances.tolist(), list(costs.values()))
+            exact = describe(chances.tolist(), list(costs.values()))
+            assert problem.energies is not None
+            # What the circuit was asked for. For Q2 the log score prefers a different order.
+            exact["chance_of_lowest_score"] = six_digits(every[problem.energies.argmin()])
             records.append(shared | row | exact | sampled | fixed)
     return records
 
@@ -342,7 +349,17 @@ def time_planning(
 
 
 def break_even() -> list[dict[str, Any]]:
-    """How many runs fit in the ordinary planning time, and how good each run would have to be."""
+    """How many runs fit in the ordinary planning time, and how good each run would have to be.
+
+    The angle search is listed separately. It is taken to need as many steps as one start did for
+    the largest query simulated, which is generous: larger circuits are likely to need more.
+    """
+    largest = max(SHOTS)
+    steps = {
+        row["depth"]: round(int(row["evaluations"]) / int(row["starts"]))
+        for row in read(ANGLES)
+        if int(row["tables"]) == largest
+    }
     planning = {(int(row["tables"]), row["step"]): float(row["median_ms"]) for row in read(TIMINGS)}
     records = []
     for row in read(COSTS):
@@ -366,6 +383,9 @@ def break_even() -> list[dict[str, Any]]:
                 if needed is None
                 else six_digits(needed),
             }
+        search_runs = steps[row["depth"]] * RUNS_PER_AVERAGE
+        record["angle_search_runs"] = search_runs
+        record["angle_search_seconds"] = six_digits(search_runs * run_ms / 1000)
         record["chance_a_random_order_is_best"] = six_digits(2 / math.factorial(tables))
         records.append(record)
     return records
