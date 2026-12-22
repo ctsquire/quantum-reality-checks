@@ -59,9 +59,10 @@ namespace RealityChecks.DataWarehouse {
         addressBits : Int,
         valueBits : Int,
         bound : Int,
+        below : Bool,
         wholeStep : Bool
     ) : Unit {
-        let mark = MarkMatchingRows(load, valueBits, bound, false, _, _);
+        let mark = MarkMatchingRows(load, valueBits, bound, below, _, _);
         use address = Qubit[addressBits];
         if wholeStep {
             GroverStep(PrepareUniformSuperposition, mark, address);
@@ -76,10 +77,11 @@ namespace RealityChecks.DataWarehouse {
         table : Int[],
         valueBits : Int,
         bound : Int,
+        below : Bool,
         wholeStep : Bool
     ) : Unit {
         let addressBits = BitSizeI(Length(table) - 1);
-        RunFilterOnce(LoadTable(table, _, _), addressBits, valueBits, bound, wholeStep);
+        RunFilterOnce(LoadTable(table, _, _), addressBits, valueBits, bound, below, wholeStep);
     }
 
     /// Resource estimation only: the filter with free reads, for a table of any size.
@@ -87,8 +89,9 @@ namespace RealityChecks.DataWarehouse {
         addressBits : Int,
         valueBits : Int,
         bound : Int,
+        below : Bool,
         wholeStep : Bool
     ) : Unit {
-        RunFilterOnce(ChargeFreeRead, addressBits, valueBits, bound, wholeStep);
+        RunFilterOnce(ChargeFreeRead, addressBits, valueBits, bound, below, wholeStep);
     }
 }

@@ -1,0 +1,10 @@
+rows,table,runs,correct,promised_share_correct,mean_oracle_calls,mean_attempts,mean_calls_to_reach_answer,paper_leading_term,classical_checks,qdk_version,simulator
+8,random,40,40,0.5,14.3,20.12,1.0,63.64,8,1.35.0,qdk.Context sparse state
+8,duplicates,40,40,0.5,15.1,19.77,0.2,63.64,8,1.35.0,qdk.Context sparse state
+8,first,40,40,0.5,14.97,19.9,1.1,63.64,8,1.35.0,qdk.Context sparse state
+8,last,40,40,0.5,14.15,20.1,1.38,63.64,8,1.35.0,qdk.Context sparse state
+16,random,40,40,0.5,20.15,22.32,2.38,90.0,16,1.35.0,qdk.Context sparse state
+16,duplicates,40,40,0.5,24.65,21.2,0.6,90.0,16,1.35.0,qdk.Context sparse state
+16,first,40,40,0.5,20.48,22.32,2.2,90.0,16,1.35.0,qdk.Context sparse state
+16,last,40,40,0.5,20.25,22.43,2.33,90.0,16,1.35.0,qdk.Context sparse state
+32,random,40,40,0.5,31.52,25.43,4.0,127.28,32,1.35.0,qdk.Context sparse state

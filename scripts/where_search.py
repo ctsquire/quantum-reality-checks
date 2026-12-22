@@ -75,18 +75,20 @@ def measure() -> list[dict[str, Any]]:
     return records
 
 
-def filter_cost(context: Context, bits: int, free: bool, whole_step: bool) -> LogicalCost:
+def filter_cost(
+    context: Context, bits: int, free: bool, whole_step: bool, below: bool = False
+) -> LogicalCost:
     """Count one oracle call, or one Grover step, over a table of 2^bits random 32-bit values."""
     code = context.code.RealityChecks.DataWarehouse
     if free:
         counts = context.logical_counts(
-            code.EstimateFreeFilter, bits, VALUE_BITS, ESTIMATE_BOUND, whole_step
+            code.EstimateFreeFilter, bits, VALUE_BITS, ESTIMATE_BOUND, below, whole_step
         )
     else:
         random = Random(bits)
         table = [2**VALUE_BITS - 1] + [random.randrange(2**VALUE_BITS) for _ in range(2**bits - 1)]
         counts = context.logical_counts(
-            code.EstimateCostedFilter, table, VALUE_BITS, ESTIMATE_BOUND, whole_step
+            code.EstimateCostedFilter, table, VALUE_BITS, ESTIMATE_BOUND, below, whole_step
         )
     return LogicalCost.from_counts(counts)
 

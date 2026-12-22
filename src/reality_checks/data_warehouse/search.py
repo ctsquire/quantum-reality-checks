@@ -59,6 +59,21 @@ def attempts_needed(rows: int, miss_chance: float) -> int:
     return attempts
 
 
+def padded_table(table: Sequence[int], filler: int) -> tuple[list[int], int]:
+    """Fill the table up to a power of two, and return it with the bits each value needs.
+
+    The circuit covers a power-of-two number of addresses, so that is the size being searched.
+    Spare addresses left empty would read zero, pass a "below" filter and crowd out real matches.
+    """
+    if len(table) < 2:
+        raise ValueError("A search needs at least two rows.")
+    if any(type(value) is not int or not 0 <= value < 2**62 for value in (*table, filler)):
+        raise ValueError("Values and the bound must be unsigned integers that fit in 62 bits.")
+    size = 2 ** (len(table) - 1).bit_length()
+    values = [*table, *[filler] * (size - len(table))]
+    return values, max(1, max(values).bit_length())
+
+
 def find_match(
     context: Context,
     table: Sequence[int],
@@ -73,21 +88,13 @@ def find_match(
     ``row=None`` means no match was found. If a match exists, that happens with probability at most
     ``miss_chance``. Values are unsigned. Load ``quantum/data-warehouse`` into ``context``.
     """
-    if len(table) < 2:
-        raise ValueError("A search needs at least two rows.")
-    if any(type(value) is not int or not 0 <= value < 2**62 for value in (*table, bound)):
-        raise ValueError("Values and the bound must be unsigned integers that fit in 62 bits.")
-    # The circuit covers a power-of-two number of addresses, so that is the size being searched.
-    # Fill the spare ones with the bound itself, which never passes either filter. Left empty they
-    # would read zero, pass a "below" filter and crowd out the real matches.
-    size = 2 ** (len(table) - 1).bit_length()
-    values = [*table, *[bound] * (size - len(table))]
-    width = max(1, max(values).bit_length())
+    # The bound itself never passes either filter.
+    values, width = padded_table(table, bound)
     search_once = context.code.RealityChecks.DataWarehouse.SearchOnce
-    largest_limit = math.sqrt(size)
+    largest_limit = math.sqrt(len(values))
     limit = 1.0
     oracle_calls = attempts = 0
-    for _ in range(attempts_needed(size, miss_chance)):
+    for _ in range(attempts_needed(len(values), miss_chance)):
         steps = random.randrange(math.ceil(limit))
         row = int(search_once(values, width, bound, below, steps))
         oracle_calls += steps
