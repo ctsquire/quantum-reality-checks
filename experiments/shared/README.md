@@ -37,8 +37,8 @@ shares, and at ±5 points for every share except 50%.
 
 The method is Iterative Amplitude Estimation
 ([Grinko, Gacon, Zoufal & Woerner, 2021](https://arxiv.org/abs/1912.05559)). If the true share is
-sin²θ, a circuit with *k* **Grover steps** (repeats that each make a matching row more likely to be
-measured) gives a good result with probability sin²((2k + 1)θ). Larger *k* magnifies small
+sin²θ, a circuit with *k* **Grover steps** (repeats that change the chance of measuring a matching
+row) gives a good result with probability sin²((2k + 1)θ). Larger *k* magnifies small
 differences in θ. Each round picks the largest *k* that leaves only one possible answer, takes up to
 100 **shots** (runs of the circuit) and narrows the range using exact (Clopper–Pearson) binomial
 limits. One shot with *k* steps counts as 2k + 1 reads, because every step runs the state

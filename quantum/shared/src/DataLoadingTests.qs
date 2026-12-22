@@ -49,8 +49,8 @@ namespace RealityChecks.Shared.Tests {
         use address = Qubit[3];
         use target = Qubit[3];
         PrepareUniformSuperposition(address);
+        // LoadTableFree calls ChargeFreeRead. Calling both here would let a fault undo itself.
         LoadTableFree([5, 2, 4, 3, 7, 1, 0, 6], address, target);
-        ChargeFreeRead(address, target);
         Adjoint PrepareUniformSuperposition(address);
         Fact(CheckAllZero(address + target), "The free read changed a qubit.");
     }
