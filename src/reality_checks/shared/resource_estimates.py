@@ -171,7 +171,10 @@ def estimate(
         error_correction=profile.code,
         error_budget=error_budget,
         logical_qubits=cost.qubits,
-        t_count=int(breakdown["numTstates"]) * batches,
+        # Counted from the whole run, because each batch rounds its share up.
+        t_count=cost.t_gates
+        + 4 * (cost.ccz_gates + cost.ccix_gates)
+        + cost.rotations * int(breakdown["numTsPerRotation"] or 0),
         code_distance=int(result["logicalQubit"]["codeDistance"]),
         physical_qubits=int(physical["physicalQubits"]),
         runtime_seconds=nanoseconds * batches / 1e9,
@@ -232,7 +235,8 @@ def fit_costs(costs: Mapping[int, LogicalCost]) -> CostModel:
 
     The fit must match every measured count to within half an operation, or this raises
     ``ValueError``. A looser fit could be close at small sizes and badly wrong at a trillion rows.
-    Very small tables can break the pattern, so start from a larger one if that happens.
+    Two parts of a circuit can also compete for the most qubits, with the winner changing just past
+    the sizes measured. Check a prediction against a larger direct count whenever one is possible.
     """
     if len(costs) < 5:
         raise ValueError("Fit the four growth terms to at least five table sizes.")

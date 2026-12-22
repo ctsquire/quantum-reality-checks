@@ -4,20 +4,31 @@ namespace RealityChecks.Shared {
     /// One Grover step over a whole table: read every row, flip the sign of rows whose top value
     /// bit is set, clear the read and reflect. Used to size the shared cost model; the
     /// data-warehouse experiment builds the full filter.
-    operation EstimateTableGroverStep(table : Int[], valueBits : Int, free : Bool) : Unit {
+    operation TopBitGroverStep(
+        load : (Qubit[], Qubit[]) => Unit is Adj,
+        addressBits : Int,
+        valueBits : Int
+    ) : Unit {
         let markTopBit = (address, flag) => {
             use target = Qubit[valueBits];
             within {
-                if free {
-                    LoadTableFree(table, address, target);
-                } else {
-                    LoadTable(table, address, target);
-                }
+                load(address, target);
             } apply {
                 CNOT(target[valueBits - 1], flag);
             }
         };
-        use address = Qubit[BitSizeI(Length(table) - 1)];
+        use address = Qubit[addressBits];
         GroverStep(PrepareUniformSuperposition, markTopBit, address);
+    }
+
+    /// Resource estimation only: the step with a real table read.
+    operation EstimateCostedStep(table : Int[], valueBits : Int) : Unit {
+        TopBitGroverStep(LoadTable(table, _, _), BitSizeI(Length(table) - 1), valueBits);
+    }
+
+    /// Resource estimation only: the step with free reads. It needs no table, so tables of any
+    /// size can be counted directly.
+    operation EstimateFreeStep(addressBits : Int, valueBits : Int) : Unit {
+        TopBitGroverStep(ChargeFreeRead, addressBits, valueBits);
     }
 }

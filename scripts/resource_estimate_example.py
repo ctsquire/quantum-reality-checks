@@ -26,8 +26,9 @@ ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "experiments/shared/results/resource-estimates.csv"
 CHART = RESULTS.with_suffix(".png")
 
-DIRECT_BITS = range(5, 13)  # table sizes counted directly, 32 to 4,096 rows
-LARGE_BITS = range(10, 41, 5)  # table sizes in the results, about a thousand to a trillion rows
+FITTED_BITS = range(8, 15)  # tables with real reads that are counted directly, 256 to 16,384 rows
+LARGE_BITS = range(10, 41)  # table sizes in the results, about a thousand to a trillion rows
+VALUE_BITS = 8
 ASSUMED_ROWS_PER_SECOND = 1e9
 SHOWN = (
     "qubit_gate_us_e3/surface_code",
@@ -37,15 +38,18 @@ SHOWN = (
 )
 
 
-def step_costs(context: Context, free: bool) -> dict[int, LogicalCost]:
-    """Count one Grover step directly at each small size, with fixed random eight-bit values."""
-    operation = context.code.RealityChecks.Shared.EstimateTableGroverStep
-    costs = {}
-    for bits in DIRECT_BITS:
-        random = Random(bits)
-        table = [255] + [random.randrange(256) for _ in range(2**bits - 1)]
-        costs[2**bits] = LogicalCost.from_counts(context.logical_counts(operation, table, 8, free))
-    return costs
+def costed_step(context: Context, bits: int) -> LogicalCost:
+    """Count one Grover step over a real table of 2^bits fixed random eight-bit values."""
+    random = Random(bits)
+    table = [255] + [random.randrange(256) for _ in range(2**bits - 1)]
+    operation = context.code.RealityChecks.Shared.EstimateCostedStep
+    return LogicalCost.from_counts(context.logical_counts(operation, table, VALUE_BITS))
+
+
+def free_step(context: Context, bits: int) -> LogicalCost:
+    """Count one Grover step with free reads. This needs no table, so any size works."""
+    operation = context.code.RealityChecks.Shared.EstimateFreeStep
+    return LogicalCost.from_counts(context.logical_counts(operation, bits, VALUE_BITS))
 
 
 def grover_steps(rows: int) -> int:
@@ -54,14 +58,16 @@ def grover_steps(rows: int) -> int:
 
 
 def build() -> list[dict[str, Any]]:
-    """Fit one step, size the whole search and estimate it on every hardware profile."""
+    """Size one step at every table size, then estimate the whole search on every profile."""
     context = Context(project_root=str(ROOT / "quantum/shared"))
+    model = fit_costs({2**bits: costed_step(context, bits) for bits in FITTED_BITS})
+    steps = {
+        "costed": {2**bits: model.predict(2**bits) for bits in LARGE_BITS},
+        "free": {2**bits: free_step(context, bits) for bits in LARGE_BITS},
+    }
     records = []
-    for loading in ("costed", "free"):
-        model = fit_costs(step_costs(context, loading == "free"))
-        searches = {
-            2**bits: model.predict(2**bits).repeated(grover_steps(2**bits)) for bits in LARGE_BITS
-        }
+    for loading, costs in steps.items():
+        searches = {rows: cost.repeated(grover_steps(rows)) for rows, cost in costs.items()}
         records += [
             {"loading": loading, "grover_steps": grover_steps(row.rows), **asdict(row)}
             for row in sweep(searches)

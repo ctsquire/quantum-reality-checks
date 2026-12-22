@@ -27,7 +27,14 @@ from reality_checks.shared.resource_estimates import (
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
-from resource_estimate_example import RESULTS, ROOT, build, step_costs
+from resource_estimate_example import (
+    FITTED_BITS,
+    RESULTS,
+    ROOT,
+    build,
+    costed_step,
+    free_step,
+)
 
 BY_NAME = {profile.name: profile for profile in PROFILES}
 YEAR = 365.25 * 86400
@@ -71,22 +78,34 @@ def test_runtime_rises_with_error_rate(reliable: str, unreliable: str) -> None:
     assert bad.code_distance > good.code_distance
 
 
-@pytest.mark.parametrize("free", [False, True], ids=["costed", "free"])
-def test_extrapolation_matches_a_direct_estimate(context: Context, free: bool) -> None:
-    """Fit without the largest size, then compare with counting that size directly.
+def test_extrapolation_matches_a_direct_estimate(context: Context) -> None:
+    """Fit the usual sizes, then compare with counting a table four times larger directly.
 
     Stated tolerance: 1% on physical qubits and runtime for every hardware profile.
     """
-    costs = step_costs(context, free)
-    largest = max(costs)
-    direct = costs.pop(largest)
-    predicted = fit_costs(costs).predict(largest)
+    bits = max(FITTED_BITS) + 2
+    predicted = fit_costs({2**b: costed_step(context, b) for b in FITTED_BITS}).predict(2**bits)
+    direct = costed_step(context, bits)
     assert predicted == direct
     for profile in PROFILES:
-        fitted = estimate(largest, predicted.repeated(50), profile)
-        measured = estimate(largest, direct.repeated(50), profile)
+        fitted = estimate(2**bits, predicted.repeated(200), profile)
+        measured = estimate(2**bits, direct.repeated(200), profile)
         assert fitted.physical_qubits == pytest.approx(measured.physical_qubits, rel=0.01)
         assert fitted.runtime_seconds == pytest.approx(measured.runtime_seconds, rel=0.01)
+
+
+def test_free_reads_are_counted_directly_at_a_trillion_rows(context: Context) -> None:
+    # A fit to small tables would say 49 qubits: the reflection overtakes the read past 2^12.
+    assert free_step(context, 12).qubits == 21
+    assert free_step(context, 40).qubits == 77
+
+
+def test_free_step_matches_the_table_version(context: Context) -> None:
+    """Free reads must cost the same whether or not a table is supplied."""
+    shared = context.code.RealityChecks.Shared
+    with_table = context.logical_counts(shared.EstimateTableLoad, list(range(256)), 8, True)
+    assert with_table["measurementCount"] == 1
+    assert free_step(context, 8).measurements == 2
 
 
 def test_fit_refuses_costs_that_do_not_follow_the_model() -> None:
@@ -103,6 +122,13 @@ def test_fit_refuses_negative_predictions() -> None:
     model = fit_costs({2**bits: LogicalCost(100 - bits) for bits in range(5, 12)})
     with pytest.raises(ValueError, match="negative"):
         model.predict(2**200)
+
+
+def test_fit_refuses_a_near_miss() -> None:
+    costs = {2**bits: LogicalCost(10, t_gates=2**bits) for bits in range(8, 15)}
+    costs[2**11] = LogicalCost(10, t_gates=2**11 + 2)
+    with pytest.raises(ValueError, match="expected growth"):
+        fit_costs(costs)
 
 
 def test_batches_do_not_change_an_estimate(monkeypatch: pytest.MonkeyPatch) -> None:
