@@ -14,7 +14,8 @@ tables.](../results/qaoa.png)
 [Results](../results/qaoa-results.csv) · [Angles](../results/qaoa-angles.csv) ·
 [Hardware costs](../results/qaoa-costs.csv) · [Planning times](../results/qaoa-timings.csv) ·
 [Break-even](../results/qaoa-break-even.csv) ·
-[GitHub Actions run that found the angles and timed the planners](https://github.com/ctsquire/quantum-reality-checks/actions/runs/51087515862)
+[GitHub Actions run that found the angles and timed the planners](https://github.com/ctsquire/quantum-reality-checks/actions/runs/51087515862) ·
+[run that rebuilt every other file](https://github.com/ctsquire/quantum-reality-checks/actions/runs/51094354063)
 
 ## The method in brief
 
