@@ -260,8 +260,11 @@ def test_the_exact_encoding_refuses_whenever_rounding_picks_a_worse_order(
     print(f"{kind}: {sum(wrong)} of {len(wrong)} wrong unchecked, {sum(refused)} refused")
     assert any(wrong)
     assert not all(refused)
-    if kind == "large key joins":  # the note quotes these counts
-        assert (sum(wrong), sum(refused)) == (80, 271)
+    if kind == "large key joins":
+        # The note quotes these counts. How many go wrong depends on the last digit of each sum,
+        # and Python 3.12 began adding floats more carefully: 74 before it and 80 since.
+        assert sum(refused) == 271
+        assert sum(wrong) in (74, 80)
     assert all(no for bad, no in zip(wrong, refused, strict=True) if bad)
 
 

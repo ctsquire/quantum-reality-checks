@@ -122,8 +122,8 @@ cost plus a little, so no saving can pay for breaking a rule.
   and refuses, with a clear message, if that could change the best order. The limit is cautious: it
   refused 66 of the 600 random five-table queries, 2 of the 600 with four tables and none with
   three. It is stricter still on very big tables. Of 300 made-up queries joining five tables of
-  10,000 to 1 billion rows, it refused 271, although only 80 would have gone wrong. None of the TPC-H
-  queries here is affected.
+  10,000 to 1 billion rows, it refused 271, although only 74 to 80 would have gone wrong,
+  depending on the Python version. None of the TPC-H queries here is affected.
 - The paper recommends finding a suitable, smaller penalty by experiment. That would give up the
   promise that every invalid answer scores worse, so it is not done here.
 - All costs are **estimates**. Q2 was expected to return 5,131 rows and really returned 642. A better
