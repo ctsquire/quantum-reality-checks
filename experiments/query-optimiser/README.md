@@ -40,10 +40,10 @@ estimate its time on future hardware.
 4. **We estimated the time on future hardware** with Microsoft's resource estimator, for up to 18 tables. We timed
    ordinary planning on made-up queries of the same sizes.
 
-**What the words mean**
+**What the words mean** ([full glossary](../../GLOSSARY.md))
 
 - The **query planner** is the part of a database that decides how to answer a query. It relies on **cardinality**, the
-  number of rows each step will produce, which it has to estimate.
+  number of rows each step will produce, which it has to guess.
 - **Dynamic programming** finds the best order without trying each one. It works out the best way to join each small group
   of tables, then builds on those. We call this **exact search**.
 - A **left-deep** plan starts with two tables and adds one table at a time.
@@ -78,7 +78,7 @@ tables, and 0.0031% with five. But with four or more tables, QAOA mostly learned
 
 ### How long would it take?
 
-These are for one layer, the quickest version, on fast future hardware. The ideal case lets more work
+These are for one layer, the quickest version, on fast hardware. The ideal case lets more work
 happen side by side.
 
 | Tables | DuckDB | Exact search | One QAOA run | Finding the angles | Finding the angles, ideal case |
@@ -88,8 +88,7 @@ happen side by side.
 | 18 | 1.33 ms | 986 ms | 11 ms | 6.8 minutes | 37 seconds |
 
 - **The angles are the biggest cost at every size.** We assumed 37,000 runs to find them, based on our five-table query. A
-  real search would probably need more. Reusing angles from a similar query could save most of this. We did not test
-  that.
+  real search would probably need more. Reusing angles from a similar query could save most of this. We did not test it.
 - **Without that cost, there is an opening on paper.** At 18 tables, 89 runs fit in the time of the exact search. QAOA
   would then need a 5% chance of success in each run. With one layer it managed 2% at four tables and 0.066% at five. We
   do not know its chance at 18. DuckDB leaves time for one run at most, even in the ideal case.
@@ -98,7 +97,7 @@ happen side by side.
 
 ## What this does and doesn't show
 
-- **The queries are few and small.** QAOA ran on five, with up to five tables. That says little about bigger ones.
+- **The queries are few and small.** QAOA ran on five, with up to five tables. Bigger ones may differ.
 - **It covers left-deep plans only.** For the five-table query, DuckDB found a plan of another shape at about half the cost
   of the best left-deep one.
 - **It ran on a simulator, not real hardware.** Our simulation has no errors, which flatters QAOA.

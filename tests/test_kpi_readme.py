@@ -49,9 +49,9 @@ WHO = ("", "slow_machine_", "guaranteed_sample_")
 
 #: Numbers in the README that are settings, definitions, formulas or facts from other papers.
 NOT_OUR_RESULTS = (
-    "a rate of about 12%",
-    "to within 1 percentage point",
-    "to within 10 points",
+    "the true rate is 12%",
+    "between 11% and 13%, 95 times in 100",
+    "±1 here means 11% to 13%",
     "10 times more precise, a sample needs 100 times as many rows",
     "about 10 times as many steps",
     "simulated 1,000 samples at each of 10 levels",
@@ -59,7 +59,6 @@ NOT_OUR_RESULTS = (
     "up to 100 million rows",
     "tables of 8 and 16 visits",
     "means 2^40, about 1.1 trillion",
-    "±1 point means 1 percentage point either way: 11% to 13% for a rate of 12%",
     "A 95% confidence interval",
     "about 95% of the time",
     "1 error in 10,000 operations",
@@ -106,8 +105,12 @@ def ordinary(row: Row) -> str:
 
 
 def results_table() -> list[str]:
-    """A trillion rows, quick sampling, on the main hardware model."""
-    lines = []
+    """A trillion rows, cheap sampling, on the main hardware model, under its headings."""
+    lines = [
+        "| Precision, points | Sample: rows | Sample: time | Quantum: steps "
+        "| Quantum: real reads | Quantum: free reads |",
+        "|---|---|---|---|---|---|",
+    ]
     for precision in SHOWN:
         real, free = (at(precision, read, CHEAP) for read in ("select-swap", "free"))
         assert float(real["times_slower_at_2^40"]) > float(free["times_slower_at_2^40"]) > 1
@@ -120,23 +123,39 @@ def results_table() -> list[str]:
             quantum(free),
         ]
         lines.append(f"| {' | '.join(cells)} |")
-    return lines
+    return [" ".join(lines)]
+
+
+PRICES = {
+    CHEAP: "Cheap | DuckDB picks whole blocks of rows, and a bigger table costs nothing extra",
+    MEASURED: "As measured | The same, but the small slowdown on bigger tables carries on",
+    DEAR: "Dear | DuckDB reads the whole table to pick rows one by one",
+}
 
 
 def price_table() -> list[str]:
-    """The ends of the three rows on what a sample costs."""
-    lines = []
-    for sampling in (CHEAP, MEASURED, DEAR):
+    """What a sample costs, under its headings."""
+    lines = [
+        "| Sampling | What it assumes | Sample, a trillion rows | Quantum wins from, free reads |",
+        "|---|---|---|---|",
+    ]
+    for sampling, words in PRICES.items():
         row = at(0.01, "free", sampling)
         wins = start(row)
-        lines.append(f"| {ordinary(row)} | {wins if wins == 'none' else f'{wins} rows'} |")
-    return lines
+        wins = wins if wins == "none" else f"{wins} rows"
+        lines.append(f"| {words} | {ordinary(row)} | {wins} |")
+    return [" ".join(lines)]
 
 
 def headline() -> list[str]:
     """The short answer, which the README and the top-level README both give."""
     row = at(0.01, "select-swap", CHEAP)
-    return [f"about {ordinary(row)}", f"would take about {quantum(row)}"]
+    return [
+        f"about {ordinary(row)}",
+        "if bigger tables cost nothing extra",
+        ordinary(at(0.01, "select-swap", MEASURED)),
+        f"would take about {quantum(row)}",
+    ]
 
 
 def prose() -> list[str]:
@@ -145,7 +164,6 @@ def prose() -> list[str]:
     rows = int(real["usual_sample_rows"])
     steps = int(pick(committed(WORK), target_precision=0.01)["mean_filter_runs"])
     slowing = at(0.01, "free", MEASURED)
-    far = at(0.1, "select-swap", DEAR, BEST)
     drawn = [int(row["runs_within_target"]) for row in committed(SAMPLES)]
     small = committed(SMALL)
     every = [
@@ -172,13 +190,12 @@ def prose() -> list[str]:
     return [
         f"needs {rows:,} random rows",
         f"{steps:,}, against {rows:,} rows for the sample",
-        f"slowest way we costed would take {ordinary(at(0.01, 'free', DEAR))}, still far less than "
+        f"this one would take {ordinary(at(0.01, 'free', MEASURED))}. The slowest way we costed "
+        f"would take {ordinary(at(0.01, 'free', DEAR))}. Both are far less than "
         f"{quantum(at(0.01, 'select-swap', DEAR))}",
         f"still take {quantum(free)}, or {big(free['times_slower_at_2^40'])} times as long",
         f"from about {big(slowing['wins_from_rows'])} rows, "
         f"where both take {duration(slowing['seconds_there'])}",
-        f"from {big(far['slow_machine_wins_from_rows'])} rows",
-        f"to pick {far['usual_sample_rows']} rows",
         f"The same {rows:,} rows",
         f"Between {min(drawn)} and {max(drawn)} of each 1,000 were close enough",
         f"{sum(int(r['runs_containing_truth']) for r in small)} of "
@@ -186,8 +203,9 @@ def prose() -> list[str]:
         f"For {rows:,} rows it is about {100 * math.sqrt(RATE * (1 - RATE) / rows):.2f} points",
         f"from {duration(min(every))} to {duration(max(every))}",
         f"about {big(size['physical_qubits'])} qubits",
-        f"only {dated['runs_within_target']} of {int(dated['runs']):,} block samples",
-        f"In random order, {mixed['runs_within_target']} were",
+        f"only {dated['runs_within_target']} of {int(dated['runs']):,} were close enough",
+        f"only {dated['runs_within_target']} of {int(dated['runs']):,} quick samples",
+        f"Shuffled, {mixed['runs_within_target']} were",
         f"{points(tie['target_precision'])} points becomes a near-tie",
         f"At ±1 point the sample is still "
         f"{figure(float(together['times_slower_at_2^40']))} times quicker",
@@ -218,9 +236,12 @@ def test_the_answers_in_words_hold_at_every_precision() -> None:
     assert all(
         float(row[f"{who}wins_from_rows"] or math.inf) > 2**40 for row in real for who in WHO
     )
-    # "The earliest we found": best hardware, dear sampling, the roughest answer.
-    first = min(real, key=lambda row: float(row["slow_machine_wins_from_rows"] or math.inf))
-    assert first == at(0.1, "select-swap", DEAR, BEST)
+    # "Its few wins are on tables thousands of times bigger, against dear sampling."
+    won = [row for row in real if any(row[f"{who}wins_from_rows"] for who in WHO)]
+    assert {row["sampling"] for row in won} == {DEAR}
+    assert 0 < len(won) < len(real) / 10
+    earliest = min(float(row[f"{who}wins_from_rows"] or math.inf) for row in won for who in WHO)
+    assert earliest > 2000 * 2**40
     # Quick sampling wins everywhere, even against free reads.
     assert not any(
         row[f"{who}wins_from_rows"] for row in table if row["sampling"] == CHEAP for who in WHO

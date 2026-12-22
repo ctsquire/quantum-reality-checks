@@ -89,7 +89,11 @@ def timed(tables: str) -> Row:
 def chance_table() -> list[str]:
     assert SAMPLES == 10  # "Ten tries"
     assert max(DEPTHS) == 5
-    lines = []
+    lines = [
+        "| Query | Tables | One try: random valid order | One try: QAOA "
+        "| Ten tries: random valid order | Ten tries: QAOA |",
+        "|---|---|---|---|---|---|",
+    ]
     for name, query in QUERIES.items():
         ways = (guess(name), qaoa(name))
         cells = [
@@ -99,11 +103,15 @@ def chance_table() -> list[str]:
             *(percent(way["best_of_10_is_best_order"]) for way in ways),
         ]
         lines.append(f"| {' | '.join(cells)} |")
-    return lines
+    return [" ".join(lines)]
 
 
 def time_table() -> list[str]:
-    lines = []
+    lines = [
+        "| Tables | DuckDB | Exact search | One QAOA run | Finding the angles "
+        "| Finding the angles, ideal case |",
+        "|---|---|---|---|---|---|",
+    ]
     for tables in SIZES:
         row = timed(tables)
         times = [row[key] for key in ("duckdb_ms", "exact_search_ms", "ms_per_run")]
@@ -114,7 +122,7 @@ def time_table() -> list[str]:
             waiting(float(row["angle_search_seconds" + IDEAL])),
         ]
         lines.append(f"| {' | '.join(cells)} |")
-    return lines
+    return [" ".join(lines)]
 
 
 def prose() -> list[str]:

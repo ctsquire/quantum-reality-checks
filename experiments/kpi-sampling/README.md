@@ -6,35 +6,36 @@ A **KPI** (key performance indicator) is a figure a business tracks, such as its
 website visits that end in a sale. The usual shortcut is to check a random sample of visits. Could a quantum computer
 get there sooner?
 
-**In practice, no.** To estimate a rate of about 12% to within 1 percentage point, from a table of a trillion visits, an
-ordinary computer needs 4,057 random rows and about 1.1 milliseconds. The standard quantum method would take about 3.8
-days, on a machine nobody has built, because every step has to read the whole table.
+**In practice, no.** Say the true rate is 12%, in a table of a trillion visits, and you want an answer between 11% and 13%,
+95 times in 100. An ordinary computer needs 4,057 random rows and about 1.1 milliseconds, if bigger tables cost nothing
+extra. The standard quantum method would take about 3.8 days, on a machine nobody has built, because every step has to
+read the whole table.
 
 ![Who estimates the rate first, at each table size and precision: a sample, a full count or a quantum computer](results/winners.png)
 
 *Blue: a sample is quicker. Orange stripes: quantum is quicker. Grey: counting every row is quicker. In the top row,
 quantum has to read the table. The bottom row pretends that reading is free. The columns are
-[three prices for a sample](#it-depends-on-what-a-sample-costs). The black line shows where quantum starts to win on the
-best hardware we modelled ("fast gates" are our main model).*
+[three prices for a sample](#it-depends-on-what-a-sample-costs). A **percentage point** is a plain step in the rate, so
+±1 here means 11% to 13%. A **gate** is one quantum operation, and "fast gates" is our main model of future hardware. The
+black line shows where quantum starts to win on the best hardware we modelled.*
 
 - **Quantum does need fewer steps:** 727, against 4,057 rows for the sample. But each step is enormous.
-- **A sample's time depends on how it is drawn.** The slowest way we costed would take 4.3 minutes, still far less than
+- **A sample could take longer, but not by enough.** In our timings, samples got slightly slower on bigger tables. If that
+  carried on, this one would take 7.6 seconds. The slowest way we costed would take 4.3 minutes. Both are far less than
   3.8 days.
 - **Free reading would not be enough by itself.** Quantum would still take 920 milliseconds, or 870 times as long as a
   quick sample.
-- **Quantum could win where sampling is slow.** In our timings, samples got slightly slower on bigger tables. If that
-  carried on, and reading were free, quantum would win from about 150 billion rows, where both take 1 second.
-- **If quantum has to read the table, its wins are far away.** The earliest we found for the standard method is a very
-  rough answer, to within 10 points, from 4,500 trillion rows. Even that needs the best quantum hardware, against the
-  slowest ordinary computer we timed, reading the whole table to pick 41 rows.
+- **Quantum could win where sampling is slow.** If samples did keep slowing down, and reading were free, quantum would win
+  from about 150 billion rows, where both take 1 second.
 
 ## Why it matters
 
-Quantum computing promises finer estimates for less work, and that is true. To be 10 times more precise, a sample needs
-100 times as many rows, but quantum needs only about 10 times as many steps.
+Quantum does promise finer estimates for less work. To be 10 times more precise, a sample needs 100 times as many rows,
+but quantum needs only about 10 times as many steps.
 
 But sampling is already cheap. The same 4,057 rows will do for a million visits or a trillion. So if a report is slow,
-try a random sample today. These results give you no reason to wait for a quantum computer.
+try a random sample today. The quick kind needs rows in random order, so shuffle the table first. In date order, only 250
+of 1,000 were close enough. These results give you no reason to wait for a quantum computer.
 
 ## How we tested it
 
@@ -42,16 +43,15 @@ try a random sample today. These results give you no reason to wait for a quantu
    Between 941 and 968 of each 1,000 were close enough, where 950 is expected.
 2. **We timed ordinary sampling** in [DuckDB](https://duckdb.org), a free database built for analysis, on [up to 100
    million rows](../data-warehouse/notes/classical-baseline.md). Bigger sizes are worked out from those timings.
-3. **We ran the quantum method in a simulator**, a program that imitates a quantum computer. It was right in
+3. **We ran the quantum method in a simulator**, which imitates a quantum computer. It was right in
    48 of 48 runs on tables of 8 and 16 visits. For bigger tables, we drew its results from their exact chances.
 4. **We estimated the time on future hardware** with Microsoft's resource estimator, using eight models of machines that
    might exist one day.
 
 "A trillion rows" here means 2^40, about 1.1 trillion.
 
-**What the words mean**
+**What the words mean** ([full glossary](../../GLOSSARY.md))
 
-- **±1 point** means 1 percentage point either way: 11% to 13% for a rate of 12%.
 - A **standard error** is how far a sample's answer typically lands from the truth. For 4,057 rows it is about 0.51
   points.
 - A **95% confidence interval** is a range built to contain the true rate about 95% of the time. For a sample it is
@@ -67,8 +67,8 @@ try a random sample today. These results give you no reason to wait for a quantu
 
 ## Results
 
-These are for a trillion rows, quick sampling and our main hardware model, which is fast and makes 1 error in 10,000
-operations.
+These are for a trillion rows, cheap sampling and our main hardware model, which is fast and makes 1 error in 10,000
+operations. "Points" are percentage points.
 
 | Precision, points | Sample: rows | Sample: time | Quantum: steps | Quantum: real reads | Quantum: free reads |
 |---|---|---|---|---|---|
@@ -91,22 +91,23 @@ This assumption matters most, so we tried three. The table is for ±1 point.
 | Dear | DuckDB reads the whole table to pick rows one by one | 4.3 minutes | 2.3 to 4 billion rows |
 
 "None" means none up to a million trillion rows. The ranges run from the slowest ordinary machine we timed to the
-fastest. With real reads, the standard method wins nothing up to a trillion rows at any of the three prices.
+fastest. With real reads, the standard method wins nothing up to a trillion rows at any of the three prices. Its
+few wins are on tables thousands of times bigger, against dear sampling.
 
-**Quick sampling needs rows in random order.** On a table in date order, whose rate drifted over time, only 250 of 1,000
-block samples were within ±0.5 points. In random order, 950 were. Shuffling the table once beforehand fixes this.
+**Quick sampling needs rows in random order.** Our table in date order had a rate that drifted, so only 250 of 1,000 quick
+samples were within ±0.5 points. Shuffled, 950 were.
 
 ### Could a better quantum design win?
 
-We estimated two ideas, but built neither.
+We estimated two ideas but built neither.
 
 - **Run 100 shots at once, on 100 machines.** With free reads and the best hardware, ±5 points becomes a near-tie with a
   quick sample at a trillion rows. At ±1 point the sample is still 38 times quicker. With real reads, it stays far ahead.
 - **Use a whole block of rows from each read.** As a rough estimate, ±0.2 points would take 3.2 minutes on the
-  best hardware with real reads. That beats dear sampling. But it needs rows in random order, and then the quick sample
-  is safe too.
+  best hardware with real reads. That beats dear sampling. But it needs rows in random order, when the quick sample is
+  safe too.
 
-[More on both](notes/precision-against-reads.md#could-a-better-design-win)
+[More on both](notes/precision-against-reads.md#could-a-better-design-win).
 
 ## What this does and doesn't show
 
@@ -114,9 +115,8 @@ We estimated two ideas, but built neither.
 - **It covers simple shares only.** Averages, such as order value, need extra quantum work that we did not cost.
 - **The quantum times are estimates.** They rely on the estimator's models of hardware and of **error correction**, the
   extra work of fixing qubits' mistakes. Starting and measuring each shot is not charged, which helps quantum.
-- **Reading the table is a big assumption.** Someone may find a better way than ours.
-- **It covers one standard design**, which looks at one row in each step and runs its shots one after another. A better
-  one might exist.
+- **Reading the table is a big assumption.** A better way may exist.
+- **It covers one standard design**: one row in each step, and one shot after another. A better one might exist.
 - **Big sizes are worked out, not run.** A trillion rows would not fit in the memory of the 4-core machine we timed.
 
 ## What others found
