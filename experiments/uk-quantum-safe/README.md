@@ -114,7 +114,7 @@ copy it, and have use of the machine.
 | Employer payroll (PAYE) records | 3 | 0% to 15% | 5% to 49% | 28% to 70% | 2027 to 2037 |
 | Limited company accounting and tax records | 6 | 5% to 49% | 28% to 70% | 51% to 86% | 2024 to 2034 |
 | Adult health records | 8 or more | 5% to 49% | 28% to 70% | 51% to 86% | 2022 to 2032 |
-| Children's health records | 7 to 25 | 5% to 93% | 28% or more | 51% or more | 2005 to 2033 |
+| Children's health records | 8 to 25 | 5% to 93% | 28% or more | 51% or more | 2005 to 2032 |
 | Mental health records | 10 to 20 or more | 28% to 93% | 51% to 93% | 51% to 93% | 2010 to 2030 |
 | Maternity records | 25 or more | 69% to 93% | at least 81% | at least 81% | 2005 to 2015 |
 | Personal answers to the census | 100 | at least 81% | at least 81% | at least 81% | 1930 to 1940 |
@@ -171,8 +171,10 @@ your own judgement of how long your data matters.
   RSA. We assume elliptic curves would fall at the same time.
 - **Dates are only good to within a year or two.** The survey gives no exact day. Several tax clocks
   start after the end of a tax or company year, so real periods can run longer than shown.
-- **For children's records**, the period depends on the child's age. We show the range from a newborn
-  to someone about to turn 18.
+- **For children's records**, the period depends on the child's age. NHS records are
+  [kept until the 25th birthday, or the 26th if the patient was 17 when treatment
+  ended](https://digital.nhs.uk/data-and-information/information-governance/guidance/records-management-code-of-practice/appendix-ii/retention-schedule-care-records).
+  So we show 25 years for a newborn and 8 for someone about to turn 18.
 - **Where a source gives two periods**, such as "20 years, or 10 years after death", we show both
   ends. The source does not say which one wins.
 - **Five of the 36 rows are left out** ([list](results/left-out.csv)). Pension member records, police
@@ -230,6 +232,6 @@ pytest tests/test_uk_exposure.py
 
 The script reads only the committed [evidence tables](data/README.md). The tests rebuild every results
 table and check every number on this page against them.
-[This GitHub Actions run](https://github.com/ctsquire/quantum-reality-checks/actions/runs/51092769028)
+[This GitHub Actions run](https://github.com/ctsquire/quantum-reality-checks/actions/runs/51164021240)
 rebuilt them on four versions of Python. No quantum code is involved, so no simulator or QDK version
 affects the results.

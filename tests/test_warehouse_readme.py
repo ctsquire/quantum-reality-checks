@@ -25,8 +25,10 @@ from test_break_even import (
     crossing,
     duration,
     figure,
+    met_by_minimum,
     one,
     span,
+    times_the_steps_to_be_surer,
 )
 from where_search import ROOT
 
@@ -52,6 +54,7 @@ NOT_OUR_RESULTS = (
     "8 hours",
     "1,000 times rarer",
     "up to 1% of the time",
+    "at most 1% of the time",
     "about 95% of the time",
     "run on up to 32",
     "(2023)",
@@ -61,7 +64,11 @@ NOT_OUR_RESULTS = (
     "2.14 times faster",
     "(π/4) × √(N/M)",
     "4.5 × √(N/M)",
+    "2.7 × √N",
     "22.5 × √N + 1.4 × (log₂ N)²",
+    "go wrong 1 time in 10,000",
+    "right 99% of the time",
+    "100 times bigger needs about 10 times as many steps, not 100",
     "10 times more precise takes about 10 times as many steps, or about 100 times as many rows",
     "1 row in 10 matches",
     "±1% took",
@@ -182,6 +189,9 @@ def comparison_claims(table: list[Row]) -> list[str]:
         for profile in PROFILES
     )
 
+    far = results("break-even-extrapolated")
+    met, met_slow = met_by_minimum(far, "fast"), met_by_minimum(far, "slow")
+
     def far_rows(row: Row) -> str:
         return f"{big(float(row['extrapolated_break_even_rows']) / 1e12)} trillion rows"
 
@@ -189,6 +199,11 @@ def comparison_claims(table: list[Row]) -> list[str]:
         f"or {quantum(best)} on the most favourable hardware",
         f"takes {quantum(best)} in the best case, or "
         f"{compared(best).removesuffix(' slower')} as long",
+        f"Only {len(met)} of the {len(PROFILES)} models does so within that range, at about "
+        f"{far_rows(met[0])}, where both take {duration(float(met[0]['seconds']))}",
+        f"{len(met_slow)} of the {len(PROFILES)} do",
+        f"`MIN` had not on {len(PROFILES) - len(met)} of them",
+        f"about {times_the_steps_to_be_surer()} times as many steps",
         f"meets the ordinary database at about {far_rows(typical_far)}, a number with "
         f"{len(str(int(float(typical_far['extrapolated_break_even_rows']))))} digits. "
         f"Both would then take {duration(float(typical_far['seconds']))}",
@@ -276,8 +291,6 @@ def test_the_answers_in_words_hold_on_every_kind_of_hardware() -> None:
         assert not row["break_even_rows_slow_runner"]
         assert float(row["times_slower_at_2^40"]) > 1
         assert int(row["largest_rows_checked"]) > 10**18  # "more than a million trillion"
-    far = results("break-even-extrapolated")
-    assert not any(row["extrapolated_break_even_rows"] for row in far if row["query"] == "MIN")
     for row in results("break-even-sensitivity"):  # free reads: "already fast enough"
         if row["loading"] == "free" and row["profile"] == TYPICAL:
             assert float(row["speed_up_to_stay_ahead"]) <= 1

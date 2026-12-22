@@ -1,8 +1,9 @@
 name: CI
 
 on:
+  # A branch is tested through its pull request, so that each push runs the tests once, not twice.
   push:
-    branches: ["**"]
+    branches: [main]
   pull_request:
   schedule:
     # Weekly, Mondays 05:17 UTC: catches breakage from new upstream releases (QDK, Python).
@@ -66,7 +67,9 @@ jobs:
       - run: pip install -e ".[dev]"
       - name: Pytest (fails on any skipped test or missing Q# tests)
         # -rA prints each test's captured output, including the QDK's own Q# test report.
-        run: pytest -v -rA --junitxml=test-results.xml
+        # -n auto runs several test files at the same time, one per processor core. loadfile keeps
+        # each file's tests together, so slow shared results are built once.
+        run: pytest -v -rA -n auto --dist loadfile --junitxml=test-results.xml
       - uses: actions/upload-artifact@v7
         if: always()
         with:

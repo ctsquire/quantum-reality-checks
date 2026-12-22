@@ -424,6 +424,7 @@ def width_records(bits: int = 12) -> list[dict[str, Any]]:
             "time_steps_per_grover_step": count,
             "times_cheaper_than_32_bits": rounded(found[loading, VALUE_BITS] / count),
             "qdk_version": QDK_VERSION,
+            "estimator_api": "qdk.Context.logical_counts",
         }
         for (loading, width), count in found.items()
     ]

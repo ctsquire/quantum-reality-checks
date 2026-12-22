@@ -15,19 +15,19 @@ query,loading,profile,duckdb_machine,extrapolated_break_even_rows,seconds,physic
 "WHERE, 1 match, number known",block search,qubit_maj_ns_e6/surface_code,slow,2.5528e+27,1.3031e+18,7.1301e+17,175.6,79228162514264337593543950336,1.35.0,qdk.estimator.LogicalCounts.estimate
 "WHERE, 1 match, number known",block search,qubit_maj_ns_e6/floquet_code,fast,4.526e+24,1359100000000000.0,4.3212e+16,34.242,4835703278458516698824704,1.35.0,qdk.estimator.LogicalCounts.estimate
 "WHERE, 1 match, number known",block search,qubit_maj_ns_e6/floquet_code,slow,3.3641e+23,171730000000000.0,9391500000000000.0,20.143,4835703278458516698824704,1.35.0,qdk.estimator.LogicalCounts.estimate
-MIN,block search,qubit_gate_us_e3/surface_code,fast,,,,15600000.0,4951760157141521099596496896,1.35.0,qdk.estimator.LogicalCounts.estimate
-MIN,block search,qubit_gate_us_e3/surface_code,slow,,,,9176200.0,4951760157141521099596496896,1.35.0,qdk.estimator.LogicalCounts.estimate
-MIN,block search,qubit_gate_us_e4/surface_code,fast,,,,7936600.0,79228162514264337593543950336,1.35.0,qdk.estimator.LogicalCounts.estimate
-MIN,block search,qubit_gate_us_e4/surface_code,slow,,,,4668600.0,79228162514264337593543950336,1.35.0,qdk.estimator.LogicalCounts.estimate
-MIN,block search,qubit_gate_ns_e3/surface_code,fast,,,,10400.0,4951760157141521099596496896,1.35.0,qdk.estimator.LogicalCounts.estimate
-MIN,block search,qubit_gate_ns_e3/surface_code,slow,,,,6117.5,4951760157141521099596496896,1.35.0,qdk.estimator.LogicalCounts.estimate
-MIN,block search,qubit_gate_ns_e4/surface_code,fast,,,,5291.1,79228162514264337593543950336,1.35.0,qdk.estimator.LogicalCounts.estimate
-MIN,block search,qubit_gate_ns_e4/surface_code,slow,,,,3112.4,79228162514264337593543950336,1.35.0,qdk.estimator.LogicalCounts.estimate
-MIN,block search,qubit_maj_ns_e4/surface_code,fast,,,,44700.0,19807040628566084398385987584,1.35.0,qdk.estimator.LogicalCounts.estimate
-MIN,block search,qubit_maj_ns_e4/surface_code,slow,,,,26294.0,19807040628566084398385987584,1.35.0,qdk.estimator.LogicalCounts.estimate
-MIN,block search,qubit_maj_ns_e4/floquet_code,fast,,,,3968.3,19807040628566084398385987584,1.35.0,qdk.estimator.LogicalCounts.estimate
-MIN,block search,qubit_maj_ns_e4/floquet_code,slow,,,,2334.3,19807040628566084398385987584,1.35.0,qdk.estimator.LogicalCounts.estimate
-MIN,block search,qubit_maj_ns_e6/surface_code,fast,,,,17333.0,316912650057057350374175801344,1.35.0,qdk.estimator.LogicalCounts.estimate
-MIN,block search,qubit_maj_ns_e6/surface_code,slow,,,,10196.0,316912650057057350374175801344,1.35.0,qdk.estimator.LogicalCounts.estimate
-MIN,block search,qubit_maj_ns_e6/floquet_code,fast,,,,2052.6,316912650057057350374175801344,1.35.0,qdk.estimator.LogicalCounts.estimate
-MIN,block search,qubit_maj_ns_e6/floquet_code,slow,,,,1207.4,316912650057057350374175801344,1.35.0,qdk.estimator.LogicalCounts.estimate
+MIN,block search,qubit_gate_us_e3/surface_code,fast,,,,1806300.0,4951760157141521099596496896,1.35.0,qdk.estimator.LogicalCounts.estimate
+MIN,block search,qubit_gate_us_e3/surface_code,slow,,,,1062500.0,4951760157141521099596496896,1.35.0,qdk.estimator.LogicalCounts.estimate
+MIN,block search,qubit_gate_us_e4/surface_code,fast,,,,886710.0,79228162514264337593543950336,1.35.0,qdk.estimator.LogicalCounts.estimate
+MIN,block search,qubit_gate_us_e4/surface_code,slow,,,,521600.0,79228162514264337593543950336,1.35.0,qdk.estimator.LogicalCounts.estimate
+MIN,block search,qubit_gate_ns_e3/surface_code,fast,,,,1204.2,4951760157141521099596496896,1.35.0,qdk.estimator.LogicalCounts.estimate
+MIN,block search,qubit_gate_ns_e3/surface_code,slow,,,,708.34,4951760157141521099596496896,1.35.0,qdk.estimator.LogicalCounts.estimate
+MIN,block search,qubit_gate_ns_e4/surface_code,fast,,,,591.14,79228162514264337593543950336,1.35.0,qdk.estimator.LogicalCounts.estimate
+MIN,block search,qubit_gate_ns_e4/surface_code,slow,4.7596e+28,2.0829e+19,9.0866e+18,347.73,79228162514264337593543950336,1.35.0,qdk.estimator.LogicalCounts.estimate
+MIN,block search,qubit_maj_ns_e4/surface_code,fast,,,,5364.1,19807040628566084398385987584,1.35.0,qdk.estimator.LogicalCounts.estimate
+MIN,block search,qubit_maj_ns_e4/surface_code,slow,,,,3155.3,19807040628566084398385987584,1.35.0,qdk.estimator.LogicalCounts.estimate
+MIN,block search,qubit_maj_ns_e4/floquet_code,fast,,,,476.2,19807040628566084398385987584,1.35.0,qdk.estimator.LogicalCounts.estimate
+MIN,block search,qubit_maj_ns_e4/floquet_code,slow,1.506e+28,6.5904e+18,1.079e+19,280.12,19807040628566084398385987584,1.35.0,qdk.estimator.LogicalCounts.estimate
+MIN,block search,qubit_maj_ns_e6/surface_code,fast,,,,1861.0,316912650057057350374175801344,1.35.0,qdk.estimator.LogicalCounts.estimate
+MIN,block search,qubit_maj_ns_e6/surface_code,slow,,,,1094.7,316912650057057350374175801344,1.35.0,qdk.estimator.LogicalCounts.estimate
+MIN,block search,qubit_maj_ns_e6/floquet_code,fast,7.0006e+27,1.8021e+18,1.8263e+18,246.31,19807040628566084398385987584,1.35.0,qdk.estimator.LogicalCounts.estimate
+MIN,block search,qubit_maj_ns_e6/floquet_code,slow,8.3819e+26,3.6681e+17,6.3195e+17,144.89,19807040628566084398385987584,1.35.0,qdk.estimator.LogicalCounts.estimate

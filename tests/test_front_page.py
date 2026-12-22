@@ -18,6 +18,8 @@ from test_optimiser_readme import WORDS
 from test_uk_exposure import as_range
 from where_search import ROOT
 
+from reality_checks.data_warehouse.minimum import STEPS_PER_ROOT
+
 FRONT = ROOT / "README.md"
 GLOSSARY = ROOT / "GLOSSARY.md"
 EXPERIMENTS = {
@@ -29,10 +31,11 @@ PAGES = [FRONT, GLOSSARY, *(folder / "README.md" for folder in EXPERIMENTS.value
 #: Numbers in the front page's own sections that are settings, not results.
 NOT_OUR_RESULTS = (
     "estimate a rate of 12% to within 1 percentage point",
+    "#20",
     "#32",
-    "#34",
     "#38",
     "#39",
+    "#51",
 )
 #: Checked by ``test_the_opening_answer_holds``.
 OPENING = (
@@ -104,6 +107,8 @@ def claims() -> list[str]:
         f"tables of up to {max(int(row['rows']) for row in simulated)} rows",
         f"first estimated {duration(first[seconds])} to find one row, "
         f"not {duration(real[seconds])}",
+        # Dürr & Høyer's proven limit, charged at first, against the charge used now.
+        f"about {WORDS[round(22.5 / STEPS_PER_ROOT)]} times too many steps",
     ]
 
 
@@ -269,7 +274,8 @@ def test_the_page_says_what_is_finished_and_what_is_not() -> None:
     assert len(table()) == 4
     for leftover in ("<!--", "PLACEHOLDER", "Work in progress", "In progress"):
         assert leftover not in FRONT.read_text(encoding="utf-8")
-    assert "[still to come](https://github.com/ctsquire/quantum-reality-checks/issues/20)" in text
+    assert "([#20](https://github.com/ctsquire/quantum-reality-checks/issues/20))" in text
+    assert "still to come" not in text
 
 
 def test_each_glossary_term_is_explained_once() -> None:

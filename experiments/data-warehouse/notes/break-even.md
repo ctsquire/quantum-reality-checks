@@ -34,7 +34,7 @@ machines.
 [Break-even table](../results/break-even.csv) · [Every estimate](../results/break-even-estimates.csv) ·
 [What would have to change](../results/break-even-sensitivity.csv) ·
 [Past 2^60 rows](../results/break-even-extrapolated.csv) · [DuckDB timings](classical-baseline.md) ·
-[GitHub Actions run that reproduced all four files](https://github.com/ctsquire/quantum-reality-checks/actions/runs/51088237310)
+[GitHub Actions run that reproduced all four files](https://github.com/ctsquire/quantum-reality-checks/actions/runs/51167394264)
 
 ![Quantum and DuckDB times for WHERE as the table grows](../results/break-even-curves.png)
 
@@ -51,7 +51,7 @@ is with the faster DuckDB time.
 | WHERE, 1 match, number known | 5.5 to 9.4 minutes | 8.2 days | 2,100 times slower | 25 minutes | 4.6 times slower | 8.7 to 27 trillion |
 | WHERE, 1 match, number unknown | 5.5 to 9.4 minutes | 26 days | 6,800 times slower | 46 minutes | 8.3 times slower | 30 to 100 trillion |
 | WHERE, no match | 5.3 to 8.9 minutes | 65 days | 18,000 times slower | 2.1 hours | 24 times slower | 370 to 1,200 trillion |
-| MIN | 4.7 to 8 minutes | 1.1 years | 120,000 times slower | 14 hours | 170 times slower | 23,000 to 69,000 trillion |
+| MIN | 4.7 to 8 minutes | 48 days | 15,000 times slower | 1.4 hours | 18 times slower | 210 to 640 trillion |
 | COUNT within 1%, against an exact count | 6.2 to 11 minutes | 4.1 days | 940 times slower | 990 milliseconds | 370 times quicker | 1.4 to 2.5 billion |
 | COUNT within 1%, against a sample | 1.1 milliseconds to 13 seconds | 4.1 days | 330 million times slower | 990 milliseconds | 940 times slower | 79 billion, or none |
 | COUNT within 0.1%, against an exact count | 6.2 to 11 minutes | 41 days | 9,600 times slower | 10 seconds | 37 times quicker | 16 to 27 billion |
@@ -61,8 +61,14 @@ is with the faster DuckDB time.
 
 - **WHERE:** a real query rarely knows how many rows match, so the search has to try different
   numbers of steps. With no match it keeps trying before it gives up.
-- **MIN** is charged its proven upper limit, 22.5 × √N steps for N places to search. A typical run
-  could be shorter, but nobody running it could tell when to stop.
+- **MIN** is charged a fixed limit, 2.7 × √N steps for N places to search. The search cannot tell when
+  it has found the smallest value, but the limit depends only on N, so it is set before the run
+  starts. It is just above the average needed to reach the smallest value, and is enough to be right
+  at least half the time. For big tables that is checked by simulation, not proved. The limit proved in the original paper is about 8 times higher, and we used
+  to charge that. [How we worked it out](minimum-finding.md#how-many-steps-are-enough)
+- **WHERE and MIN are charged in different ways.** WHERE can see when it has found a match, so it stops,
+  and is charged its average. MIN always spends its whole limit. The two charges are still close to
+  like for like, because MIN's limit is about its own average.
 - **COUNT** estimates to within 1% or 0.1% of the table's rows, when 1 row in 10 matches. If an
   estimate is good enough, an ordinary random sample gives one too. It usually needs 3,458 random
   rows for the 1% estimate, or 9,702 to guarantee it. We timed DuckDB on bigger samples than that.
@@ -71,8 +77,9 @@ is with the faster DuckDB time.
   would win.
 
 These answers do not carry the same promise. The WHERE search misses a match at most 1% of the time.
-MIN is only promised to be right at least half the time. The COUNT range is right 95% of the time.
-An ordinary scan is always right.
+MIN is only promised to be right at least half the time, and being right 99% of the time would take
+about 2.4 times as many steps. The COUNT range is right 95% of the time. An ordinary scan is always
+right.
 
 ## Ways to read the table
 
@@ -95,7 +102,7 @@ error-corrected qubits. The free read needs 104.
   yes. This costs about twice as much.
 - *MIN:* the same algorithm searches a shorter list, the smallest value in each block. A block's
   smallest value beats the best so far exactly when some row in it does. After measuring a block,
-  an ordinary look finds its smallest value. The published promise covers any list, so it still holds.
+  an ordinary look finds its smallest value. The promise covers any list, so it still holds.
 - *COUNT* uses select-swap. Block search would find the share of blocks that hold a match, not the
   share of rows. With 1 row in 10 matching, nearly every big block holds one.
 
@@ -201,8 +208,9 @@ contradicts our estimates.
   memory, so a real scan could be slower.
 - **Past 2^60 rows we only extended formulas.** No such table exists. We stopped where the estimator
   can no longer count the qubits, at about 2^64. By then WHERE had not caught up on either model with
-  slow gates, or on Majorana with 1 error in 10,000 and the surface code. MIN had not caught up on
-  any hardware.
+  slow gates, or on Majorana with 1 error in 10,000 and the surface code. MIN had caught up on only
+  1 of the 8 models, the most favourable, at about 2^92 rows and after 57 billion years. Against the
+  slower DuckDB machine it had caught up on 3 of them, from about 2^89 rows and 12 billion years.
 - **The table has no useful pattern or index.** An ordinary index would answer many WHERE queries
   without a scan.
 - **The circuit has to be built from the table first.** That takes at least one ordinary pass over
@@ -210,7 +218,7 @@ contradicts our estimates.
 - **WHERE and MIN use a stricter rule than COUNT.** Their whole run must finish without an error,
   except 1 time in 1,000. COUNT is many short circuits, so only the longest has to meet that. Judged
   by the same rule, COUNT would take up to 1.4 times as long. The strict rule makes MIN take up to
-  1.2 times as long as the looser one would.
+  1.1 times as long as the looser one would.
 - Costs for real reads are counted on 1,000 to 16,384 rows, then extended by formulas that also match
   direct counts at 65,536 rows exactly. Free reads are counted at every size.
 

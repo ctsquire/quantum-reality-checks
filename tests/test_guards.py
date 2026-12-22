@@ -9,10 +9,12 @@ import pytest
 CONFTEST = Path(__file__).with_name("conftest.py")
 
 
-@pytest.fixture
-def guarded(pytester: pytest.Pytester) -> pytest.Pytester:
-    """A scratch pytest project that uses this repository's conftest."""
+@pytest.fixture(params=["one at a time", "side by side"])
+def guarded(request: pytest.FixtureRequest, pytester: pytest.Pytester) -> pytest.Pytester:
+    """A scratch pytest project that uses this repository's conftest, run both ways."""
     pytester.makeconftest(CONFTEST.read_text(encoding="utf-8"))
+    if request.param == "side by side":
+        pytester.makeini("[pytest]\naddopts = -n 2\n")
     return pytester
 
 
@@ -56,6 +58,19 @@ def test_a_whole_module_skipped_at_import_fails_the_session(guarded: pytest.Pyte
     result = guarded.runpytest()
     assert result.ret == pytest.ExitCode.TESTS_FAILED
     result.stdout.fnmatch_lines(["*skipped or xfailed tests are not allowed*"])
+
+
+def test_a_skipped_module_beside_a_passing_one_fails_the_session(
+    guarded: pytest.Pytester,
+) -> None:
+    guarded.makepyfile(
+        test_missing="import pytest\npytest.importorskip('a_module_that_does_not_exist')\n",
+        test_fine="def test_ok():\n    assert True\n",
+    )
+    result = guarded.runpytest()
+    result.assert_outcomes(passed=1, skipped=1)
+    assert result.ret == pytest.ExitCode.TESTS_FAILED
+    result.stdout.fnmatch_lines(["not allowed: test_missing.py"])
 
 
 def test_an_xfailed_test_fails_the_session(guarded: pytest.Pytester) -> None:

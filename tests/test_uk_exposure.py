@@ -153,7 +153,7 @@ def test_survey_problems_are_refused() -> None:
         ("company-accounting-tax", 6, 6, False),  # fixed
         ("right-to-work", 2, 2, True),  # after a future event
         ("nhs-gp-patient", 10, 10, True),  # life plus 10 years
-        ("nhs-children", 7, 25, False),  # to age 25, made at any age under 18
+        ("nhs-children", 8, 25, False),  # to age 25, or 26 if treatment ended at 17
         ("looked-after-children", 15, 75, False),  # to 75, or 15 years after an early death
         ("nhs-mental-health", 10, 20, True),  # 20 years, or 10 after death
         ("nhs-cancer", 8, 30, True),  # 30 from diagnosis, or 8 after death
@@ -303,6 +303,7 @@ def test_every_other_readme_number_is_accounted_for() -> None:
     assert small.runtime_hours > 100 * 24 * 365.25
     assert str(MILESTONES["ncsc-urgent-2026"].deadline_date) == "2031-01-01"
 
+    children = secret_period(RECORDS["nhs-children"])
     first, even_odds = POINTS[0], next(p for p in POINTS if p.low_percent >= 50)
     phrases = [
         "a 2025 survey of 26 experts",
@@ -337,7 +338,9 @@ def test_every_other_readme_number_is_accounted_for() -> None:
         f"Of the {len(passed)}, only the census rule",
         "for 2040, three of the 26 said 5% or less and two said 99% or more",
         "one survey, from 2025",
-        "about to turn 18",
+        "kept until the 25th birthday, or the 26th if the patient was 17 when treatment ended. So "
+        f"we show {children.stated_years:g} years for a newborn and {children.shortest_years:g} "
+        "for someone about to turn 18",
         'such as "20 years, or 10 years after death"',
         f"Five of the {len(RECORDS)} rows are left out",
         "the 100-year line",

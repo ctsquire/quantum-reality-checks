@@ -408,6 +408,8 @@ def break_even() -> list[dict[str, Any]]:
         record["angle_search_seconds"] = six_digits(search_runs * run_ms / 1000)
         record["angle_search_seconds_if_parallel"] = six_digits(search_runs * ideal_ms / 1000)
         record["chance_a_random_order_is_best"] = six_digits(2 / math.factorial(tables))
+        # The run times come from the hardware costs, so they carry the same version and API.
+        record |= {name: row[name] for name in ("qdk_version", "estimator_api")}
         records.append(record)
     return records
 
