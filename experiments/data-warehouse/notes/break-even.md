@@ -24,7 +24,8 @@ usually far quicker.
 
 [Break-even table](../results/break-even.csv) · [Every estimate](../results/break-even-estimates.csv) ·
 [What would have to change](../results/break-even-sensitivity.csv) ·
-[DuckDB timings](classical-baseline.md)
+[DuckDB timings](classical-baseline.md) ·
+[GitHub Actions run that reproduced all three files](https://github.com/ctsquire/quantum-reality-checks/actions/runs/51027363960)
 
 ![Quantum and DuckDB times for WHERE as the table grows](../results/break-even-curves.png)
 
