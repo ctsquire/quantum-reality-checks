@@ -25,6 +25,7 @@ any encryption: it is arithmetic on totals that are already published.
 
 [Every estimate](../results/common-hardware.csv) · [Rows left out](../results/common-hardware-skipped.csv) ·
 [Check against the 2019 paper](../results/common-hardware-check.csv) ·
+[GitHub Actions run that reproduced all three](https://github.com/ctsquire/quantum-reality-checks/actions/runs/51156164065) ·
 [The published numbers](../data/README.md#attack_costscsv)
 
 ## Words used here
