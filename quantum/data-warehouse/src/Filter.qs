@@ -3,9 +3,12 @@ namespace RealityChecks.DataWarehouse {
     import Shared.RealityChecks.Shared.*;
     import Std.Arithmetic.ApplyIfGreaterL;
     import Std.Arithmetic.ApplyIfLessL;
+    import Std.Arrays.Chunks;
+    import Std.Arrays.Zipped;
     import Std.Convert.IntAsBigInt;
     import Std.Diagnostics.Fact;
     import Std.Math.BitSizeI;
+    import Std.TableLookup.Select;
 
     /// Flip `flag` when the value is above the bound, or below it if `below` is true.
     /// The value is unsigned with its lowest bit first, and is left unchanged.
@@ -35,6 +38,82 @@ namespace RealityChecks.DataWarehouse {
         } apply {
             FlagMatch(bound, below, value, flag);
         }
+    }
+
+    /// The same oracle with the select-swap read, which clears its own workspace.
+    operation MarkMatchingRowsBySwap(
+        table : Int[],
+        swapBits : Int,
+        valueBits : Int,
+        bound : Int,
+        below : Bool,
+        address : Qubit[],
+        flag : Qubit
+    ) : Unit is Adj {
+        WithSwapRead(table, swapBits, valueBits, address, FlagMatch(bound, below, _, flag));
+    }
+
+    /// The oracle for a search over blocks of rows: flip `flag` for every block that holds a match.
+    /// The table is cut into blocks of 2^blockBits rows, and `address` picks a block, not a row. The
+    /// whole block is loaded side by side and the filter runs on every row in it.
+    ///
+    /// With `oneMatch`, each matching row flips the flag directly. That is cheaper, but two matches in
+    /// one block would cancel out, so it is only right if no block holds more than one. Otherwise each
+    /// row gets its own flag, and the block is marked if any of them is set.
+    operation MarkMatchingBlocks(
+        table : Int[],
+        blockBits : Int,
+        valueBits : Int,
+        bound : Int,
+        below : Bool,
+        oneMatch : Bool,
+        address : Qubit[],
+        flag : Qubit
+    ) : Unit is Adj {
+        let blockRows = 1 <<< blockBits;
+        use words = Qubit[valueBits * blockRows];
+        let rows = Chunks(valueBits, words);
+        within {
+            Select(BlockContents(table, blockRows, valueBits), address, words);
+        } apply {
+            if oneMatch {
+                for row in rows {
+                    FlagMatch(bound, below, row, flag);
+                }
+            } else {
+                use matched = Qubit[blockRows];
+                within {
+                    for (row, match) in Zipped(rows, matched) {
+                        FlagMatch(bound, below, row, match);
+                    }
+                    ApplyToEachA(X, matched);
+                } apply {
+                    // Flip the flag unless every row failed the filter.
+                    Controlled X(matched, flag);
+                    X(flag);
+                }
+            }
+        }
+    }
+
+    /// Search once over the blocks and return the block measured. The caller must look through its
+    /// rows in the ordinary way. Every block must be full, so fill the table up first.
+    operation SearchBlocksOnce(
+        table : Int[],
+        blockBits : Int,
+        valueBits : Int,
+        bound : Int,
+        below : Bool,
+        oneMatch : Bool,
+        steps : Int
+    ) : Int {
+        let addressBits = BitSizeI(Length(table) - 1) - blockBits;
+        Fact(Length(table) == 1 <<< (addressBits + blockBits), "Fill the table up to a power of two.");
+        Fact(addressBits >= 1, "A search needs at least two blocks.");
+        use address = Qubit[addressBits];
+        let mark = MarkMatchingBlocks(table, blockBits, valueBits, bound, below, oneMatch, _, _);
+        PrepareAmplified(PrepareUniformSuperposition, mark, steps, address);
+        return MeasureInteger(address);
     }
 
     /// Search once with a chosen number of Grover steps and return the row number measured.
@@ -78,14 +157,10 @@ namespace RealityChecks.DataWarehouse {
 
     /// Resource estimation only: one oracle call, or one whole Grover step around it.
     operation RunFilterOnce(
-        load : (Qubit[], Qubit[]) => Unit is Adj,
+        mark : (Qubit[], Qubit) => Unit is Adj,
         addressBits : Int,
-        valueBits : Int,
-        bound : Int,
-        below : Bool,
         wholeStep : Bool
     ) : Unit {
-        let mark = MarkMatchingRows(load, valueBits, bound, below, _, _);
         use address = Qubit[addressBits];
         if wholeStep {
             GroverStep(PrepareUniformSuperposition, mark, address);
@@ -95,7 +170,7 @@ namespace RealityChecks.DataWarehouse {
         }
     }
 
-    /// Resource estimation only: the filter with real table reads.
+    /// Resource estimation only: the filter with real table reads, one row at a time.
     operation EstimateCostedFilter(
         table : Int[],
         valueBits : Int,
@@ -103,8 +178,34 @@ namespace RealityChecks.DataWarehouse {
         below : Bool,
         wholeStep : Bool
     ) : Unit {
-        let addressBits = BitSizeI(Length(table) - 1);
-        RunFilterOnce(LoadTable(table, _, _), addressBits, valueBits, bound, below, wholeStep);
+        let mark = MarkMatchingRows(LoadTable(table, _, _), valueBits, bound, below, _, _);
+        RunFilterOnce(mark, BitSizeI(Length(table) - 1), wholeStep);
+    }
+
+    /// Resource estimation only: the filter with real select-swap reads.
+    operation EstimateSwapFilter(
+        table : Int[],
+        swapBits : Int,
+        valueBits : Int,
+        bound : Int,
+        below : Bool,
+        wholeStep : Bool
+    ) : Unit {
+        let mark = MarkMatchingRowsBySwap(table, swapBits, valueBits, bound, below, _, _);
+        RunFilterOnce(mark, BitSizeI(Length(table) - 1), wholeStep);
+    }
+
+    /// Resource estimation only: the filter run on every row of a block of 2^blockBits rows.
+    operation EstimateBlockFilter(
+        table : Int[],
+        blockBits : Int,
+        valueBits : Int,
+        bound : Int,
+        below : Bool,
+        oneMatch : Bool
+    ) : Unit {
+        let mark = MarkMatchingBlocks(table, blockBits, valueBits, bound, below, oneMatch, _, _);
+        RunFilterOnce(mark, BitSizeI(Length(table) - 1) - blockBits, true);
     }
 
     /// Resource estimation only: the filter with free reads, for a table of any size.
@@ -115,6 +216,7 @@ namespace RealityChecks.DataWarehouse {
         below : Bool,
         wholeStep : Bool
     ) : Unit {
-        RunFilterOnce(ChargeFreeRead, addressBits, valueBits, bound, below, wholeStep);
+        let mark = MarkMatchingRows(ChargeFreeRead, valueBits, bound, below, _, _);
+        RunFilterOnce(mark, addressBits, wholeStep);
     }
 }
