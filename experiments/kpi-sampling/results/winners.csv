@@ -1,0 +1,721 @@
+target_precision,loading,profile,sampling,usual_sample_rows,wins_from_rows,wins_to_rows,seconds_there,slow_machine_wins_from_rows,slow_machine_wins_to_rows,slow_machine_seconds_there,guaranteed_sample_wins_from_rows,guaranteed_sample_wins_to_rows,guaranteed_sample_seconds_there,quantum_seconds_at_2^40,ordinary_method_at_2^40,ordinary_seconds_at_2^40,times_slower_at_2^40,least_times_slower,least_times_slower_rows,qdk_version,estimator_api
+0.1,row by row,qubit_gate_us_e3/surface_code,cheap,41,,,,,,,,,,2155900000000.0,sample,0.001055,2043500000000000.0,2328400.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.1,row by row,qubit_gate_us_e3/surface_code,as measured,41,,,,,,,,,,2155900000000.0,sample,7.5894,284070000000.0,2389100.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.1,row by row,qubit_gate_us_e3/surface_code,dear,41,,,,,,,,,,2155900000000.0,sample,257.27,8379900000.0,2328400.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.1,row by row,qubit_gate_us_e4/surface_code,cheap,41,,,,,,,,,,1052900000000.0,sample,0.001055,998000000000000.0,1232700.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.1,row by row,qubit_gate_us_e4/surface_code,as measured,41,,,,,,,,,,1052900000000.0,sample,7.5894,138730000000.0,1264800.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.1,row by row,qubit_gate_us_e4/surface_code,dear,41,,,,,,,,,,1052900000000.0,sample,257.27,4092500000.0,1232700.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.1,row by row,qubit_gate_ns_e3/surface_code,cheap,41,,,,,,,,,,1437300000.0,sample,0.001055,1362400000000.0,1552.3,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.1,row by row,qubit_gate_ns_e3/surface_code,as measured,41,,,,,,,,,,1437300000.0,sample,7.5894,189380000.0,1592.8,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.1,row by row,qubit_gate_ns_e3/surface_code,dear,41,,,,,,,,,,1437300000.0,sample,257.27,5586600.0,1552.3,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.1,row by row,qubit_gate_ns_e4/surface_code,cheap,41,,,,,,,,,,701930000.0,sample,0.001055,665340000000.0,821.78,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.1,row by row,qubit_gate_ns_e4/surface_code,as measured,41,,,,,,,,,,701930000.0,sample,7.5894,92488000.0,843.22,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.1,row by row,qubit_gate_ns_e4/surface_code,dear,41,,,,,,,,,,701930000.0,sample,257.27,2728300.0,821.78,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.1,row by row,qubit_maj_ns_e4/surface_code,cheap,41,,,,,,,,,,6183700000.0,sample,0.001055,5861300000000.0,6848.2,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.1,row by row,qubit_maj_ns_e4/surface_code,as measured,41,,,,,,,,,,6183700000.0,sample,7.5894,814770000.0,7026.9,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.1,row by row,qubit_maj_ns_e4/surface_code,dear,41,,,,,,,,,,6183700000.0,sample,257.27,24035000.0,6848.2,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.1,row by row,qubit_maj_ns_e4/floquet_code,cheap,41,,,,,,,,,,526450000.0,sample,0.001055,499000000000.0,616.34,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.1,row by row,qubit_maj_ns_e4/floquet_code,as measured,41,,,,,,,,,,526450000.0,sample,7.5894,69366000.0,632.42,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.1,row by row,qubit_maj_ns_e4/floquet_code,dear,41,,,,,,,,,,526450000.0,sample,257.27,2046200.0,616.34,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.1,row by row,qubit_maj_ns_e6/surface_code,cheap,41,,,,,,,,,,2172600000.0,sample,0.001055,2059400000000.0,2282.7,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.1,row by row,qubit_maj_ns_e6/surface_code,as measured,41,,,,,,,,,,2172600000.0,sample,7.5894,286270000.0,2342.3,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.1,row by row,qubit_maj_ns_e6/surface_code,dear,41,,,,,,,,,,2172600000.0,sample,257.27,8444800.0,2282.7,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.1,row by row,qubit_maj_ns_e6/floquet_code,cheap,41,,,,,,,,,,275760000.0,sample,0.001055,261380000000.0,342.41,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.1,row by row,qubit_maj_ns_e6/floquet_code,as measured,41,,,,,,,,,,275760000.0,sample,7.5894,36334000.0,351.34,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.1,row by row,qubit_maj_ns_e6/floquet_code,dear,41,,,,,,,,,,275760000.0,sample,257.27,1071800.0,342.41,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.1,select-swap,qubit_gate_us_e3/surface_code,cheap,41,,,,,,,,,,22091000.0,sample,0.001055,20939000000.0,937150.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.1,select-swap,qubit_gate_us_e3/surface_code,as measured,41,,,,,,,,,,22091000.0,sample,7.5894,2910700.0,3876.3,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.1,select-swap,qubit_gate_us_e3/surface_code,dear,41,,,,,,,,,,22091000.0,sample,257.27,85864.0,114.35,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.1,select-swap,qubit_gate_us_e4/surface_code,cheap,41,,,,,,,,,,11380000.0,sample,0.001055,10787000000.0,496140.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.1,select-swap,qubit_gate_us_e4/surface_code,as measured,41,,,,,,,,,,11380000.0,sample,7.5894,1499500.0,1981.2,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.1,select-swap,qubit_gate_us_e4/surface_code,dear,41,,,,,,,,,,11380000.0,sample,257.27,44233.0,58.444,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.1,select-swap,qubit_gate_ns_e3/surface_code,cheap,41,,,,,,,,,,14727.0,sample,0.001055,13959000.0,624.77,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.1,select-swap,qubit_gate_ns_e3/surface_code,as measured,41,,,,,,,,,,14727.0,sample,7.5894,1940.5,2.5842,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.1,select-swap,qubit_gate_ns_e3/surface_code,dear,41,5649000000000000.0,,1321800.0,1801400000000000.0,,716520.0,5649000000000000.0,,1321800.0,14727.0,sample,257.27,57.243,0.076231,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.1,select-swap,qubit_gate_ns_e4/surface_code,cheap,41,,,,,,,,,,7586.7,sample,0.001055,7191200.0,330.76,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.1,select-swap,qubit_gate_ns_e4/surface_code,as measured,41,,,,6.9596e+17,,8166200.0,,,,7586.7,sample,7.5894,999.63,1.3208,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.1,select-swap,qubit_gate_ns_e4/surface_code,dear,41,1206400000000000.0,,282270.0,413290000000000.0,,164390.0,1206400000000000.0,,282270.0,7586.7,sample,257.27,29.489,0.038963,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.1,select-swap,qubit_maj_ns_e4/surface_code,cheap,41,,,,,,,,,,64710.0,sample,0.001055,61336000.0,2756.3,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.1,select-swap,qubit_maj_ns_e4/surface_code,as measured,41,,,,,,,,,,64710.0,sample,7.5894,8526.3,11.198,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.1,select-swap,qubit_maj_ns_e4/surface_code,dear,41,1.1752e+17,,27498000.0,3.9182e+16,,15585000.0,1.1752e+17,,27498000.0,64710.0,sample,257.27,251.52,0.33034,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.1,select-swap,qubit_maj_ns_e4/floquet_code,cheap,41,,,,,,,,,,5690.0,sample,0.001055,5393400.0,248.07,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.1,select-swap,qubit_maj_ns_e4/floquet_code,as measured,41,1.1314e+18,,7808900.0,3.9148e+17,,4593500.0,1.1314e+18,,7808900.0,5690.0,sample,7.5894,749.73,0.99061,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.1,select-swap,qubit_maj_ns_e4/floquet_code,dear,41,778100000000000.0,,182060.0,232470000000000.0,,92471.0,778100000000000.0,,182060.0,5690.0,sample,257.27,22.116,0.029222,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.1,select-swap,qubit_maj_ns_e6/surface_code,cheap,41,,,,,,,,,,24545.0,sample,0.001055,23265000.0,918.78,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.1,select-swap,qubit_maj_ns_e6/surface_code,as measured,41,,,,,,,,,,24545.0,sample,7.5894,3234.1,4.307,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.1,select-swap,qubit_maj_ns_e6/surface_code,dear,41,1.3979e+16,,3270800.0,4836900000000000.0,,1924000.0,1.3979e+16,,3270800.0,24545.0,sample,257.27,95.404,0.12705,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.1,select-swap,qubit_maj_ns_e6/floquet_code,cheap,41,,,,,,,,,,3012.4,sample,0.001055,2855300.0,137.82,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.1,select-swap,qubit_maj_ns_e6/floquet_code,as measured,41,2.5878e+17,,1786200.0,8.9544e+16,,1050700.0,2.5878e+17,,1786200.0,3012.4,sample,7.5894,396.91,0.47377,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.1,select-swap,qubit_maj_ns_e6/floquet_code,dear,41,150750000000000.0,,35272.0,52162000000000.0,,20748.0,150750000000000.0,,35272.0,3012.4,sample,257.27,11.709,0.013976,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.1,free,qubit_gate_us_e3/surface_code,cheap,41,,,,,,,,,,60.021,sample,0.001055,56892.0,33282.0,2097200.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.1,free,qubit_gate_us_e3/surface_code,as measured,41,9149000000000.0,,63.149,5313600000000.0,,62.349,9149000000000.0,,63.149,60.021,sample,7.5894,7.9085,1.0121e-05,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.1,free,qubit_gate_us_e3/surface_code,dear,41,247020000000.0,,57.808,143250000000.0,,56.995,247020000000.0,,57.808,60.021,sample,257.27,0.2333,2.9856e-07,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.1,free,qubit_gate_us_e4/surface_code,cheap,41,,,,,,,,,,28.01,sample,0.001055,26550.0,17921.0,2097200.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.1,free,qubit_gate_us_e4/surface_code,as measured,41,4191900000000.0,,28.934,2433500000000.0,,28.555,4191900000000.0,,28.934,28.01,sample,7.5894,3.6906,4.7232e-06,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.1,free,qubit_gate_us_e4/surface_code,dear,41,112930000000.0,,26.434,65477000000.0,,26.061,112930000000.0,,26.434,28.01,sample,257.27,0.10887,1.3933e-07,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.1,free,qubit_gate_ns_e3/surface_code,cheap,41,,,,,,,,,,0.040014,sample,0.001055,37.928,22.188,2097200.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.1,free,qubit_gate_ns_e3/surface_code,as measured,41,4972100000.0,,0.034684,2856000000.0,,0.034134,4972100000.0,,0.034684,0.040014,sample,7.5894,0.0052723,6.7474e-09,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.1,free,qubit_gate_ns_e3/surface_code,dear,41,78475000.0,,0.026942,44092000.0,,0.026015,78475000.0,,0.026942,0.040014,sample,257.27,0.00015553,1.9904e-10,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.1,free,qubit_gate_ns_e4/surface_code,cheap,41,,,,,,,,,,0.018673,sample,0.001055,17.7,11.947,2097200.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.1,free,qubit_gate_ns_e4/surface_code,as measured,41,2238500000.0,,0.015816,1273100000.0,,0.015558,2238500000.0,,0.015816,0.018673,sample,7.5894,0.0024604,3.1488e-09,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.1,free,qubit_gate_ns_e4/surface_code,dear,41,40142000.0,,0.013964,22701000.0,,0.013703,40142000.0,,0.013964,0.018673,sample,257.27,7.2581e-05,9.2886e-11,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.1,free,qubit_maj_ns_e4/surface_code,cheap,41,,,,,,,,,,0.17339,sample,0.001055,164.35,110.94,2097200.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.1,free,qubit_maj_ns_e4/surface_code,as measured,41,22661000000.0,,0.15678,13109000000.0,,0.15444,22661000000.0,,0.15678,0.17339,sample,7.5894,0.022847,2.9239e-08,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.1,free,qubit_maj_ns_e4/surface_code,dear,41,562510000.0,,0.14096,308040000.0,,0.1384,562510000.0,,0.14096,0.17339,sample,257.27,0.00067397,8.6252e-10,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.1,free,qubit_maj_ns_e4/floquet_code,cheap,41,,,,,,,,,,0.014005,sample,0.001055,13.275,8.9604,2097200.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.1,free,qubit_maj_ns_e4/floquet_code,as measured,41,1650400000.0,,0.011757,932330000.0,,0.011561,1650400000.0,,0.011757,0.014005,sample,7.5894,0.0018453,2.3616e-09,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.1,free,qubit_maj_ns_e4/floquet_code,dear,41,29514000.0,,0.010367,16565000.0,,0.01017,29514000.0,,0.010367,0.014005,sample,257.27,5.4436e-05,6.9665e-11,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.1,free,qubit_maj_ns_e6/surface_code,cheap,41,,,,,,,,,,0.06669,sample,0.001055,63.213,42.669,2097200.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.1,free,qubit_maj_ns_e6/surface_code,as measured,41,8447400000.0,,0.058671,4870700000.0,,0.057773,8447400000.0,,0.058671,0.06669,sample,7.5894,0.0087872,1.1246e-08,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.1,free,qubit_maj_ns_e6/surface_code,dear,41,183960000.0,,0.052379,89710000.0,,0.051199,183960000.0,,0.052379,0.06669,sample,257.27,0.00025922,3.3174e-10,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.1,free,qubit_maj_ns_e6/floquet_code,cheap,41,,,,,,,,,,0.0060021,sample,0.001055,5.6892,3.8402,2097200.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.1,free,qubit_maj_ns_e6/floquet_code,as measured,41,657330000.0,,0.0049025,357130000.0,,0.0048125,657330000.0,,0.0049025,0.0060021,sample,7.5894,0.00079085,1.0121e-09,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.1,free,qubit_maj_ns_e6/floquet_code,dear,41,11610000.0,,0.004305,6211800.0,,0.0042124,11610000.0,,0.004305,0.0060021,sample,257.27,2.333e-05,2.9856e-11,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.05,row by row,qubit_gate_us_e3/surface_code,cheap,163,,,,,,,,,,10780000000000.0,sample,0.001055,1.0218e+16,11642000.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.05,row by row,qubit_gate_us_e3/surface_code,as measured,163,,,,,,,,,,10780000000000.0,sample,7.5894,1420300000000.0,11946000.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.05,row by row,qubit_gate_us_e3/surface_code,dear,163,,,,,,,,,,10780000000000.0,sample,257.27,41899000000.0,11642000.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.05,row by row,qubit_gate_us_e4/surface_code,cheap,163,,,,,,,,,,5264500000000.0,sample,0.001055,4990000000000000.0,6163400.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.05,row by row,qubit_gate_us_e4/surface_code,as measured,163,,,,,,,,,,5264500000000.0,sample,7.5894,693660000000.0,6324200.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.05,row by row,qubit_gate_us_e4/surface_code,dear,163,,,,,,,,,,5264500000000.0,sample,257.27,20462000000.0,6163400.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.05,row by row,qubit_gate_ns_e3/surface_code,cheap,163,,,,,,,,,,7186400000.0,sample,0.001055,6811800000000.0,7761.3,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.05,row by row,qubit_gate_ns_e3/surface_code,as measured,163,,,,,,,,,,7186400000.0,sample,7.5894,946900000.0,7963.8,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.05,row by row,qubit_gate_ns_e3/surface_code,dear,163,,,,,,,,,,7186400000.0,sample,257.27,27933000.0,7761.3,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.05,row by row,qubit_gate_ns_e4/surface_code,cheap,163,,,,,,,,,,3509600000.0,sample,0.001055,3326700000000.0,4108.9,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.05,row by row,qubit_gate_ns_e4/surface_code,as measured,163,,,,,,,,,,3509600000.0,sample,7.5894,462440000.0,4216.1,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.05,row by row,qubit_gate_ns_e4/surface_code,dear,163,,,,,,,,,,3509600000.0,sample,257.27,13642000.0,4108.9,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.05,row by row,qubit_maj_ns_e4/surface_code,cheap,163,,,,,,,,,,30918000000.0,sample,0.001055,29306000000000.0,34241.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.05,row by row,qubit_maj_ns_e4/surface_code,as measured,163,,,,,,,,,,30918000000.0,sample,7.5894,4073900000.0,35134.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.05,row by row,qubit_maj_ns_e4/surface_code,dear,163,,,,,,,,,,30918000000.0,sample,257.27,120180000.0,34241.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.05,row by row,qubit_maj_ns_e4/floquet_code,cheap,163,,,,,,,,,,2882900000.0,sample,0.001055,2732600000000.0,3081.7,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.05,row by row,qubit_maj_ns_e4/floquet_code,as measured,163,,,,,,,,,,2882900000.0,sample,7.5894,379860000.0,3162.1,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.05,row by row,qubit_maj_ns_e4/floquet_code,dear,163,,,,,,,,,,2882900000.0,sample,257.27,11206000.0,3081.7,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.05,row by row,qubit_maj_ns_e6/surface_code,cheap,163,,,,,,,,,,12534000000.0,sample,0.001055,11881000000000.0,11414.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.05,row by row,qubit_maj_ns_e6/surface_code,as measured,163,,,,,,,,,,12534000000.0,sample,7.5894,1651600000.0,11711.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.05,row by row,qubit_maj_ns_e6/surface_code,dear,163,,,,,,,,,,12534000000.0,sample,257.27,48720000.0,11414.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.05,row by row,qubit_maj_ns_e6/floquet_code,cheap,163,,,,,,,,,,1378800000.0,sample,0.001055,1306900000000.0,1712.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.05,row by row,qubit_maj_ns_e6/floquet_code,as measured,163,,,,,,,,,,1378800000.0,sample,7.5894,181670000.0,1756.7,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.05,row by row,qubit_maj_ns_e6/floquet_code,dear,163,,,,,,,,,,1378800000.0,sample,257.27,5359200.0,1712.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.05,select-swap,qubit_gate_us_e3/surface_code,cheap,163,,,,,,,,,,117150000.0,sample,0.001055,111040000000.0,4685800.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.05,select-swap,qubit_gate_us_e3/surface_code,as measured,163,,,,,,,,,,117150000.0,sample,7.5894,15436000.0,20243.0,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.05,select-swap,qubit_gate_us_e3/surface_code,dear,163,,,,,,,,,,117150000.0,sample,257.27,455340.0,597.15,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.05,select-swap,qubit_gate_us_e4/surface_code,cheap,163,,,,,,,,,,56900000.0,sample,0.001055,53934000000.0,2480700.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.05,select-swap,qubit_gate_us_e4/surface_code,as measured,163,,,,,,,,,,56900000.0,sample,7.5894,7497300.0,9906.1,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.05,select-swap,qubit_gate_us_e4/surface_code,dear,163,,,,,,,,,,56900000.0,sample,257.27,221160.0,292.22,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.05,select-swap,qubit_gate_ns_e3/surface_code,cheap,163,,,,,,,,,,78098.0,sample,0.001055,74027000.0,3123.8,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.05,select-swap,qubit_gate_ns_e3/surface_code,as measured,163,,,,,,,,,,78098.0,sample,7.5894,10290.0,13.495,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.05,select-swap,qubit_gate_ns_e3/surface_code,dear,163,1.675e+17,,39191000.0,5.7078e+16,,22704000.0,1.675e+17,,39191000.0,78098.0,sample,257.27,303.56,0.3981,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.05,select-swap,qubit_gate_ns_e4/surface_code,cheap,163,,,,,,,,,,37933.0,sample,0.001055,35956000.0,1653.8,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.05,select-swap,qubit_gate_ns_e4/surface_code,as measured,163,,,,,,,,,,37933.0,sample,7.5894,4998.2,6.6041,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.05,select-swap,qubit_gate_ns_e4/surface_code,dear,163,4.058e+16,,9494900.0,1.2622e+16,,5020600.0,4.058e+16,,9494900.0,37933.0,sample,257.27,147.44,0.19481,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.05,select-swap,qubit_maj_ns_e4/surface_code,cheap,163,,,,,,,,,,345860.0,sample,0.001055,327830000.0,13782.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.05,select-swap,qubit_maj_ns_e4/surface_code,as measured,163,,,,,,,,,,345860.0,sample,7.5894,45572.0,58.862,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.05,select-swap,qubit_maj_ns_e4/surface_code,dear,163,,,,,,,,,,345860.0,sample,257.27,1344.3,1.7364,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.05,select-swap,qubit_maj_ns_e4/floquet_code,cheap,163,,,,,,,,,,28450.0,sample,0.001055,26967000.0,1240.3,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.05,select-swap,qubit_maj_ns_e4/floquet_code,as measured,163,,,,,,,,,,28450.0,sample,7.5894,3748.6,4.953,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.05,select-swap,qubit_maj_ns_e4/floquet_code,dear,163,2.0926e+16,,4896200.0,7099800000000000.0,,2824100.0,2.0926e+16,,4896200.0,28450.0,sample,257.27,110.58,0.14611,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.05,select-swap,qubit_maj_ns_e6/surface_code,cheap,163,,,,,,,,,,122730.0,sample,0.001055,116330000.0,4593.9,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.05,select-swap,qubit_maj_ns_e6/surface_code,as measured,163,,,,,,,,,,122730.0,sample,7.5894,16171.0,21.535,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.05,select-swap,qubit_maj_ns_e6/surface_code,dear,163,4.6527e+17,,108860000.0,1.6099e+17,,64038000.0,4.6527e+17,,108860000.0,122730.0,sample,257.27,477.02,0.63526,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.05,select-swap,qubit_maj_ns_e6/floquet_code,cheap,163,,,,,,,,,,15062.0,sample,0.001055,14277000.0,689.08,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.05,select-swap,qubit_maj_ns_e6/floquet_code,as measured,163,,,,,,,,,,15062.0,sample,7.5894,1984.6,2.3688,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.05,select-swap,qubit_maj_ns_e6/floquet_code,dear,163,5629800000000000.0,,1317300.0,1948000000000000.0,,774860.0,5629800000000000.0,,1317300.0,15062.0,sample,257.27,58.544,0.069879,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.05,free,qubit_gate_us_e3/surface_code,cheap,163,,,,,,,,,,300.11,sample,0.001055,284460.0,192010.0,2097200.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.05,free,qubit_gate_us_e3/surface_code,as measured,163,47513000000000.0,,327.95,27606000000000.0,,323.92,47513000000000.0,,327.95,300.11,sample,7.5894,39.542,5.0606e-05,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.05,free,qubit_gate_us_e3/surface_code,dear,163,1287500000000.0,,301.26,747150000000.0,,297.21,1287500000000.0,,301.26,300.11,sample,257.27,1.1665,1.4928e-06,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.05,free,qubit_gate_us_e4/surface_code,cheap,163,,,,,,,,,,140.05,sample,0.001055,132750.0,89604.0,2097200.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.05,free,qubit_gate_us_e4/surface_code,as measured,163,21783000000000.0,,150.35,12653000000000.0,,148.47,21783000000000.0,,150.35,140.05,sample,7.5894,18.453,2.3616e-05,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.05,free,qubit_gate_us_e4/surface_code,dear,163,589210000000.0,,137.87,341880000000.0,,136.0,589210000000.0,,137.87,140.05,sample,257.27,0.54436,6.9665e-07,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.05,free,qubit_gate_ns_e3/surface_code,cheap,163,,,,,,,,,,0.20007,sample,0.001055,189.64,128.01,2097200.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.05,free,qubit_gate_ns_e3/surface_code,as measured,163,26260000000.0,,0.18162,15196000000.0,,0.17893,26260000000.0,,0.18162,0.20007,sample,7.5894,0.026362,3.3737e-08,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.05,free,qubit_gate_ns_e3/surface_code,dear,163,658550000.0,,0.16343,363580000.0,,0.1605,658550000.0,,0.16343,0.20007,sample,257.27,0.00077765,9.9521e-10,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.05,free,qubit_gate_ns_e4/surface_code,cheap,163,,,,,,,,,,0.093366,sample,0.001055,88.499,59.736,2097200.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.05,free,qubit_gate_ns_e4/surface_code,as measured,163,11964000000.0,,0.082945,6908000000.0,,0.081678,11964000000.0,,0.082945,0.093366,sample,7.5894,0.012302,1.5744e-08,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.05,free,qubit_gate_ns_e4/surface_code,dear,163,277600000.0,,0.07429,142960000.0,,0.072746,277600000.0,,0.07429,0.093366,sample,257.27,0.0003629,4.6443e-10,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.05,free,qubit_maj_ns_e4/surface_code,cheap,163,,,,,,,,,,0.86697,sample,0.001055,821.77,554.69,2097200.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.05,free,qubit_maj_ns_e4/surface_code,as measured,163,118640000000.0,,0.81924,68783000000.0,,0.80771,118640000000.0,,0.81924,0.86697,sample,7.5894,0.11423,1.4619e-07,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.05,free,qubit_maj_ns_e4/surface_code,dear,163,3129300000.0,,0.74153,1794400000.0,,0.72961,3129300000.0,,0.74153,0.86697,sample,257.27,0.0033698,4.3126e-09,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.05,free,qubit_maj_ns_e4/floquet_code,cheap,163,,,,,,,,,,0.070025,sample,0.001055,66.374,44.802,2097200.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.05,free,qubit_maj_ns_e4/floquet_code,as measured,163,8885100000.0,,0.061692,5124300000.0,,0.060748,8885100000.0,,0.061692,0.070025,sample,7.5894,0.0092266,1.5182e-08,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.05,free,qubit_maj_ns_e4/floquet_code,dear,163,195620000.0,,0.055105,95588000.0,,0.053867,195620000.0,,0.055105,0.070025,sample,257.27,0.00027218,4.4785e-10,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.05,free,qubit_maj_ns_e6/surface_code,cheap,163,,,,,,,,,,0.33345,sample,0.001055,316.07,213.34,2097200.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.05,free,qubit_maj_ns_e6/surface_code,as measured,163,44428000000.0,,0.30702,25730000000.0,,0.30253,44428000000.0,,0.30702,0.33345,sample,7.5894,0.043936,5.6228e-08,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.05,free,qubit_maj_ns_e6/surface_code,dear,163,1143700000.0,,0.27696,644460000.0,,0.2722,1143700000.0,,0.27696,0.33345,sample,257.27,0.0012961,1.6587e-09,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.05,free,qubit_maj_ns_e6/floquet_code,cheap,163,,,,,,,,,,0.03001,sample,0.001055,28.446,19.201,2097200.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.05,free,qubit_maj_ns_e6/floquet_code,as measured,163,3683700000.0,,0.025791,2109700000.0,,0.025375,3683700000.0,,0.025791,0.03001,sample,7.5894,0.0039542,8.4343e-09,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.05,free,qubit_maj_ns_e6/floquet_code,dear,163,66296000.0,,0.022819,37808000.0,,0.022398,66296000.0,,0.022819,0.03001,sample,257.27,0.00011665,2.488e-10,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.02,row by row,qubit_gate_us_e3/surface_code,cheap,1015,,,,,,,,,,37405000000000.0,sample,0.001055,3.5455e+16,43144000.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.02,row by row,qubit_gate_us_e3/surface_code,as measured,1015,,,,,,,,,,37405000000000.0,sample,7.5894,4928600000000.0,44269000.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.02,row by row,qubit_gate_us_e3/surface_code,dear,1015,,,,,,,,,,37405000000000.0,sample,257.27,145390000000.0,43144000.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.02,row by row,qubit_gate_us_e4/surface_code,cheap,1015,,,,,,,,,,19118000000000.0,sample,0.001055,1.8122e+16,20436000.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.02,row by row,qubit_gate_us_e4/surface_code,as measured,1015,,,,,,,,,,19118000000000.0,sample,7.5894,2519100000000.0,20970000.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.02,row by row,qubit_gate_us_e4/surface_code,dear,1015,,,,,,,,,,19118000000000.0,sample,257.27,74311000000.0,20436000.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.02,row by row,qubit_gate_ns_e3/surface_code,cheap,1015,,,,,,,,,,24937000000.0,sample,0.001055,23637000000000.0,28762.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.02,row by row,qubit_gate_ns_e3/surface_code,as measured,1015,,,,,,,,,,24937000000.0,sample,7.5894,3285700000.0,29513.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.02,row by row,qubit_gate_ns_e3/surface_code,dear,1015,,,,,,,,,,24937000000.0,sample,257.27,96928000.0,28762.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.02,row by row,qubit_gate_ns_e4/surface_code,cheap,1015,,,,,,,,,,12746000000.0,sample,0.001055,12081000000000.0,13624.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.02,row by row,qubit_gate_ns_e4/surface_code,as measured,1015,,,,,,,,,,12746000000.0,sample,7.5894,1679400000.0,13980.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.02,row by row,qubit_gate_ns_e4/surface_code,dear,1015,,,,,,,,,,12746000000.0,sample,257.27,49541000.0,13624.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.02,row by row,qubit_maj_ns_e4/surface_code,cheap,1015,,,,,,,,,,108060000000.0,sample,0.001055,102430000000000.0,128670.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.02,row by row,qubit_maj_ns_e4/surface_code,as measured,1015,,,,,,,,,,108060000000.0,sample,7.5894,14238000000.0,132030.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.02,row by row,qubit_maj_ns_e4/surface_code,dear,1015,,,,,,,,,,108060000000.0,sample,257.27,420020000.0,128670.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.02,row by row,qubit_maj_ns_e4/floquet_code,cheap,1015,,,,,,,,,,9559200000.0,sample,0.001055,9060800000000.0,10218.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.02,row by row,qubit_maj_ns_e4/floquet_code,as measured,1015,,,,,,,,,,9559200000.0,sample,7.5894,1259500000.0,10485.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.02,row by row,qubit_maj_ns_e4/floquet_code,dear,1015,,,,,,,,,,9559200000.0,sample,257.27,37156000.0,10218.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.02,row by row,qubit_maj_ns_e6/surface_code,cheap,1015,,,,,,,,,,41562000000.0,sample,0.001055,39395000000000.0,37845.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.02,row by row,qubit_maj_ns_e6/surface_code,as measured,1015,,,,,,,,,,41562000000.0,sample,7.5894,5476200000.0,38833.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.02,row by row,qubit_maj_ns_e6/surface_code,dear,1015,,,,,,,,,,41562000000.0,sample,257.27,161550000.0,37845.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.02,row by row,qubit_maj_ns_e6/floquet_code,cheap,1015,,,,,,,,,,4571800000.0,sample,0.001055,4333400000000.0,5676.8,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.02,row by row,qubit_maj_ns_e6/floquet_code,as measured,1015,,,,,,,,,,4571800000.0,sample,7.5894,602390000.0,5824.9,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.02,row by row,qubit_maj_ns_e6/floquet_code,dear,1015,,,,,,,,,,4571800000.0,sample,257.27,17770000.0,5676.8,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.02,select-swap,qubit_gate_us_e3/surface_code,cheap,1015,,,,,,,,,,388440000.0,sample,0.001055,368180000000.0,17365000.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.02,select-swap,qubit_gate_us_e3/surface_code,as measured,1015,,,,,,,,,,388440000.0,sample,7.5894,51181000.0,67121.0,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.02,select-swap,qubit_gate_us_e3/surface_code,dear,1015,,,,,,,,,,388440000.0,sample,257.27,1509800.0,1980.0,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.02,select-swap,qubit_gate_us_e4/surface_code,cheap,1015,,,,,,,,,,188670000.0,sample,0.001055,178830000000.0,8225500.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.02,select-swap,qubit_gate_us_e4/surface_code,as measured,1015,,,,,,,,,,188670000.0,sample,7.5894,24859000.0,32846.0,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.02,select-swap,qubit_gate_us_e4/surface_code,dear,1015,,,,,,,,,,188670000.0,sample,257.27,733340.0,968.94,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.02,select-swap,qubit_gate_ns_e3/surface_code,cheap,1015,,,,,,,,,,258960.0,sample,0.001055,245460000.0,11577.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.02,select-swap,qubit_gate_ns_e3/surface_code,as measured,1015,,,,,,,,,,258960.0,sample,7.5894,34121.0,44.747,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.02,select-swap,qubit_gate_ns_e3/surface_code,dear,1015,,,,6.9511e+17,,276490000.0,,,,258960.0,sample,257.27,1006.5,1.32,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.02,select-swap,qubit_gate_ns_e4/surface_code,cheap,1015,,,,,,,,,,125780.0,sample,0.001055,119220000.0,5483.6,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.02,select-swap,qubit_gate_ns_e4/surface_code,as measured,1015,,,,,,,,,,125780.0,sample,7.5894,16573.0,21.898,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.02,select-swap,qubit_gate_ns_e4/surface_code,dear,1015,4.8107e+17,,112560000.0,1.6646e+17,,66213000.0,4.8107e+17,,112560000.0,125780.0,sample,257.27,488.89,0.64596,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.02,select-swap,qubit_maj_ns_e4/surface_code,cheap,1015,,,,,,,,,,1146800.0,sample,0.001055,1087000000.0,51790.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.02,select-swap,qubit_maj_ns_e4/surface_code,as measured,1015,,,,,,,,,,1146800.0,sample,7.5894,151110.0,195.17,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.02,select-swap,qubit_maj_ns_e4/surface_code,dear,1015,,,,,,,,,,1146800.0,sample,257.27,4457.5,5.7575,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.02,select-swap,qubit_maj_ns_e4/floquet_code,cheap,1015,,,,,,,,,,105430.0,sample,0.001055,99936000.0,4112.7,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.02,select-swap,qubit_maj_ns_e4/floquet_code,as measured,1015,,,,,,,,,,105430.0,sample,7.5894,13892.0,17.851,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.02,select-swap,qubit_maj_ns_e4/floquet_code,dear,1015,2.706e+17,,63316000.0,9.3635e+16,,37245000.0,2.706e+17,,63316000.0,105430.0,sample,257.27,409.81,0.5266,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.02,select-swap,qubit_maj_ns_e6/surface_code,cheap,1015,,,,,,,,,,406930.0,sample,0.001055,385720000.0,15232.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.02,select-swap,qubit_maj_ns_e6/surface_code,as measured,1015,,,,,,,,,,406930.0,sample,7.5894,53618.0,71.405,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.02,select-swap,qubit_maj_ns_e6/surface_code,dear,1015,,,,,,,,,,406930.0,sample,257.27,1581.7,2.1064,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.02,select-swap,qubit_maj_ns_e6/floquet_code,cheap,1015,,,,,,,,,,49942.0,sample,0.001055,47338000.0,2284.9,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.02,select-swap,qubit_maj_ns_e6/floquet_code,as measured,1015,,,,,,,,,,49942.0,sample,7.5894,6580.4,9.2827,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.02,select-swap,qubit_maj_ns_e6/floquet_code,dear,1015,6.1896e+16,,14483000.0,2.1417e+16,,8519100.0,6.1896e+16,,14483000.0,49942.0,sample,257.27,194.12,0.27383,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.02,free,qubit_gate_us_e3/surface_code,cheap,1015,,,,,,,,,,995.09,sample,0.001055,943210.0,636660.0,2097200.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.02,free,qubit_gate_us_e3/surface_code,as measured,1015,184000000000000.0,,1270.0,106950000000000.0,,1255.0,184000000000000.0,,1270.0,995.09,sample,7.5894,131.11,0.00019017,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.02,free,qubit_gate_us_e3/surface_code,dear,1015,4398200000000.0,,1029.1,2553300000000.0,,1015.6,4398200000000.0,,1029.1,995.09,sample,257.27,3.8678,5.6098e-06,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.02,free,qubit_gate_us_e4/surface_code,cheap,1015,,,,,,,,,,464.37,sample,0.001055,440160.0,297110.0,2097200.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.02,free,qubit_gate_us_e4/surface_code,as measured,1015,96029000000000.0,,662.81,55807000000000.0,,654.83,96029000000000.0,,662.81,464.37,sample,7.5894,61.187,0.00010068,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.02,free,qubit_gate_us_e4/surface_code,dear,1015,2014000000000.0,,471.24,1169100000000.0,,465.07,2014000000000.0,,471.24,464.37,sample,257.27,1.805,2.9699e-06,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.02,free,qubit_gate_ns_e3/surface_code,cheap,1015,,,,,,,,,,0.66339,sample,0.001055,628.81,424.44,2097200.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.02,free,qubit_gate_ns_e3/surface_code,as measured,1015,90121000000.0,,0.6224,52230000000.0,,0.61347,90121000000.0,,0.6224,0.66339,sample,7.5894,0.08741,1.2678e-07,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.02,free,qubit_gate_ns_e3/surface_code,dear,1015,2365300000.0,,0.5628,1352100000.0,,0.5537,2365300000.0,,0.5628,0.66339,sample,257.27,0.0025785,3.7399e-09,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.02,free,qubit_gate_ns_e4/surface_code,cheap,1015,,,,,,,,,,0.30958,sample,0.001055,293.44,198.07,2097200.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.02,free,qubit_gate_ns_e4/surface_code,as measured,1015,41159000000.0,,0.28445,23835000000.0,,0.28029,41159000000.0,,0.28445,0.30958,sample,7.5894,0.040791,6.7119e-08,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.02,free,qubit_gate_ns_e4/surface_code,dear,1015,1056500000.0,,0.25654,593790000.0,,0.25208,1056500000.0,,0.25654,0.30958,sample,257.27,0.0012033,1.9799e-09,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.02,free,qubit_maj_ns_e4/surface_code,cheap,1015,,,,,,,,,,3.3169,sample,0.001055,3144.0,1839.2,2097200.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.02,free,qubit_maj_ns_e4/surface_code,as measured,1015,470380000000.0,,3.247,272920000000.0,,3.203,470380000000.0,,3.247,3.3169,sample,7.5894,0.43705,5.5932e-07,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.02,free,qubit_maj_ns_e4/surface_code,dear,1015,12571000000.0,,2.9508,7265500000.0,,2.9058,12571000000.0,,2.9508,3.3169,sample,257.27,0.012893,1.65e-08,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.02,free,qubit_maj_ns_e4/floquet_code,cheap,1015,,,,,,,,,,0.29853,sample,0.001055,282.96,191.0,2097200.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.02,free,qubit_maj_ns_e4/floquet_code,as measured,1015,39647000000.0,,0.27402,22958000000.0,,0.27001,39647000000.0,,0.27402,0.29853,sample,7.5894,0.039334,5.0339e-08,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.02,free,qubit_maj_ns_e4/floquet_code,dear,1015,1016000000.0,,0.24708,570420000.0,,0.24279,1016000000.0,,0.24708,0.29853,sample,257.27,0.0011603,1.485e-09,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.02,free,qubit_maj_ns_e6/surface_code,cheap,1015,,,,,,,,,,1.1057,sample,0.001055,1048.0,707.4,2097200.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.02,free,qubit_maj_ns_e6/surface_code,as measured,1015,152300000000.0,,1.0516,88306000000.0,,1.0368,152300000000.0,,1.0516,1.1057,sample,7.5894,0.14568,1.8644e-07,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.02,free,qubit_maj_ns_e6/surface_code,dear,1015,4031700000.0,,0.95269,2316800000.0,,0.93743,4031700000.0,,0.95269,1.1057,sample,257.27,0.0042976,5.4999e-09,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.02,free,qubit_maj_ns_e6/floquet_code,cheap,1015,,,,,,,,,,0.16585,sample,0.001055,157.2,106.11,2097200.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.02,free,qubit_maj_ns_e6/floquet_code,as measured,1015,21645000000.0,,0.14977,12520000000.0,,0.14752,21645000000.0,,0.14977,0.16585,sample,7.5894,0.021852,2.7966e-08,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.02,free,qubit_maj_ns_e6/floquet_code,dear,1015,535530000.0,,0.13462,292330000.0,,0.13217,535530000.0,,0.13462,0.16585,sample,257.27,0.00064463,8.2498e-10,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.01,row by row,qubit_gate_us_e3/surface_code,cheap,4057,,,,,,,,,,86329000000000.0,sample,0.001055,8.1829e+16,99573000.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.01,row by row,qubit_gate_us_e3/surface_code,as measured,4057,,,,,,,,,,86329000000000.0,sample,7.5894,11375000000000.0,99573000.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.01,row by row,qubit_gate_us_e3/surface_code,dear,4057,,,,,,,,,,86329000000000.0,sample,257.27,335550000000.0,99573000.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.01,row by row,qubit_gate_us_e4/surface_code,cheap,4057,,,,,,,,,,44124000000000.0,sample,0.001055,4.1824e+16,47166000.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.01,row by row,qubit_gate_us_e4/surface_code,as measured,4057,,,,,,,,,,44124000000000.0,sample,7.5894,5813900000000.0,47166000.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.01,row by row,qubit_gate_us_e4/surface_code,dear,4057,,,,,,,,,,44124000000000.0,sample,257.27,171510000000.0,47166000.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.01,row by row,qubit_gate_ns_e3/surface_code,cheap,4057,,,,,,,,,,57553000000.0,sample,0.001055,54553000000000.0,66382.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.01,row by row,qubit_gate_ns_e3/surface_code,as measured,4057,,,,,,,,,,57553000000.0,sample,7.5894,7583300000.0,66382.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.01,row by row,qubit_gate_ns_e3/surface_code,dear,4057,,,,,,,,,,57553000000.0,sample,257.27,223700000.0,66382.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.01,row by row,qubit_gate_ns_e4/surface_code,cheap,4057,,,,,,,,,,29416000000.0,sample,0.001055,27882000000000.0,31444.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.01,row by row,qubit_gate_ns_e4/surface_code,as measured,4057,,,,,,,,,,29416000000.0,sample,7.5894,3875900000.0,31444.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.01,row by row,qubit_gate_ns_e4/surface_code,dear,4057,,,,,,,,,,29416000000.0,sample,257.27,114340000.0,31444.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.01,row by row,qubit_maj_ns_e4/surface_code,cheap,4057,,,,,,,,,,249400000000.0,sample,0.001055,236390000000000.0,296970.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.01,row by row,qubit_maj_ns_e4/surface_code,as measured,4057,,,,,,,,,,249400000000.0,sample,7.5894,32861000000.0,296970.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.01,row by row,qubit_maj_ns_e4/surface_code,dear,4057,,,,,,,,,,249400000000.0,sample,257.27,969380000.0,296970.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.01,row by row,qubit_maj_ns_e4/floquet_code,cheap,4057,,,,,,,,,,22062000000.0,sample,0.001055,20912000000000.0,23583.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.01,row by row,qubit_maj_ns_e4/floquet_code,as measured,4057,,,,,,,,,,22062000000.0,sample,7.5894,2906900000.0,23583.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.01,row by row,qubit_maj_ns_e4/floquet_code,dear,4057,,,,,,,,,,22062000000.0,sample,257.27,85753000.0,23583.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.01,row by row,qubit_maj_ns_e6/surface_code,cheap,4057,,,,,,,,,,95922000000.0,sample,0.001055,90921000000000.0,122280.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.01,row by row,qubit_maj_ns_e6/surface_code,as measured,4057,,,,,,,,,,95922000000.0,sample,7.5894,12639000000.0,122280.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.01,row by row,qubit_maj_ns_e6/surface_code,dear,4057,,,,,,,,,,95922000000.0,sample,257.27,372840000.0,122280.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.01,row by row,qubit_maj_ns_e6/floquet_code,cheap,4057,,,,,,,,,,10551000000.0,sample,0.001055,10001000000000.0,13102.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.01,row by row,qubit_maj_ns_e6/floquet_code,as measured,4057,,,,,,,,,,10551000000.0,sample,7.5894,1390300000.0,13102.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.01,row by row,qubit_maj_ns_e6/floquet_code,dear,4057,,,,,,,,,,10551000000.0,sample,257.27,41012000.0,13102.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.01,select-swap,qubit_gate_us_e3/surface_code,cheap,4057,,,,,,,,,,947710000.0,sample,0.001055,898300000000.0,40077000.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.01,select-swap,qubit_gate_us_e3/surface_code,as measured,4057,,,,,,,,,,947710000.0,sample,7.5894,124870000.0,161500.0,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.01,select-swap,qubit_gate_us_e3/surface_code,dear,4057,,,,,,,,,,947710000.0,sample,257.27,3683700.0,4764.2,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.01,select-swap,qubit_gate_us_e4/surface_code,cheap,4057,,,,,,,,,,486660000.0,sample,0.001055,461290000000.0,18984000.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.01,select-swap,qubit_gate_us_e4/surface_code,as measured,4057,,,,,,,,,,486660000.0,sample,7.5894,64124000.0,82400.0,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.01,select-swap,qubit_gate_us_e4/surface_code,dear,4057,,,,,,,,,,486660000.0,sample,257.27,1891600.0,2430.7,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.01,select-swap,qubit_gate_ns_e3/surface_code,cheap,4057,,,,,,,,,,631810.0,sample,0.001055,598870000.0,26718.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.01,select-swap,qubit_gate_ns_e3/surface_code,as measured,4057,,,,,,,,,,631810.0,sample,7.5894,83248.0,107.67,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.01,select-swap,qubit_gate_ns_e3/surface_code,dear,4057,,,,,,,,,,631810.0,sample,257.27,2455.8,3.1761,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.01,select-swap,qubit_gate_ns_e4/surface_code,cheap,4057,,,,,,,,,,324440.0,sample,0.001055,307530000.0,12656.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.01,select-swap,qubit_gate_ns_e4/surface_code,as measured,4057,,,,,,,,,,324440.0,sample,7.5894,42749.0,54.933,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.01,select-swap,qubit_gate_ns_e4/surface_code,dear,4057,,,,1.0339e+18,,411270000.0,,,,324440.0,sample,257.27,1261.1,1.6205,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.01,select-swap,qubit_maj_ns_e4/surface_code,cheap,4057,,,,,,,,,,2646800.0,sample,0.001055,2508800000.0,119530.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.01,select-swap,qubit_maj_ns_e4/surface_code,as measured,4057,,,,,,,,,,2646800.0,sample,7.5894,348740.0,450.45,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.01,select-swap,qubit_maj_ns_e4/surface_code,dear,4057,,,,,,,,,,2646800.0,sample,257.27,10288.0,13.288,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.01,select-swap,qubit_maj_ns_e4/floquet_code,cheap,4057,,,,,,,,,,243330.0,sample,0.001055,230650000.0,9491.9,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.01,select-swap,qubit_maj_ns_e4/floquet_code,as measured,4057,,,,,,,,,,243330.0,sample,7.5894,32062.0,41.2,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.01,select-swap,qubit_maj_ns_e4/floquet_code,dear,4057,,,,5.3759e+17,,213830000.0,,,,243330.0,sample,257.27,945.8,1.2154,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.01,select-swap,qubit_maj_ns_e6/surface_code,cheap,4057,,,,,,,,,,939170.0,sample,0.001055,890210000.0,49217.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.01,select-swap,qubit_maj_ns_e6/surface_code,as measured,4057,,,,,,,,,,939170.0,sample,7.5894,123750.0,164.8,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.01,select-swap,qubit_maj_ns_e6/surface_code,dear,4057,,,,,,,,,,939170.0,sample,257.27,3650.5,4.8614,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.01,select-swap,qubit_maj_ns_e6/floquet_code,cheap,4057,,,,,,,,,,115260.0,sample,0.001055,109250000.0,5273.3,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.01,select-swap,qubit_maj_ns_e6/floquet_code,as measured,4057,,,,,,,,,,115260.0,sample,7.5894,15187.0,21.424,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.01,select-swap,qubit_maj_ns_e6/floquet_code,dear,4057,3.4407e+17,,80506000.0,1.1408e+17,,45378000.0,3.4407e+17,,80506000.0,115260.0,sample,257.27,448.01,0.63198,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.01,free,qubit_gate_us_e3/surface_code,cheap,4057,,,,,,,,,,2602.8,sample,0.001055,2467100.0,1469400.0,2097200.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.01,free,qubit_gate_us_e3/surface_code,as measured,4057,432620000000000.0,,2986.1,251530000000000.0,,2951.4,432620000000000.0,,2986.1,2602.8,sample,7.5894,342.95,0.0004389,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.01,free,qubit_gate_us_e3/surface_code,dear,4057,11773000000000.0,,2754.7,6837600000000.0,,2719.8,11773000000000.0,,2754.7,2602.8,sample,257.27,10.117,1.2947e-05,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.01,free,qubit_gate_us_e4/surface_code,cheap,4057,,,,,,,,,,1378.0,sample,0.001055,1306100.0,685710.0,2097200.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.01,free,qubit_gate_us_e4/surface_code,as measured,4057,225840000000000.0,,1558.8,131270000000000.0,,1540.3,225840000000000.0,,1558.8,1378.0,sample,7.5894,181.56,0.00023236,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.01,free,qubit_gate_us_e4/surface_code,dear,4057,6138300000000.0,,1436.3,3564400000000.0,,1417.8,6138300000000.0,,1436.3,1378.0,sample,257.27,5.356,6.8544e-06,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.01,free,qubit_gate_ns_e3/surface_code,cheap,4057,,,,,,,,,,1.7352,sample,0.001055,1644.7,979.59,2097200.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.01,free,qubit_gate_ns_e3/surface_code,as measured,4057,241950000000.0,,1.6703,140300000000.0,,1.6468,241950000000.0,,1.6703,1.7352,sample,7.5894,0.22863,2.926e-07,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.01,free,qubit_gate_ns_e3/surface_code,dear,4057,6434800000.0,,1.515,3709900000.0,,1.4915,6434800000.0,,1.515,1.7352,sample,257.27,0.0067446,8.6314e-09,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.01,free,qubit_gate_ns_e4/surface_code,cheap,4057,,,,,,,,,,0.91864,sample,0.001055,870.75,457.14,2097200.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.01,free,qubit_gate_ns_e4/surface_code,as measured,4057,125910000000.0,,0.8694,72998000000.0,,0.85717,125910000000.0,,0.8694,0.91864,sample,7.5894,0.12104,1.5491e-07,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.01,free,qubit_gate_ns_e4/surface_code,dear,4057,3324000000.0,,0.78711,1907100000.0,,0.77446,3324000000.0,,0.78711,0.91864,sample,257.27,0.0035707,4.5696e-09,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.01,free,qubit_maj_ns_e4/surface_code,cheap,4057,,,,,,,,,,7.6553,sample,0.001055,7256.2,4897.9,2097200.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.01,free,qubit_maj_ns_e4/surface_code,as measured,4057,1109300000000.0,,7.657,643660000000.0,,7.5531,1109300000000.0,,7.657,7.6553,sample,7.5894,1.0087,1.2909e-06,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.01,free,qubit_maj_ns_e4/surface_code,dear,4057,29760000000.0,,6.9727,17233000000.0,,6.8707,29760000000.0,,6.9727,7.6553,sample,257.27,0.029755,3.808e-08,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.01,free,qubit_maj_ns_e4/floquet_code,cheap,4057,,,,,,,,,,0.68898,sample,0.001055,653.06,440.81,2097200.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.01,free,qubit_maj_ns_e4/floquet_code,as measured,4057,93694000000.0,,0.64706,54303000000.0,,0.63781,93694000000.0,,0.64706,0.68898,sample,7.5894,0.090781,1.1618e-07,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.01,free,qubit_maj_ns_e4/floquet_code,dear,4057,2461100000.0,,0.58518,1407400000.0,,0.57573,2461100000.0,,0.58518,0.68898,sample,257.27,0.002678,3.4272e-09,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.01,free,qubit_maj_ns_e6/surface_code,cheap,4057,,,,,,,,,,2.5518,sample,0.001055,2418.7,1632.6,2097200.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.01,free,qubit_maj_ns_e6/surface_code,as measured,4057,359420000000.0,,2.4812,208480000000.0,,2.4469,359420000000.0,,2.4812,2.5518,sample,7.5894,0.33623,4.303e-07,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.01,free,qubit_maj_ns_e6/surface_code,dear,4057,9588800000.0,,2.2529,5537500000.0,,2.2185,9588800000.0,,2.2529,2.5518,sample,257.27,0.0099185,1.2693e-08,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.01,free,qubit_maj_ns_e6/floquet_code,cheap,4057,,,,,,,,,,0.38277,sample,0.001055,362.81,244.9,2097200.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.01,free,qubit_maj_ns_e6/floquet_code,as measured,4057,51202000000.0,,0.35377,29656000000.0,,0.3486,51202000000.0,,0.35377,0.38277,sample,7.5894,0.050434,6.4544e-08,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.01,free,qubit_maj_ns_e6/floquet_code,dear,4057,1324700000.0,,0.31928,749260000.0,,0.31389,1324700000.0,,0.31928,0.38277,sample,257.27,0.0014878,1.904e-09,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.005,row by row,qubit_gate_us_e3/surface_code,cheap,16227,,,,,,,,,,169570000000000.0,sample,0.001055,1.6073e+17,195580000.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.005,row by row,qubit_gate_us_e3/surface_code,as measured,16227,,,,,,,,,,169570000000000.0,sample,7.5894,22343000000000.0,195580000.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.005,row by row,qubit_gate_us_e3/surface_code,dear,16227,,,,,,,,,,169570000000000.0,sample,257.28,659080000000.0,195580000.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.005,row by row,qubit_gate_us_e4/surface_code,cheap,16227,,,,,,,,,,86670000000000.0,sample,0.001055,8.2151e+16,92645000.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.005,row by row,qubit_gate_us_e4/surface_code,as measured,16227,,,,,,,,,,86670000000000.0,sample,7.5894,11420000000000.0,92645000.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.005,row by row,qubit_gate_us_e4/surface_code,dear,16227,,,,,,,,,,86670000000000.0,sample,257.28,336860000000.0,92645000.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.005,row by row,qubit_gate_ns_e3/surface_code,cheap,16227,,,,,,,,,,113050000000.0,sample,0.001055,107150000000000.0,130390.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.005,row by row,qubit_gate_ns_e3/surface_code,as measured,16227,,,,,,,,,,113050000000.0,sample,7.5894,14895000000.0,130390.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.005,row by row,qubit_gate_ns_e3/surface_code,dear,16227,,,,,,,,,,113050000000.0,sample,257.28,439390000.0,130390.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.005,row by row,qubit_gate_ns_e4/surface_code,cheap,16227,,,,,,,,,,57780000000.0,sample,0.001055,54768000000000.0,61763.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.005,row by row,qubit_gate_ns_e4/surface_code,as measured,16227,,,,,,,,,,57780000000.0,sample,7.5894,7613200000.0,61763.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.005,row by row,qubit_gate_ns_e4/surface_code,dear,16227,,,,,,,,,,57780000000.0,sample,257.28,224580000.0,61763.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.005,row by row,qubit_maj_ns_e4/surface_code,cheap,16227,,,,,,,,,,489870000000.0,sample,0.001055,464330000000000.0,583320.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.005,row by row,qubit_maj_ns_e4/surface_code,as measured,16227,,,,,,,,,,489870000000.0,sample,7.5894,64547000000.0,583320.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.005,row by row,qubit_maj_ns_e4/surface_code,dear,16227,,,,,,,,,,489870000000.0,sample,257.28,1904000000.0,583320.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.005,row by row,qubit_maj_ns_e4/floquet_code,cheap,16227,,,,,,,,,,43335000000.0,sample,0.001055,41076000000000.0,56616.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.005,row by row,qubit_maj_ns_e4/floquet_code,as measured,16227,,,,,,,,,,43335000000.0,sample,7.5894,5709900000.0,56616.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.005,row by row,qubit_maj_ns_e4/floquet_code,dear,16227,,,,,,,,,,43335000000.0,sample,257.28,168430000.0,56616.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.005,row by row,qubit_maj_ns_e6/surface_code,cheap,16227,,,,,,,,,,188410000000.0,sample,0.001055,178590000000000.0,240190.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.005,row by row,qubit_maj_ns_e6/surface_code,as measured,16227,,,,,,,,,,188410000000.0,sample,7.5894,24826000000.0,240190.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.005,row by row,qubit_maj_ns_e6/surface_code,dear,16227,,,,,,,,,,188410000000.0,sample,257.28,732310000.0,240190.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.005,row by row,qubit_maj_ns_e6/floquet_code,cheap,16227,,,,,,,,,,20725000000.0,sample,0.001055,19645000000000.0,25735.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.005,row by row,qubit_maj_ns_e6/floquet_code,as measured,16227,,,,,,,,,,20725000000.0,sample,7.5894,2730800000.0,25735.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.005,row by row,qubit_maj_ns_e6/floquet_code,dear,16227,,,,,,,,,,20725000000.0,sample,257.28,80554000.0,25735.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.005,select-swap,qubit_gate_us_e3/surface_code,cheap,16227,,,,,,,,,,1861500000.0,sample,0.001055,1764500000000.0,78721000.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.005,select-swap,qubit_gate_us_e3/surface_code,as measured,16227,,,,,,,,,,1861500000.0,sample,7.5894,245280000.0,317230.0,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.005,select-swap,qubit_gate_us_e3/surface_code,dear,16227,,,,,,,,,,1861500000.0,sample,257.28,7235300.0,9358.0,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.005,select-swap,qubit_gate_us_e4/surface_code,cheap,16227,,,,,,,,,,955920000.0,sample,0.001055,906090000000.0,37289000.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.005,select-swap,qubit_gate_us_e4/surface_code,as measured,16227,,,,,,,,,,955920000.0,sample,7.5894,125950000.0,161850.0,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.005,select-swap,qubit_gate_us_e4/surface_code,dear,16227,,,,,,,,,,955920000.0,sample,257.28,3715400.0,4774.5,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.005,select-swap,qubit_gate_ns_e3/surface_code,cheap,16227,,,,,,,,,,1241000.0,sample,0.001055,1176300000.0,52480.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.005,select-swap,qubit_gate_ns_e3/surface_code,as measured,16227,,,,,,,,,,1241000.0,sample,7.5894,163520.0,211.49,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.005,select-swap,qubit_gate_ns_e3/surface_code,dear,16227,,,,,,,,,,1241000.0,sample,257.28,4823.5,6.2387,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.005,select-swap,qubit_gate_ns_e4/surface_code,cheap,16227,,,,,,,,,,637280.0,sample,0.001055,604060000.0,24859.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.005,select-swap,qubit_gate_ns_e4/surface_code,as measured,16227,,,,,,,,,,637280.0,sample,7.5894,83969.0,107.9,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.005,select-swap,qubit_gate_ns_e4/surface_code,dear,16227,,,,,,,,,,637280.0,sample,257.28,2477.0,3.183,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.005,select-swap,qubit_maj_ns_e4/surface_code,cheap,16227,,,,,,,,,,5198900.0,sample,0.001055,4927800000.0,234780.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.005,select-swap,qubit_maj_ns_e4/surface_code,as measured,16227,,,,,,,,,,5198900.0,sample,7.5894,685010.0,927.95,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.005,select-swap,qubit_maj_ns_e4/surface_code,dear,16227,,,,,,,,,,5198900.0,sample,257.28,20207.0,27.374,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.005,select-swap,qubit_maj_ns_e4/floquet_code,cheap,16227,,,,,,,,,,477960.0,sample,0.001055,453040000.0,22788.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.005,select-swap,qubit_maj_ns_e4/floquet_code,as measured,16227,,,,,,,,,,477960.0,sample,7.5894,62977.0,80.926,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.005,select-swap,qubit_maj_ns_e4/floquet_code,dear,16227,,,,,,,,,,477960.0,sample,257.28,1857.7,2.3872,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.005,select-swap,qubit_maj_ns_e6/surface_code,cheap,16227,,,,,,,,,,1844800.0,sample,0.001055,1748600000.0,96675.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.005,select-swap,qubit_maj_ns_e6/surface_code,as measured,16227,,,,,,,,,,1844800.0,sample,7.5894,243070.0,323.7,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.005,select-swap,qubit_maj_ns_e6/surface_code,dear,16227,,,,,,,,,,1844800.0,sample,257.28,7170.1,9.549,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.005,select-swap,qubit_maj_ns_e6/floquet_code,cheap,16227,,,,,,,,,,226400.0,sample,0.001055,214600000.0,10358.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.005,select-swap,qubit_maj_ns_e6/floquet_code,as measured,16227,,,,,,,,,,226400.0,sample,7.5894,29831.0,42.082,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.005,select-swap,qubit_maj_ns_e6/floquet_code,dear,16227,,,,6.1476e+17,,244530000.0,,,,226400.0,sample,257.28,879.97,1.2414,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.005,free,qubit_gate_us_e3/surface_code,cheap,16227,,,,,,,,,,5112.5,sample,0.001055,4846000.0,3271000.0,2097200.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.005,free,qubit_gate_us_e3/surface_code,as measured,16227,862390000000000.0,,5952.4,501450000000000.0,,5883.9,862390000000000.0,,5952.4,5112.5,sample,7.5894,673.64,0.00086211,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.005,free,qubit_gate_us_e3/surface_code,dear,16227,23498000000000.0,,5498.1,13650000000000.0,,5429.7,23498000000000.0,,5498.1,5112.5,sample,257.28,19.871,2.5431e-05,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.005,free,qubit_gate_us_e4/surface_code,cheap,16227,,,,,,,,,,2706.6,sample,0.001055,2565500.0,1731700.0,2097200.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.005,free,qubit_gate_us_e4/surface_code,as measured,16227,450260000000000.0,,3107.8,261800000000000.0,,3071.9,450260000000000.0,,3107.8,2706.6,sample,7.5894,356.63,0.00045641,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.005,free,qubit_gate_us_e4/surface_code,dear,16227,12254000000000.0,,2867.3,7117000000000.0,,2831.0,12254000000000.0,,2867.3,2706.6,sample,257.28,10.52,1.3464e-05,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.005,free,qubit_gate_ns_e3/surface_code,cheap,16227,,,,,,,,,,3.4084,sample,0.001055,3230.7,2180.7,2097200.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.005,free,qubit_gate_ns_e3/surface_code,as measured,16227,483680000000.0,,3.3388,280640000000.0,,3.2935,483680000000.0,,3.3388,3.4084,sample,7.5894,0.44909,5.7474e-07,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.005,free,qubit_gate_ns_e3/surface_code,dear,16227,12885000000.0,,3.0342,7429100000.0,,2.9878,12729000000.0,,3.0332,3.4084,sample,257.28,0.013247,1.6954e-08,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.005,free,qubit_gate_ns_e4/surface_code,cheap,16227,,,,,,,,,,1.8044,sample,0.001055,1710.4,1154.5,2097200.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.005,free,qubit_gate_ns_e4/surface_code,as measured,16227,251860000000.0,,1.7388,146050000000.0,,1.7143,251860000000.0,,1.7388,1.8044,sample,7.5894,0.23775,3.0427e-07,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.005,free,qubit_gate_ns_e4/surface_code,dear,16227,6657000000.0,,1.5769,3820300000.0,,1.5524,6500000000.0,,1.5759,1.8044,sample,257.28,0.0070133,8.9758e-09,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.005,free,qubit_maj_ns_e4/surface_code,cheap,16227,,,,,,,,,,15.037,sample,0.001055,14253.0,9620.7,2097200.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.005,free,qubit_maj_ns_e4/surface_code,as measured,16227,2215800000000.0,,15.295,1286300000000.0,,15.094,2215800000000.0,,15.295,15.037,sample,7.5894,1.9813,2.5356e-06,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.005,free,qubit_maj_ns_e4/surface_code,dear,16227,59558000000.0,,13.955,34487000000.0,,13.751,59402000000.0,,13.954,15.037,sample,257.28,0.058444,7.4798e-08,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.005,free,qubit_maj_ns_e4/floquet_code,cheap,16227,,,,,,,,,,1.3533,sample,0.001055,1282.8,865.86,2097200.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.005,free,qubit_maj_ns_e4/floquet_code,as measured,16227,187440000000.0,,1.2941,108680000000.0,,1.2759,187440000000.0,,1.2941,1.3533,sample,7.5894,0.17832,2.282e-07,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.005,free,qubit_maj_ns_e4/floquet_code,dear,16227,4929900000.0,,1.1728,2818800000.0,,1.154,4772800000.0,,1.1717,1.3533,sample,257.28,0.00526,6.7318e-09,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.005,free,qubit_maj_ns_e6/surface_code,cheap,16227,,,,,,,,,,5.0123,sample,0.001055,4751.0,3206.9,2097200.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.005,free,qubit_maj_ns_e6/surface_code,as measured,16227,718420000000.0,,4.959,416840000000.0,,4.8918,718420000000.0,,4.959,5.0123,sample,7.5894,0.66043,8.452e-07,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.005,free,qubit_maj_ns_e6/surface_code,dear,16227,19200000000.0,,4.5117,11088000000.0,,4.4434,19043000000.0,,4.5107,5.0123,sample,257.28,0.019481,2.4933e-08,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.005,free,qubit_maj_ns_e6/floquet_code,cheap,16227,,,,,,,,,,0.75184,sample,0.001055,712.65,481.03,2097200.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.005,free,qubit_maj_ns_e6/floquet_code,as measured,16227,102490000000.0,,0.70775,59407000000.0,,0.69769,102490000000.0,,0.70775,0.75184,sample,7.5894,0.099064,1.2678e-07,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.005,free,qubit_maj_ns_e6/floquet_code,dear,16227,2652900000.0,,0.63997,1500200000.0,,0.62943,2495800000.0,,0.63884,0.75184,sample,257.28,0.0029222,3.7399e-09,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.002,row by row,qubit_gate_us_e3/surface_code,cheap,101415,,,,,,,,,,494120000000000.0,sample,0.0010571,4.6741e+17,603100000.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.002,row by row,qubit_gate_us_e3/surface_code,as measured,101415,,,,,,,,,,494120000000000.0,sample,7.5894,65106000000000.0,603100000.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.002,row by row,qubit_gate_us_e3/surface_code,dear,101415,,,,,,,,,,494120000000000.0,sample,257.42,1919500000000.0,603100000.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.002,row by row,qubit_gate_us_e4/surface_code,cheap,101415,,,,,,,,,,241800000000000.0,sample,0.0010571,2.2873e+17,315910000.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.002,row by row,qubit_gate_us_e4/surface_code,as measured,101415,,,,,,,,,,241800000000000.0,sample,7.5894,31860000000000.0,315910000.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.002,row by row,qubit_gate_us_e4/surface_code,dear,101415,,,,,,,,,,241800000000000.0,sample,257.42,939330000000.0,315910000.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.002,row by row,qubit_gate_ns_e3/surface_code,cheap,101415,,,,,,,,,,329410000000.0,sample,0.0010571,311610000000000.0,402070.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.002,row by row,qubit_gate_ns_e3/surface_code,as measured,101415,,,,,,,,,,329410000000.0,sample,7.5894,43404000000.0,402070.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.002,row by row,qubit_gate_ns_e3/surface_code,dear,101415,,,,,,,,,,329410000000.0,sample,257.42,1279700000.0,402070.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.002,row by row,qubit_gate_ns_e4/surface_code,cheap,101415,,,,,,,,,,161200000000.0,sample,0.0010571,152490000000000.0,210610.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.002,row by row,qubit_gate_ns_e4/surface_code,as measured,101415,,,,,,,,,,161200000000.0,sample,7.5894,21240000000.0,210610.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.002,row by row,qubit_gate_ns_e4/surface_code,dear,101415,,,,,,,,,,161200000000.0,sample,257.42,626220000.0,210610.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.002,row by row,qubit_maj_ns_e4/surface_code,cheap,101415,,,,,,,,,,1436800000000.0,sample,0.0010571,1359100000000000.0,1627400.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.002,row by row,qubit_maj_ns_e4/surface_code,as measured,101415,,,,,,,,,,1436800000000.0,sample,7.5894,189310000000.0,1627400.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.002,row by row,qubit_maj_ns_e4/surface_code,dear,101415,,,,,,,,,,1436800000000.0,sample,257.42,5581500000.0,1627400.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.002,row by row,qubit_maj_ns_e4/floquet_code,cheap,101415,,,,,,,,,,120900000000.0,sample,0.0010571,114370000000000.0,157960.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.002,row by row,qubit_maj_ns_e4/floquet_code,as measured,101415,,,,,,,,,,120900000000.0,sample,7.5894,15930000000.0,157960.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.002,row by row,qubit_maj_ns_e4/floquet_code,dear,101415,,,,,,,,,,120900000000.0,sample,257.42,469660000.0,157960.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.002,row by row,qubit_maj_ns_e6/surface_code,cheap,101415,,,,,,,,,,525660000000.0,sample,0.0010571,497240000000000.0,670110.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.002,row by row,qubit_maj_ns_e6/surface_code,as measured,101415,,,,,,,,,,525660000000.0,sample,7.5894,69261000000.0,670110.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.002,row by row,qubit_maj_ns_e6/surface_code,dear,101415,,,,,,,,,,525660000000.0,sample,257.42,2042000000.0,670110.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.002,row by row,qubit_maj_ns_e6/floquet_code,cheap,101415,,,,,,,,,,57822000000.0,sample,0.0010571,54697000000000.0,71798.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.002,row by row,qubit_maj_ns_e6/floquet_code,as measured,101415,,,,,,,,,,57822000000.0,sample,7.5894,7618800000.0,71798.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.002,row by row,qubit_maj_ns_e6/floquet_code,dear,101415,,,,,,,,,,57822000000.0,sample,257.42,224620000.0,71798.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.002,select-swap,qubit_gate_us_e3/surface_code,cheap,101415,,,,,,,,,,5193500000.0,sample,0.0010571,4912800000000.0,242740000.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.002,select-swap,qubit_gate_us_e3/surface_code,as measured,101415,,,,,,,,,,5193500000.0,sample,7.5894,684310000.0,885050.0,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.002,select-swap,qubit_gate_us_e3/surface_code,dear,101415,,,,,,,,,,5193500000.0,sample,257.42,20175000.0,26108.0,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.002,select-swap,qubit_gate_us_e4/surface_code,cheap,101415,,,,,,,,,,2666900000.0,sample,0.0010571,2522800000000.0,127150000.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.002,select-swap,qubit_gate_us_e4/surface_code,as measured,101415,,,,,,,,,,2666900000.0,sample,7.5894,351400000.0,451550.0,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.002,select-swap,qubit_gate_us_e4/surface_code,dear,101415,,,,,,,,,,2666900000.0,sample,257.42,10360000.0,13320.0,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.002,select-swap,qubit_gate_ns_e3/surface_code,cheap,101415,,,,,,,,,,3462300.0,sample,0.0010571,3275200000.0,161830.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.002,select-swap,qubit_gate_ns_e3/surface_code,as measured,101415,,,,,,,,,,3462300.0,sample,7.5894,456200.0,590.03,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.002,select-swap,qubit_gate_ns_e3/surface_code,dear,101415,,,,,,,,,,3462300.0,sample,257.42,13450.0,17.405,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.002,select-swap,qubit_gate_ns_e4/surface_code,cheap,101415,,,,,,,,,,1778000.0,sample,0.0010571,1681900000.0,84767.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.002,select-swap,qubit_gate_ns_e4/surface_code,as measured,101415,,,,,,,,,,1778000.0,sample,7.5894,234270.0,301.04,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.002,select-swap,qubit_gate_ns_e4/surface_code,dear,101415,,,,,,,,,,1778000.0,sample,257.42,6906.8,8.8803,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.002,select-swap,qubit_maj_ns_e4/surface_code,cheap,101415,,,,,,,,,,15440000.0,sample,0.0010571,14606000000.0,655020.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.002,select-swap,qubit_maj_ns_e4/surface_code,as measured,101415,,,,,,,,,,15440000.0,sample,7.5894,2034400.0,2588.9,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.002,select-swap,qubit_maj_ns_e4/surface_code,dear,101415,,,,,,,,,,15440000.0,sample,257.42,59981.0,76.37,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.002,select-swap,qubit_maj_ns_e4/floquet_code,cheap,101415,,,,,,,,,,1333500.0,sample,0.0010571,1261400000.0,63575.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.002,select-swap,qubit_maj_ns_e4/floquet_code,as measured,101415,,,,,,,,,,1333500.0,sample,7.5894,175700.0,225.78,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.002,select-swap,qubit_maj_ns_e4/floquet_code,dear,101415,,,,,,,,,,1333500.0,sample,257.42,5180.1,6.6602,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.002,select-swap,qubit_maj_ns_e6/surface_code,cheap,101415,,,,,,,,,,6082500.0,sample,0.0010571,5753700000.0,269710.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.002,select-swap,qubit_maj_ns_e6/surface_code,as measured,101415,,,,,,,,,,6082500.0,sample,7.5894,801440.0,903.11,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.002,select-swap,qubit_maj_ns_e6/surface_code,dear,101415,,,,,,,,,,6082500.0,sample,257.42,23629.0,26.641,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.002,select-swap,qubit_maj_ns_e6/floquet_code,cheap,101415,,,,,,,,,,631640.0,sample,0.0010571,597500000.0,28898.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.002,select-swap,qubit_maj_ns_e6/floquet_code,as measured,101415,,,,,,,,,,631640.0,sample,7.5894,83227.0,117.4,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.002,select-swap,qubit_maj_ns_e6/floquet_code,dear,101415,,,,,,,,,,631640.0,sample,257.42,2453.7,3.4633,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.002,free,qubit_gate_us_e3/surface_code,cheap,101415,,,,,,,,,,14264.0,sample,0.0010571,13493000.0,9107500.0,2097200.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.002,free,qubit_gate_us_e3/surface_code,as measured,101415,2755100000000000.0,,19017.0,1602500000000000.0,,18804.0,2755100000000000.0,,19017.0,14264.0,sample,7.5894,1879.4,0.0026882,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.002,free,qubit_gate_us_e3/surface_code,dear,101415,75230000000000.0,,17602.0,43712000000000.0,,17387.0,75229000000000.0,,17602.0,14264.0,sample,257.42,55.41,7.9298e-05,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.002,free,qubit_gate_us_e4/surface_code,cheap,101415,,,,,,,,,,7551.3,sample,0.0010571,7143100.0,4821600.0,2097200.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.002,free,qubit_gate_us_e4/surface_code,as measured,101415,1284600000000000.0,,8866.3,746980000000000.0,,8764.9,1284600000000000.0,,8866.3,7551.3,sample,7.5894,994.97,0.0012733,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.002,free,qubit_gate_us_e4/surface_code,dear,101415,35023000000000.0,,8194.8,20349000000000.0,,8094.3,35022000000000.0,,8194.8,7551.3,sample,257.42,29.335,3.7562e-05,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.002,free,qubit_gate_ns_e3/surface_code,cheap,101415,,,,,,,,,,9.509,sample,0.0010571,8995.1,6071.6,2097200.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.002,free,qubit_gate_ns_e3/surface_code,as measured,101415,1414300000000.0,,9.7625,804000000000.0,,9.4346,1414300000000.0,,9.7625,9.509,sample,7.5894,1.2529,1.7921e-06,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.002,free,qubit_gate_ns_e3/surface_code,dear,101415,36560000000.0,,8.7093,20906000000.0,,8.579,35586000000.0,,8.703,9.509,sample,257.42,0.03694,5.2866e-08,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.002,free,qubit_gate_ns_e4/surface_code,cheap,101415,,,,,,,,,,5.0342,sample,0.0010571,4762.1,3214.4,2097200.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.002,free,qubit_gate_ns_e4/surface_code,as measured,101415,721640000000.0,,4.9813,418710000000.0,,4.9137,721620000000.0,,4.9813,5.0342,sample,7.5894,0.66331,8.489e-07,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.002,free,qubit_gate_ns_e4/surface_code,dear,101415,18690000000.0,,4.5281,10542000000.0,,4.4565,17716000000.0,,4.5216,5.0342,sample,257.42,0.019556,2.5042e-08,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.002,free,qubit_maj_ns_e4/surface_code,cheap,101415,,,,,,,,,,47.545,sample,0.0010571,44975.0,26787.0,2097200.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.002,free,qubit_maj_ns_e4/surface_code,as measured,101415,7206800000000.0,,49.744,4185400000000.0,,49.111,7206800000000.0,,49.744,47.545,sample,7.5894,6.2646,8.0173e-06,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.002,free,qubit_maj_ns_e4/surface_code,dear,101415,170360000000.0,,40.016,98519000000.0,,39.451,169390000000.0,,40.011,47.545,sample,257.42,0.1847,2.365e-07,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.002,free,qubit_maj_ns_e4/floquet_code,cheap,101415,,,,,,,,,,3.7756,sample,0.0010571,3571.6,2410.8,2097200.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.002,free,qubit_maj_ns_e4/floquet_code,as measured,101415,537220000000.0,,3.7084,311700000000.0,,3.6581,537210000000.0,,3.7084,3.7756,sample,7.5894,0.49749,6.3667e-07,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.002,free,qubit_maj_ns_e4/floquet_code,dear,101415,13728000000.0,,3.3672,7665500000.0,,3.3126,12751000000.0,,3.3602,3.7756,sample,257.42,0.014667,1.8781e-08,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.002,free,qubit_maj_ns_e6/surface_code,cheap,101415,,,,,,,,,,13.984,sample,0.0010571,13228.0,8928.9,2097200.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.002,free,qubit_maj_ns_e6/surface_code,as measured,101415,2056900000000.0,,14.198,1194100000000.0,,14.012,2056900000000.0,,14.198,13.984,sample,7.5894,1.8425,3.3013e-06,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.002,free,qubit_maj_ns_e6/surface_code,dear,101415,54673000000.0,,12.948,31405000000.0,,12.755,53698000000.0,,12.941,13.984,sample,257.42,0.054323,9.7384e-08,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.002,free,qubit_maj_ns_e6/floquet_code,cheap,101415,,,,,,,,,,2.0976,sample,0.0010571,1984.2,1339.3,2097200.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.002,free,qubit_maj_ns_e6/floquet_code,as measured,101415,293950000000.0,,2.0293,170470000000.0,,2.0009,293940000000.0,,2.0293,2.0976,sample,7.5894,0.27638,3.5371e-07,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.002,free,qubit_maj_ns_e6/floquet_code,dear,101415,7190500000.0,,1.8371,3876000000.0,,1.8053,6211400000.0,,1.8295,2.0976,sample,257.42,0.0081485,1.0434e-08,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.001,row by row,qubit_gate_us_e3/surface_code,cheap,405659,,,,,,,,,,910470000000000.0,sample,0.0012718,7.1589e+17,1111300000.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.001,row by row,qubit_gate_us_e3/surface_code,as measured,405659,,,,,,,,,,910470000000000.0,sample,7.5897,119960000000000.0,1111300000.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.001,row by row,qubit_gate_us_e3/surface_code,dear,405659,,,,,,,,,,910470000000000.0,sample,257.9,3530300000000.0,1111300000.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.001,row by row,qubit_gate_us_e4/surface_code,cheap,405659,,,,,,,,,,445550000000000.0,sample,0.0012718,3.5033e+17,582100000.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.001,row by row,qubit_gate_us_e4/surface_code,as measured,405659,,,,,,,,,,445550000000000.0,sample,7.5897,58705000000000.0,582100000.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.001,row by row,qubit_gate_us_e4/surface_code,dear,405659,,,,,,,,,,445550000000000.0,sample,257.9,1727600000000.0,582100000.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.001,row by row,qubit_gate_ns_e3/surface_code,cheap,405659,,,,,,,,,,606980000000.0,sample,0.0012718,477260000000000.0,740860.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.001,row by row,qubit_gate_ns_e3/surface_code,as measured,405659,,,,,,,,,,606980000000.0,sample,7.5897,79975000000.0,740860.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.001,row by row,qubit_gate_ns_e3/surface_code,dear,405659,,,,,,,,,,606980000000.0,sample,257.9,2353500000.0,740860.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.001,row by row,qubit_gate_ns_e4/surface_code,cheap,405659,,,,,,,,,,297030000000.0,sample,0.0012718,233550000000000.0,388070.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.001,row by row,qubit_gate_ns_e4/surface_code,as measured,405659,,,,,,,,,,297030000000.0,sample,7.5897,39136000000.0,388070.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.001,row by row,qubit_gate_ns_e4/surface_code,dear,405659,,,,,,,,,,297030000000.0,sample,257.9,1151700000.0,388070.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.001,row by row,qubit_maj_ns_e4/surface_code,cheap,405659,,,,,,,,,,2647500000000.0,sample,0.0012718,2081700000000000.0,3351500.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.001,row by row,qubit_maj_ns_e4/surface_code,as measured,405659,,,,,,,,,,2647500000000.0,sample,7.5897,348830000000.0,3351500.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.001,row by row,qubit_maj_ns_e4/surface_code,dear,405659,,,,,,,,,,2647500000000.0,sample,257.9,10265000000.0,3351500.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.001,row by row,qubit_maj_ns_e4/floquet_code,cheap,405659,,,,,,,,,,222770000000.0,sample,0.0012718,175170000000000.0,291050.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.001,row by row,qubit_maj_ns_e4/floquet_code,as measured,405659,,,,,,,,,,222770000000.0,sample,7.5897,29352000000.0,291050.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.001,row by row,qubit_maj_ns_e4/floquet_code,dear,405659,,,,,,,,,,222770000000.0,sample,257.9,863790000.0,291050.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.001,row by row,qubit_maj_ns_e6/surface_code,cheap,405659,,,,,,,,,,968580000000.0,sample,0.0012718,761590000000000.0,1234800.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.001,row by row,qubit_maj_ns_e6/surface_code,as measured,405659,,,,,,,,,,968580000000.0,sample,7.5897,127620000000.0,1234800.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.001,row by row,qubit_maj_ns_e6/surface_code,dear,405659,,,,,,,,,,968580000000.0,sample,257.9,3755600000.0,1234800.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.001,row by row,qubit_maj_ns_e6/floquet_code,cheap,405659,,,,,,,,,,106540000000.0,sample,0.0012718,83775000000000.0,132300.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.001,row by row,qubit_maj_ns_e6/floquet_code,as measured,405659,,,,,,,,,,106540000000.0,sample,7.5897,14038000000.0,132300.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.001,row by row,qubit_maj_ns_e6/floquet_code,dear,405659,,,,,,,,,,106540000000.0,sample,257.9,413120000.0,132300.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.001,select-swap,qubit_gate_us_e3/surface_code,cheap,405659,,,,,,,,,,10087000000.0,sample,0.0012718,7931300000000.0,447280000.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.001,select-swap,qubit_gate_us_e3/surface_code,as measured,405659,,,,,,,,,,10087000000.0,sample,7.5897,1329000000.0,1697400.0,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.001,select-swap,qubit_gate_us_e3/surface_code,dear,405659,,,,,,,,,,10087000000.0,sample,257.9,39111000.0,50071.0,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.001,select-swap,qubit_gate_us_e4/surface_code,cheap,405659,,,,,,,,,,4914200000.0,sample,0.0012718,3863900000000.0,234290000.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.001,select-swap,qubit_gate_us_e4/surface_code,as measured,405659,,,,,,,,,,4914200000.0,sample,7.5897,647480000.0,832040.0,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.001,select-swap,qubit_gate_us_e4/surface_code,dear,405659,,,,,,,,,,4914200000.0,sample,257.9,19054000.0,24544.0,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.001,select-swap,qubit_gate_ns_e3/surface_code,cheap,405659,,,,,,,,,,6724600.0,sample,0.0012718,5287500000.0,298190.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.001,select-swap,qubit_gate_ns_e3/surface_code,as measured,405659,,,,,,,,,,6724600.0,sample,7.5897,886030.0,1131.6,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.001,select-swap,qubit_gate_ns_e3/surface_code,dear,405659,,,,,,,,,,6724600.0,sample,257.9,26074.0,33.38,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.001,select-swap,qubit_gate_ns_e4/surface_code,cheap,405659,,,,,,,,,,3276100.0,sample,0.0012718,2576000000.0,156190.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.001,select-swap,qubit_gate_ns_e4/surface_code,as measured,405659,,,,,,,,,,3276100.0,sample,7.5897,431650.0,554.7,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.001,select-swap,qubit_gate_ns_e4/surface_code,dear,405659,,,,,,,,,,3276100.0,sample,257.9,12703.0,16.363,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.001,select-swap,qubit_maj_ns_e4/surface_code,cheap,405659,,,,,,,,,,28450000.0,sample,0.0012718,22370000000.0,1348900.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.001,select-swap,qubit_maj_ns_e4/surface_code,as measured,405659,,,,,,,,,,28450000.0,sample,7.5897,3748600.0,4770.4,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.001,select-swap,qubit_maj_ns_e4/surface_code,dear,405659,,,,,,,,,,28450000.0,sample,257.9,110310.0,140.72,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.001,select-swap,qubit_maj_ns_e4/floquet_code,cheap,405659,,,,,,,,,,2457100.0,sample,0.0012718,1932000000.0,117150.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.001,select-swap,qubit_maj_ns_e4/floquet_code,as measured,405659,,,,,,,,,,2457100.0,sample,7.5897,323740.0,416.02,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.001,select-swap,qubit_maj_ns_e4/floquet_code,dear,405659,,,,,,,,,,2457100.0,sample,257.9,9527.1,12.272,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.001,select-swap,qubit_maj_ns_e6/surface_code,cheap,405659,,,,,,,,,,11208000.0,sample,0.0012718,8812500000.0,496980.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.001,select-swap,qubit_maj_ns_e6/surface_code,as measured,405659,,,,,,,,,,11208000.0,sample,7.5897,1476700.0,1886.0,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.001,select-swap,qubit_maj_ns_e6/surface_code,dear,405659,,,,,,,,,,11208000.0,sample,257.9,43457.0,55.634,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.001,select-swap,qubit_maj_ns_e6/floquet_code,cheap,405659,,,,,,,,,,1163900.0,sample,0.0012718,915150000.0,53248.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.001,select-swap,qubit_maj_ns_e6/floquet_code,as measured,405659,,,,,,,,,,1163900.0,sample,7.5897,153350.0,216.33,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.001,select-swap,qubit_maj_ns_e6/floquet_code,dear,405659,,,,,,,,,,1163900.0,sample,257.9,4512.9,6.3816,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.001,free,qubit_gate_us_e3/surface_code,cheap,405659,,,,,,,,,,29374.0,sample,0.0012718,23097000.0,15789000.0,2965800.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.001,free,qubit_gate_us_e3/surface_code,as measured,405659,5142500000000000.0,,35495.0,2991400000000000.0,,35100.0,5142500000000000.0,,35495.0,29374.0,sample,7.5897,3870.3,0.0049533,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.001,free,qubit_gate_us_e3/surface_code,dear,405659,140540000000000.0,,32884.0,81687000000000.0,,32494.0,140540000000000.0,,32884.0,29374.0,sample,257.9,113.9,0.00014612,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.001,free,qubit_gate_us_e4/surface_code,cheap,405659,,,,,,,,,,13914.0,sample,0.0012718,10941000.0,7478900.0,2965800.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.001,free,qubit_gate_us_e4/surface_code,as measured,405659,2397800000000000.0,,16550.0,1394700000000000.0,,16365.0,2397800000000000.0,,16550.0,13914.0,sample,7.5897,1833.3,0.0023463,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.001,free,qubit_gate_us_e4/surface_code,dear,405659,65456000000000.0,,15316.0,38030000000000.0,,15128.0,65452000000000.0,,15316.0,13914.0,sample,257.9,53.951,6.9213e-05,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.001,free,qubit_gate_ns_e3/surface_code,cheap,405659,,,,,,,,,,19.583,sample,0.0012718,15398.0,10526.0,2965800.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.001,free,qubit_gate_ns_e3/surface_code,as measured,405659,2904700000000.0,,20.05,1686200000000.0,,19.787,2904700000000.0,,20.05,19.583,sample,7.5897,2.5802,3.3022e-06,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.001,free,qubit_gate_ns_e3/surface_code,dear,405659,75424000000.0,,18.288,42543000000.0,,18.009,71537000000.0,,18.263,19.583,sample,257.9,0.075931,9.7411e-08,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.001,free,qubit_gate_ns_e4/surface_code,cheap,405659,,,,,,,,,,9.2761,sample,0.0012718,7293.7,4985.9,2965800.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.001,free,qubit_gate_ns_e4/surface_code,as measured,405659,1350600000000.0,,9.3225,783770000000.0,,9.1976,1350500000000.0,,9.3225,9.2761,sample,7.5897,1.2222,1.5642e-06,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.001,free,qubit_gate_ns_e4/surface_code,dear,405659,33493000000.0,,8.4759,18227000000.0,,8.338,29595000000.0,,8.4477,9.2761,sample,257.9,0.035967,4.6142e-08,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.001,free,qubit_maj_ns_e4/surface_code,cheap,405659,,,,,,,,,,87.607,sample,0.0012718,68885.0,47090.0,2965800.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.001,free,qubit_maj_ns_e4/surface_code,as measured,405659,13476000000000.0,,93.014,7826600000000.0,,91.836,13476000000000.0,,93.014,87.607,sample,7.5897,11.543,1.4773e-05,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.001,free,qubit_maj_ns_e4/surface_code,dear,405659,361370000000.0,,85.195,208460000000.0,,84.006,357490000000.0,,85.172,87.607,sample,257.9,0.33969,4.3579e-07,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.001,free,qubit_maj_ns_e4/floquet_code,cheap,405659,,,,,,,,,,6.9571,sample,0.0012718,5470.3,3739.5,2965800.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.001,free,qubit_maj_ns_e4/floquet_code,as measured,405659,1005600000000.0,,6.9415,583470000000.0,,6.8473,1005500000000.0,,6.9415,6.9571,sample,7.5897,0.91665,1.1731e-06,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.001,free,qubit_maj_ns_e4/floquet_code,dear,405659,24204000000.0,,6.3015,12835000000.0,,6.1927,20301000000.0,,6.2717,6.9571,sample,257.9,0.026976,3.4607e-08,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.001,free,qubit_maj_ns_e6/surface_code,cheap,405659,,,,,,,,,,36.074,sample,0.0012718,28364.0,13850.0,2965800.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.001,free,qubit_maj_ns_e6/surface_code,as measured,405659,5431800000000.0,,37.492,3153800000000.0,,37.007,5431800000000.0,,37.492,36.074,sample,7.5897,4.753,6.083e-06,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.001,free,qubit_maj_ns_e6/surface_code,dear,405659,143680000000.0,,34.258,82155000000.0,,33.763,139800000000.0,,34.233,36.074,sample,257.9,0.13987,1.7944e-07,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.001,free,qubit_maj_ns_e6/floquet_code,cheap,405659,,,,,,,,,,3.865,sample,0.0012718,3039.0,2077.5,2965800.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.001,free,qubit_maj_ns_e6/floquet_code,as measured,405659,550240000000.0,,3.7985,319250000000.0,,3.7469,550180000000.0,,3.7985,3.865,sample,7.5897,0.50925,6.5175e-07,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.001,free,qubit_maj_ns_e6/floquet_code,dear,405659,11945000000.0,,3.4335,5846300000.0,,3.3654,10093000000.0,,3.4173,3.865,sample,257.9,0.014986,1.9226e-08,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0005,row by row,qubit_gate_us_e3/surface_code,cheap,1622633,,,,,,,,,,2088700000000000.0,sample,0.0021304,9.8042e+17,2549400000.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0005,row by row,qubit_gate_us_e3/surface_code,as measured,1622633,,,,,,,,,,2088700000000000.0,sample,7.5905,275170000000000.0,2549400000.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0005,row by row,qubit_gate_us_e3/surface_code,dear,1622633,,,,,,,,,,2088700000000000.0,sample,259.84,8038500000000.0,2549400000.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0005,row by row,qubit_gate_us_e4/surface_code,cheap,1622633,,,,,,,,,,1022100000000000.0,sample,0.0021304,4.7978e+17,1335400000.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0005,row by row,qubit_gate_us_e4/surface_code,as measured,1622633,,,,,,,,,,1022100000000000.0,sample,7.5905,134660000000000.0,1335400000.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0005,row by row,qubit_gate_us_e4/surface_code,dear,1622633,,,,,,,,,,1022100000000000.0,sample,259.84,3933800000000.0,1335400000.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0005,row by row,qubit_gate_ns_e3/surface_code,cheap,1622633,,,,,,,,,,1392500000000.0,sample,0.0021304,653610000000000.0,1699600.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0005,row by row,qubit_gate_ns_e3/surface_code,as measured,1622633,,,,,,,,,,1392500000000.0,sample,7.5905,183450000000.0,1699600.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0005,row by row,qubit_gate_ns_e3/surface_code,dear,1622633,,,,,,,,,,1392500000000.0,sample,259.84,5359000000.0,1699600.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0005,row by row,qubit_gate_ns_e4/surface_code,cheap,1622633,,,,,,,,,,681420000000.0,sample,0.0021304,319850000000000.0,890270.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0005,row by row,qubit_gate_ns_e4/surface_code,as measured,1622633,,,,,,,,,,681420000000.0,sample,7.5905,89773000000.0,890270.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0005,row by row,qubit_gate_ns_e4/surface_code,dear,1622633,,,,,,,,,,681420000000.0,sample,259.84,2622500000.0,890270.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0005,row by row,qubit_maj_ns_e4/surface_code,cheap,1622633,,,,,,,,,,6073500000000.0,sample,0.0021304,2850900000000000.0,7688700.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0005,row by row,qubit_maj_ns_e4/surface_code,as measured,1622633,,,,,,,,,,6073500000000.0,sample,7.5905,800150000000.0,7688700.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0005,row by row,qubit_maj_ns_e4/surface_code,dear,1622633,,,,,,,,,,6073500000000.0,sample,259.84,23374000000.0,7688700.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0005,row by row,qubit_maj_ns_e4/floquet_code,cheap,1622633,,,,,,,,,,555510000000.0,sample,0.0021304,260750000000000.0,667700.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0005,row by row,qubit_maj_ns_e4/floquet_code,as measured,1622633,,,,,,,,,,555510000000.0,sample,7.5905,73184000000.0,667700.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0005,row by row,qubit_maj_ns_e4/floquet_code,dear,1622633,,,,,,,,,,555510000000.0,sample,259.84,2137900000.0,667700.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0005,row by row,qubit_maj_ns_e6/surface_code,cheap,1622633,,,,,,,,,,2222000000000.0,sample,0.0021304,1043000000000000.0,2832700.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0005,row by row,qubit_maj_ns_e6/surface_code,as measured,1622633,,,,,,,,,,2222000000000.0,sample,7.5905,292740000000.0,2832700.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0005,row by row,qubit_maj_ns_e6/surface_code,dear,1622633,,,,,,,,,,2222000000000.0,sample,259.84,8551600000.0,2832700.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0005,row by row,qubit_maj_ns_e6/floquet_code,cheap,1622633,,,,,,,,,,288860000000.0,sample,0.0021304,135590000000000.0,303500.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0005,row by row,qubit_maj_ns_e6/floquet_code,as measured,1622633,,,,,,,,,,288860000000.0,sample,7.5905,38056000000.0,303500.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0005,row by row,qubit_maj_ns_e6/floquet_code,dear,1622633,,,,,,,,,,288860000000.0,sample,259.84,1111700000.0,303500.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0005,select-swap,qubit_gate_us_e3/surface_code,cheap,1622633,,,,,,,,,,23140000000.0,sample,0.0021304,10862000000000.0,1026100000.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0005,select-swap,qubit_gate_us_e3/surface_code,as measured,1622633,,,,,,,,,,23140000000.0,sample,7.5905,3048600000.0,3893900.0,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0005,select-swap,qubit_gate_us_e3/surface_code,dear,1622633,,,,,,,,,,23140000000.0,sample,259.84,89058000.0,114870.0,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0005,select-swap,qubit_gate_us_e4/surface_code,cheap,1622633,,,,,,,,,,11274000000.0,sample,0.0021304,5291700000000.0,537490000.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0005,select-swap,qubit_gate_us_e4/surface_code,as measured,1622633,,,,,,,,,,11274000000.0,sample,7.5905,1485200000.0,1908800.0,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0005,select-swap,qubit_gate_us_e4/surface_code,dear,1622633,,,,,,,,,,11274000000.0,sample,259.84,43387000.0,56308.0,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0005,select-swap,qubit_gate_ns_e3/surface_code,cheap,1622633,,,,,,,,,,15427000.0,sample,0.0021304,7241200000.0,684070.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0005,select-swap,qubit_gate_ns_e3/surface_code,as measured,1622633,,,,,,,,,,15427000.0,sample,7.5905,2032400.0,2596.0,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0005,select-swap,qubit_gate_ns_e3/surface_code,dear,1622633,,,,,,,,,,15427000.0,sample,259.84,59372.0,76.578,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0005,select-swap,qubit_gate_ns_e4/surface_code,cheap,1622633,,,,,,,,,,7515700.0,sample,0.0021304,3527800000.0,358320.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0005,select-swap,qubit_gate_ns_e4/surface_code,as measured,1622633,,,,,,,,,,7515700.0,sample,7.5905,990150.0,1272.5,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0005,select-swap,qubit_gate_ns_e4/surface_code,dear,1622633,,,,,,,,,,7515700.0,sample,259.84,28925.0,37.538,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0005,select-swap,qubit_maj_ns_e4/surface_code,cheap,1622633,,,,,,,,,,65268000.0,sample,0.0021304,30636000000.0,3094600.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0005,select-swap,qubit_maj_ns_e4/surface_code,as measured,1622633,,,,,,,,,,65268000.0,sample,7.5905,8598600.0,10944.0,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0005,select-swap,qubit_maj_ns_e4/surface_code,dear,1622633,,,,,,,,,,65268000.0,sample,259.84,251190.0,322.83,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0005,select-swap,qubit_maj_ns_e4/floquet_code,cheap,1622633,,,,,,,,,,5636800.0,sample,0.0021304,2645800000.0,268740.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0005,select-swap,qubit_maj_ns_e4/floquet_code,as measured,1622633,,,,,,,,,,5636800.0,sample,7.5905,742610.0,954.4,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0005,select-swap,qubit_maj_ns_e4/floquet_code,dear,1622633,,,,,,,,,,5636800.0,sample,259.84,21694.0,28.154,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0005,select-swap,qubit_maj_ns_e6/surface_code,cheap,1622633,,,,,,,,,,25712000.0,sample,0.0021304,12069000000.0,1140100.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0005,select-swap,qubit_maj_ns_e6/surface_code,as measured,1622633,,,,,,,,,,25712000.0,sample,7.5905,3387300.0,4326.6,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0005,select-swap,qubit_maj_ns_e6/surface_code,dear,1622633,,,,,,,,,,25712000.0,sample,259.84,98953.0,127.63,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0005,select-swap,qubit_maj_ns_e6/floquet_code,cheap,1622633,,,,,,,,,,2670100.0,sample,0.0021304,1253300000.0,122160.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0005,select-swap,qubit_maj_ns_e6/floquet_code,as measured,1622633,,,,,,,,,,2670100.0,sample,7.5905,351760.0,496.29,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0005,select-swap,qubit_maj_ns_e6/floquet_code,dear,1622633,,,,,,,,,,2670100.0,sample,259.84,10276.0,14.64,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0005,free,qubit_gate_us_e3/surface_code,cheap,1622633,,,,,,,,,,67388.0,sample,0.0021304,31631000.0,22164000.0,5931600.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0005,free,qubit_gate_us_e3/surface_code,as measured,1622633,1.2001e+16,,82833.0,6982600000000000.0,,81933.0,1.2001e+16,,82833.0,67388.0,sample,7.5905,8877.9,0.011363,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0005,free,qubit_gate_us_e3/surface_code,dear,1622633,328460000000000.0,,76856.0,190930000000000.0,,75951.0,328450000000000.0,,76856.0,67388.0,sample,259.84,259.35,0.00033521,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0005,free,qubit_gate_us_e4/surface_code,cheap,1622633,,,,,,,,,,31920.0,sample,0.0021304,14983000.0,10499000.0,5931600.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0005,free,qubit_gate_us_e4/surface_code,as measured,1622633,5597800000000000.0,,38637.0,3256400000000000.0,,38210.0,5597800000000000.0,,38637.0,31920.0,sample,7.5905,4205.3,0.0053826,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0005,free,qubit_gate_us_e4/surface_code,dear,1622633,153000000000000.0,,35802.0,88926000000000.0,,35376.0,152980000000000.0,,35802.0,31920.0,sample,259.84,122.85,0.00015878,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0005,free,qubit_gate_ns_e3/surface_code,cheap,1622633,,,,,,,,,,44.925,sample,0.0021304,21087.0,14776.0,5931600.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0005,free,qubit_gate_ns_e3/surface_code,as measured,1622633,6800300000000.0,,46.938,3949100000000.0,,46.34,6800000000000.0,,46.938,44.925,sample,7.5905,5.9186,7.5755e-06,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0005,free,qubit_gate_ns_e3/surface_code,dear,1622633,172170000000.0,,42.865,95105000000.0,,42.208,156610000000.0,,42.759,44.925,sample,259.84,0.1729,2.2347e-07,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0005,free,qubit_gate_ns_e4/surface_code,cheap,1622633,,,,,,,,,,21.28,sample,0.0021304,9988.7,6999.1,5931600.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0005,free,qubit_gate_ns_e4/surface_code,as measured,1622633,3162900000000.0,,21.833,1836100000000.0,,21.547,3162700000000.0,,21.833,21.28,sample,7.5905,2.8035,3.5884e-06,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0005,free,qubit_gate_ns_e4/surface_code,dear,1622633,73864000000.0,,19.862,38030000000.0,,19.511,58502000000.0,,19.739,21.28,sample,259.84,0.081899,1.0585e-07,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0005,free,qubit_maj_ns_e4/surface_code,cheap,1622633,,,,,,,,,,200.98,sample,0.0021304,94338.0,66103.0,5931600.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0005,free,qubit_maj_ns_e4/surface_code,as measured,1622633,31524000000000.0,,217.59,18316000000000.0,,214.92,31524000000000.0,,217.59,200.98,sample,7.5905,26.478,3.3891e-05,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0005,free,qubit_maj_ns_e4/surface_code,dear,1622633,842200000000.0,,199.64,483950000000.0,,196.88,826680000000.0,,199.55,200.98,sample,259.84,0.77349,9.9974e-07,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0005,free,qubit_maj_ns_e4/floquet_code,cheap,1622633,,,,,,,,,,15.96,sample,0.0021304,7491.5,5249.3,5931600.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0005,free,qubit_maj_ns_e4/floquet_code,as measured,1622633,2355200000000.0,,16.258,1367200000000.0,,16.045,2355000000000.0,,16.258,15.96,sample,7.5905,2.1027,3.2894e-06,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0005,free,qubit_maj_ns_e4/floquet_code,dear,1622633,52050000000.0,,14.758,25478000000.0,,14.476,43376000000.0,,14.686,15.96,sample,259.84,0.061424,9.7034e-08,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0005,free,qubit_maj_ns_e6/surface_code,cheap,1622633,,,,,,,,,,82.757,sample,0.0021304,38845.0,27219.0,5931600.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0005,free,qubit_maj_ns_e6/surface_code,as measured,1622633,12712000000000.0,,87.744,7383000000000.0,,86.632,12712000000000.0,,87.744,82.757,sample,7.5905,10.903,1.3955e-05,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0005,free,qubit_maj_ns_e6/surface_code,dear,1622633,332220000000.0,,80.308,187950000000.0,,79.141,316690000000.0,,80.212,82.757,sample,259.84,0.3185,4.1166e-07,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0005,free,qubit_maj_ns_e6/floquet_code,cheap,1622633,,,,,,,,,,8.8668,sample,0.0021304,4162.0,2916.3,5931600.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0005,free,qubit_maj_ns_e6/floquet_code,as measured,1622633,1289400000000.0,,8.9011,748190000000.0,,8.7815,1289200000000.0,,8.9011,8.8668,sample,7.5905,1.1681,1.4952e-06,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0005,free,qubit_maj_ns_e6/floquet_code,dear,1622633,23708000000.0,,8.0268,13738000000.0,,7.9077,23708000000.0,,8.0268,8.8668,sample,259.84,0.034124,4.4106e-08,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0002,row by row,qubit_gate_us_e3/surface_code,cheap,10141452,,,,,,,,,,4774800000000000.0,sample,0.0081409,5.8652e+17,6122400000.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0002,row by row,qubit_gate_us_e3/surface_code,as measured,10141452,,,,,,,,,,4774800000000000.0,sample,7.5965,628550000000000.0,6122400000.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0002,row by row,qubit_gate_us_e3/surface_code,dear,10141452,,,,,,,,,,4774800000000000.0,sample,273.37,17466000000000.0,6122400000.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0002,row by row,qubit_gate_us_e4/surface_code,cheap,10141452,,,,,,,,,,2436100000000000.0,sample,0.0081409,2.9924e+17,2928100000.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0002,row by row,qubit_gate_us_e4/surface_code,as measured,10141452,,,,,,,,,,2436100000000000.0,sample,7.5965,320690000000000.0,2928100000.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0002,row by row,qubit_gate_us_e4/surface_code,dear,10141452,,,,,,,,,,2436100000000000.0,sample,273.37,8911300000000.0,2928100000.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0002,row by row,qubit_gate_ns_e3/surface_code,cheap,10141452,,,,,,,,,,3183200000000.0,sample,0.0081409,391010000000000.0,4081600.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0002,row by row,qubit_gate_ns_e3/surface_code,as measured,10141452,,,,,,,,,,3183200000000.0,sample,7.5965,419030000000.0,4081600.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0002,row by row,qubit_gate_ns_e3/surface_code,dear,10141452,,,,,,,,,,3183200000000.0,sample,273.37,11644000000.0,4081600.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0002,row by row,qubit_gate_ns_e4/surface_code,cheap,10141452,,,,,,,,,,1624100000000.0,sample,0.0081409,199500000000000.0,1952100.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0002,row by row,qubit_gate_ns_e4/surface_code,as measured,10141452,,,,,,,,,,1624100000000.0,sample,7.5965,213790000000.0,1952100.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0002,row by row,qubit_gate_ns_e4/surface_code,dear,10141452,,,,,,,,,,1624100000000.0,sample,273.37,5940900000.0,1952100.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0002,row by row,qubit_maj_ns_e4/surface_code,cheap,10141452,,,,,,,,,,13967000000000.0,sample,0.0081409,1715700000000000.0,16859000.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0002,row by row,qubit_maj_ns_e4/surface_code,as measured,10141452,,,,,,,,,,13967000000000.0,sample,7.5965,1838600000000.0,16859000.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0002,row by row,qubit_maj_ns_e4/surface_code,dear,10141452,,,,,,,,,,13967000000000.0,sample,273.37,51092000000.0,16859000.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0002,row by row,qubit_maj_ns_e4/floquet_code,cheap,10141452,,,,,,,,,,1218100000000.0,sample,0.0081409,149620000000000.0,1464100.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0002,row by row,qubit_maj_ns_e4/floquet_code,as measured,10141452,,,,,,,,,,1218100000000.0,sample,7.5965,160340000000.0,1464100.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0002,row by row,qubit_maj_ns_e4/floquet_code,dear,10141452,,,,,,,,,,1218100000000.0,sample,273.37,4455700000.0,1464100.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0002,row by row,qubit_maj_ns_e6/surface_code,cheap,10141452,,,,,,,,,,4872200000000.0,sample,0.0081409,598490000000000.0,6211200.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0002,row by row,qubit_maj_ns_e6/surface_code,as measured,10141452,,,,,,,,,,4872200000000.0,sample,7.5965,641370000000.0,6211200.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0002,row by row,qubit_maj_ns_e6/surface_code,dear,10141452,,,,,,,,,,4872200000000.0,sample,273.37,17823000000.0,6211200.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0002,row by row,qubit_maj_ns_e6/floquet_code,cheap,10141452,,,,,,,,,,633390000000.0,sample,0.0081409,77803000000000.0,665480.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0002,row by row,qubit_maj_ns_e6/floquet_code,as measured,10141452,,,,,,,,,,633390000000.0,sample,7.5965,83379000000.0,665480.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0002,row by row,qubit_maj_ns_e6/floquet_code,dear,10141452,,,,,,,,,,633390000000.0,sample,273.37,2316900000.0,665480.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0002,select-swap,qubit_gate_us_e3/surface_code,cheap,10141452,,,,,,,,,,50740000000.0,sample,0.0081409,6232700000000.0,2464200000.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0002,select-swap,qubit_gate_us_e3/surface_code,as measured,10141452,,,,,,,,,,50740000000.0,sample,7.5965,6679300000.0,8538200.0,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0002,select-swap,qubit_gate_us_e3/surface_code,dear,10141452,,,,,,,,,,50740000000.0,sample,273.37,185610000.0,251870.0,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0002,select-swap,qubit_gate_us_e4/surface_code,cheap,10141452,,,,,,,,,,24719000000.0,sample,0.0081409,3036400000000.0,1178500000.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0002,select-swap,qubit_gate_us_e4/surface_code,as measured,10141452,,,,,,,,,,24719000000.0,sample,7.5965,3254000000.0,4185400.0,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0002,select-swap,qubit_gate_us_e4/surface_code,dear,10141452,,,,,,,,,,24719000000.0,sample,273.37,90424000.0,123460.0,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0002,select-swap,qubit_gate_ns_e3/surface_code,cheap,10141452,,,,,,,,,,33827000.0,sample,0.0081409,4155100000.0,1642800.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0002,select-swap,qubit_gate_ns_e3/surface_code,as measured,10141452,,,,,,,,,,33827000.0,sample,7.5965,4452900.0,5692.1,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0002,select-swap,qubit_gate_ns_e3/surface_code,dear,10141452,,,,,,,,,,33827000.0,sample,273.37,123740.0,167.91,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0002,select-swap,qubit_gate_ns_e4/surface_code,cheap,10141452,,,,,,,,,,16480000.0,sample,0.0081409,2024300000.0,785690.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0002,select-swap,qubit_gate_ns_e4/surface_code,as measured,10141452,,,,,,,,,,16480000.0,sample,7.5965,2169400.0,2790.3,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0002,select-swap,qubit_gate_ns_e4/surface_code,dear,10141452,,,,,,,,,,16480000.0,sample,273.37,60283.0,82.31,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0002,select-swap,qubit_maj_ns_e4/surface_code,cheap,10141452,,,,,,,,,,151790000.0,sample,0.0081409,18645000000.0,6785500.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0002,select-swap,qubit_maj_ns_e4/surface_code,as measured,10141452,,,,,,,,,,151790000.0,sample,7.5965,19981000.0,25112.0,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0002,select-swap,qubit_maj_ns_e4/surface_code,dear,10141452,,,,,,,,,,151790000.0,sample,273.37,555230.0,740.79,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0002,select-swap,qubit_maj_ns_e4/floquet_code,cheap,10141452,,,,,,,,,,13661000.0,sample,0.0081409,1678000000.0,589270.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0002,select-swap,qubit_maj_ns_e4/floquet_code,as measured,10141452,,,,,,,,,,13661000.0,sample,7.5965,1798300.0,2260.1,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0002,select-swap,qubit_maj_ns_e4/floquet_code,dear,10141452,,,,,,,,,,13661000.0,sample,273.37,49971.0,66.671,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0002,select-swap,qubit_maj_ns_e6/surface_code,cheap,10141452,,,,,,,,,,56378000.0,sample,0.0081409,6925200000.0,2499900.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0002,select-swap,qubit_maj_ns_e6/surface_code,as measured,10141452,,,,,,,,,,56378000.0,sample,7.5965,7421500.0,9486.9,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0002,select-swap,qubit_maj_ns_e6/surface_code,dear,10141452,,,,,,,,,,56378000.0,sample,273.37,206230.0,279.85,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0002,select-swap,qubit_maj_ns_e6/floquet_code,cheap,10141452,,,,,,,,,,7155600.0,sample,0.0081409,878970000.0,267850.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0002,select-swap,qubit_maj_ns_e6/floquet_code,as measured,10141452,,,,,,,,,,7155600.0,sample,7.5965,941960.0,1088.2,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0002,select-swap,qubit_maj_ns_e6/floquet_code,dear,10141452,,,,,,,,,,7155600.0,sample,273.37,26175.0,32.101,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0002,free,qubit_gate_us_e3/surface_code,cheap,10141452,,,,,,,,,,147760.0,sample,0.0081409,18150000.0,13339000.0,23727000.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0002,free,qubit_gate_us_e3/surface_code,as measured,10141452,2.9611e+16,,204380.0,1.7234e+16,,202220.0,2.9611e+16,,204380.0,147760.0,sample,7.5965,19451.0,0.027539,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0002,free,qubit_gate_us_e3/surface_code,dear,10141452,811520000000000.0,,189900.0,471830000000000.0,,187710.0,811420000000000.0,,189900.0,147760.0,sample,273.37,540.51,0.00081237,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0002,free,qubit_gate_us_e4/surface_code,cheap,10141452,,,,,,,,,,69991.0,sample,0.0081409,8597500.0,6318300.0,23727000.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0002,free,qubit_gate_us_e4/surface_code,as measured,10141452,1.531e+16,,105670.0,8907700000000000.0,,104520.0,1.531e+16,,105670.0,69991.0,sample,7.5965,9213.6,0.014425,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0002,free,qubit_gate_us_e4/surface_code,dear,10141452,419090000000000.0,,98074.0,243630000000000.0,,96935.0,418990000000000.0,,98074.0,69991.0,sample,273.37,256.03,0.00042553,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0002,free,qubit_gate_ns_e3/surface_code,cheap,10141452,,,,,,,,,,98.506,sample,0.0081409,12100.0,8892.4,23727000.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0002,free,qubit_gate_ns_e3/surface_code,as measured,10141452,16834000000000.0,,116.2,9776500000000.0,,114.73,16833000000000.0,,116.2,98.506,sample,7.5965,12.967,1.8359e-05,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0002,free,qubit_gate_ns_e3/surface_code,dear,10141452,339790000000.0,,95.646,167190000000.0,,93.917,281170000000.0,,95.193,98.506,sample,273.37,0.36034,5.4158e-07,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0002,free,qubit_gate_ns_e4/surface_code,cheap,10141452,,,,,,,,,,46.661,sample,0.0081409,5731.7,4212.2,23727000.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0002,free,qubit_gate_ns_e4/surface_code,as measured,10141452,8681400000000.0,,59.928,5041500000000.0,,59.169,8679900000000.0,,59.928,46.661,sample,7.5965,6.1424,9.6168e-06,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0002,free,qubit_gate_ns_e4/surface_code,dear,10141452,130560000000.0,,44.202,75719000000.0,,43.58,130560000000.0,,44.202,46.661,sample,273.37,0.17069,2.8369e-07,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0002,free,qubit_maj_ns_e4/surface_code,cheap,10141452,,,,,,,,,,440.69,sample,0.0081409,54133.0,39782.0,23727000.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0002,free,qubit_maj_ns_e4/surface_code,as measured,10141452,70395000000000.0,,485.89,40901000000000.0,,479.93,70394000000000.0,,485.89,440.69,sample,7.5965,58.012,8.3054e-05,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0002,free,qubit_maj_ns_e4/surface_code,dear,10141452,1838200000000.0,,446.21,1037200000000.0,,440.04,1741000000000.0,,445.63,440.69,sample,273.37,1.612,2.45e-06,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0002,free,qubit_maj_ns_e4/floquet_code,cheap,10141452,,,,,,,,,,42.773,sample,0.0081409,5254.0,3861.2,23727000.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0002,free,qubit_maj_ns_e4/floquet_code,as measured,10141452,6465900000000.0,,44.637,3754400000000.0,,44.065,6464500000000.0,,44.636,42.773,sample,7.5965,5.6305,7.2126e-06,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0002,free,qubit_maj_ns_e4/floquet_code,dear,10141452,119400000000.0,,40.424,69248000000.0,,39.856,119400000000.0,,40.424,42.773,sample,273.37,0.15646,2.1276e-07,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0002,free,qubit_maj_ns_e6/surface_code,cheap,10141452,,,,,,,,,,181.46,sample,0.0081409,22290.0,16381.0,23727000.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0002,free,qubit_maj_ns_e6/surface_code,as measured,10141452,28394000000000.0,,195.99,16496000000000.0,,193.57,28392000000000.0,,195.99,181.46,sample,7.5965,23.887,3.0599e-05,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0002,free,qubit_maj_ns_e6/surface_code,dear,10141452,697670000000.0,,179.4,375060000000.0,,176.63,600320000000.0,,178.72,181.46,sample,273.37,0.66378,9.0264e-07,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0002,free,qubit_maj_ns_e6/floquet_code,cheap,10141452,,,,,,,,,,19.442,sample,0.0081409,2388.2,1755.1,23727000.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0002,free,qubit_maj_ns_e6/floquet_code,as measured,10141452,2882300000000.0,,19.902,1672800000000.0,,19.641,2880800000000.0,,19.902,19.442,sample,7.5965,2.5593,3.2784e-06,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0002,free,qubit_maj_ns_e6/floquet_code,dear,10141452,53129000000.0,,17.987,30796000000.0,,17.725,53129000000.0,,17.987,19.442,sample,273.37,0.071119,9.6711e-08,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0001,row by row,qubit_gate_us_e3/surface_code,cheap,40565806,,,,,,,,,,1.1094e+16,sample,0.029607,3.7471e+17,14225000000.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0001,row by row,qubit_gate_us_e3/surface_code,as measured,40565806,,,,,,,,,,1.1094e+16,sample,7.618,1456300000000000.0,14225000000.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0001,row by row,qubit_gate_us_e3/surface_code,dear,40565806,,,,,,,,,,1.1094e+16,sample,321.71,34484000000000.0,14225000000.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0001,row by row,qubit_gate_us_e4/surface_code,cheap,40565806,,,,,,,,,,5660200000000000.0,sample,0.029607,1.9118e+17,6803400000.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0001,row by row,qubit_gate_us_e4/surface_code,as measured,40565806,,,,,,,,,,5660200000000000.0,sample,7.618,743010000000000.0,6803400000.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0001,row by row,qubit_gate_us_e4/surface_code,dear,40565806,,,,,,,,,,5660200000000000.0,sample,321.71,17594000000000.0,6803400000.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0001,row by row,qubit_gate_ns_e3/surface_code,cheap,40565806,,,,,,,,,,7396000000000.0,sample,0.029607,249810000000000.0,9483500.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0001,row by row,qubit_gate_ns_e3/surface_code,as measured,40565806,,,,,,,,,,7396000000000.0,sample,7.618,970860000000.0,9483500.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0001,row by row,qubit_gate_ns_e3/surface_code,dear,40565806,,,,,,,,,,7396000000000.0,sample,321.71,22990000000.0,9483500.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0001,row by row,qubit_gate_ns_e4/surface_code,cheap,40565806,,,,,,,,,,3773500000000.0,sample,0.029607,127450000000000.0,4535600.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0001,row by row,qubit_gate_ns_e4/surface_code,as measured,40565806,,,,,,,,,,3773500000000.0,sample,7.618,495340000000.0,4535600.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0001,row by row,qubit_gate_ns_e4/surface_code,dear,40565806,,,,,,,,,,3773500000000.0,sample,321.71,11729000000.0,4535600.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0001,row by row,qubit_maj_ns_e4/surface_code,cheap,40565806,,,,,,,,,,32452000000000.0,sample,0.029607,1096100000000000.0,43294000.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0001,row by row,qubit_maj_ns_e4/surface_code,as measured,40565806,,,,,,,,,,32452000000000.0,sample,7.618,4259900000000.0,43294000.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0001,row by row,qubit_maj_ns_e4/surface_code,dear,40565806,,,,,,,,,,32452000000000.0,sample,321.71,100870000000.0,43294000.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0001,row by row,qubit_maj_ns_e4/floquet_code,cheap,40565806,,,,,,,,,,2830100000000.0,sample,0.029607,95590000000000.0,3401700.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0001,row by row,qubit_maj_ns_e4/floquet_code,as measured,40565806,,,,,,,,,,2830100000000.0,sample,7.618,371500000000.0,3401700.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0001,row by row,qubit_maj_ns_e4/floquet_code,dear,40565806,,,,,,,,,,2830100000000.0,sample,321.71,8797000000.0,3401700.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0001,row by row,qubit_maj_ns_e6/surface_code,cheap,40565806,,,,,,,,,,11320000000000.0,sample,0.029607,382360000000000.0,14431000.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0001,row by row,qubit_maj_ns_e6/surface_code,as measured,40565806,,,,,,,,,,11320000000000.0,sample,7.618,1486000000000.0,14431000.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0001,row by row,qubit_maj_ns_e6/surface_code,dear,40565806,,,,,,,,,,11320000000000.0,sample,321.71,35188000000.0,14431000.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0001,row by row,qubit_maj_ns_e6/floquet_code,cheap,40565806,,,,,,,,,,1471700000000.0,sample,0.029607,49707000000000.0,1546200.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0001,row by row,qubit_maj_ns_e6/floquet_code,as measured,40565806,,,,,,,,,,1471700000000.0,sample,7.618,193180000000.0,1546200.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0001,row by row,qubit_maj_ns_e6/floquet_code,dear,40565806,,,,,,,,,,1471700000000.0,sample,321.71,4574400000.0,1546200.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0001,select-swap,qubit_gate_us_e3/surface_code,cheap,40565806,,,,,,,,,,123940000000.0,sample,0.029607,4186200000000.0,5725600000.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0001,select-swap,qubit_gate_us_e3/surface_code,as measured,40565806,,,,,,,,,,123940000000.0,sample,7.618,16269000000.0,20616000.0,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0001,select-swap,qubit_gate_us_e3/surface_code,dear,40565806,,,,,,,,,,123940000000.0,sample,321.71,385240000.0,608160.0,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0001,select-swap,qubit_gate_us_e4/surface_code,cheap,40565806,,,,,,,,,,63481000000.0,sample,0.029607,2144100000000.0,2738300000.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0001,select-swap,qubit_gate_us_e4/surface_code,as measured,40565806,,,,,,,,,,63481000000.0,sample,7.618,8333000000.0,10503000.0,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0001,select-swap,qubit_gate_us_e4/surface_code,dear,40565806,,,,,,,,,,63481000000.0,sample,321.71,197320000.0,309820.0,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0001,select-swap,qubit_gate_ns_e3/surface_code,cheap,40565806,,,,,,,,,,82626000.0,sample,0.029607,2790800000.0,3817000.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0001,select-swap,qubit_gate_ns_e3/surface_code,as measured,40565806,,,,,,,,,,82626000.0,sample,7.618,10846000.0,13744.0,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0001,select-swap,qubit_gate_ns_e3/surface_code,dear,40565806,,,,,,,,,,82626000.0,sample,321.71,256830.0,405.44,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0001,select-swap,qubit_gate_ns_e4/surface_code,cheap,40565806,,,,,,,,,,42320000.0,sample,0.029607,1429400000.0,1825500.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0001,select-swap,qubit_gate_ns_e4/surface_code,as measured,40565806,,,,,,,,,,42320000.0,sample,7.618,5555300.0,7001.7,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0001,select-swap,qubit_gate_ns_e4/surface_code,dear,40565806,,,,,,,,,,42320000.0,sample,321.71,131550.0,206.54,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0001,select-swap,qubit_maj_ns_e4/surface_code,cheap,40565806,,,,,,,,,,352670000.0,sample,0.029607,11912000000.0,17426000.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0001,select-swap,qubit_maj_ns_e4/surface_code,as measured,40565806,,,,,,,,,,352670000.0,sample,7.618,46294000.0,58348.0,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0001,select-swap,qubit_maj_ns_e4/surface_code,dear,40565806,,,,,,,,,,352670000.0,sample,321.71,1096200.0,1721.2,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0001,select-swap,qubit_maj_ns_e4/floquet_code,cheap,40565806,,,,,,,,,,31740000.0,sample,0.029607,1072100000.0,1369200.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0001,select-swap,qubit_maj_ns_e4/floquet_code,as measured,40565806,,,,,,,,,,31740000.0,sample,7.618,4166500.0,5251.3,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0001,select-swap,qubit_maj_ns_e4/floquet_code,dear,40565806,,,,,,,,,,31740000.0,sample,321.71,98660.0,154.91,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0001,select-swap,qubit_maj_ns_e6/surface_code,cheap,40565806,,,,,,,,,,130990000.0,sample,0.029607,4424400000.0,5808500.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0001,select-swap,qubit_maj_ns_e6/surface_code,as measured,40565806,,,,,,,,,,130990000.0,sample,7.618,17195000.0,22042.0,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0001,select-swap,qubit_maj_ns_e6/surface_code,dear,40565806,,,,,,,,,,130990000.0,sample,321.71,407170.0,650.23,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0001,select-swap,qubit_maj_ns_e6/floquet_code,cheap,40565806,,,,,,,,,,16626000.0,sample,0.029607,561560000.0,622340.0,1024.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0001,select-swap,qubit_maj_ns_e6/floquet_code,as measured,40565806,,,,,,,,,,16626000.0,sample,7.618,2182400.0,2528.4,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0001,select-swap,qubit_maj_ns_e6/floquet_code,dear,40565806,,,,,,,,,,16626000.0,sample,321.71,51679.0,74.585,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0001,free,qubit_gate_us_e3/surface_code,cheap,40565806,,,,,,,,,,379450.0,sample,0.029607,12816000.0,9857000.0,94906000.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0001,free,qubit_gate_us_e3/surface_code,as measured,40565806,6.9971e+16,,482960.0,4.0725e+16,,477850.0,6.9971e+16,,482960.0,379450.0,sample,7.618,49810.0,0.063986,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0001,free,qubit_gate_us_e3/surface_code,dear,40565806,1919800000000000.0,,449270.0,1116600000000000.0,,444240.0,1919400000000000.0,,449270.0,379450.0,sample,321.71,1179.5,0.0018875,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0001,free,qubit_gate_us_e4/surface_code,cheap,40565806,,,,,,,,,,198760.0,sample,0.029607,6713400.0,5163200.0,94906000.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0001,free,qubit_gate_us_e4/surface_code,as measured,40565806,3.618e+16,,249720.0,2.1058e+16,,247080.0,3.618e+16,,249720.0,198760.0,sample,7.618,26091.0,0.033516,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0001,free,qubit_gate_us_e4/surface_code,dear,40565806,991720000000000.0,,232110.0,576520000000000.0,,229430.0,991330000000000.0,,232110.0,198760.0,sample,321.71,617.82,0.0009887,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0001,free,qubit_gate_ns_e3/surface_code,cheap,40565806,,,,,,,,,,252.97,sample,0.029607,8544.3,6571.4,94906000.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0001,free,qubit_gate_ns_e3/surface_code,as measured,40565806,39887000000000.0,,275.34,23174000000000.0,,271.96,39882000000000.0,,275.34,252.97,sample,7.618,33.207,4.2657e-05,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0001,free,qubit_gate_ns_e3/surface_code,dear,40565806,796640000000.0,,250.93,429280000000.0,,247.07,739810000000.0,,250.47,252.97,sample,321.71,0.78632,1.2584e-06,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0001,free,qubit_gate_ns_e4/surface_code,cheap,40565806,,,,,,,,,,132.51,sample,0.029607,4475.6,3442.1,94906000.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0001,free,qubit_gate_ns_e4/surface_code,as measured,40565806,20580000000000.0,,142.07,11952000000000.0,,140.29,20574000000000.0,,142.07,132.51,sample,7.618,17.394,2.2344e-05,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0001,free,qubit_gate_ns_e4/surface_code,dear,40565806,381120000000.0,,129.03,221100000000.0,,127.26,381120000000.0,,129.03,132.51,sample,321.71,0.41188,6.5914e-07,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0001,free,qubit_maj_ns_e4/surface_code,cheap,40565806,,,,,,,,,,1144.4,sample,0.029607,38653.0,26598.0,94906000.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0001,free,qubit_maj_ns_e4/surface_code,as measured,40565806,186770000000000.0,,1289.2,108560000000000.0,,1273.9,186770000000000.0,,1289.2,1144.4,sample,7.618,150.22,0.00019297,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0001,free,qubit_maj_ns_e4/surface_code,dear,40565806,4791900000000.0,,1185.9,2663600000000.0,,1169.2,4406100000000.0,,1183.6,1144.4,sample,321.71,3.5572,5.6925e-06,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0001,free,qubit_maj_ns_e4/floquet_code,cheap,40565806,,,,,,,,,,99.381,sample,0.029607,3356.7,2581.6,94906000.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0001,free,qubit_maj_ns_e4/floquet_code,as measured,40565806,15329000000000.0,,105.83,8901100000000.0,,104.49,15323000000000.0,,105.83,99.381,sample,7.618,13.046,1.6758e-05,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0001,free,qubit_maj_ns_e4/floquet_code,dear,40565806,283730000000.0,,96.06,164560000000.0,,94.712,283730000000.0,,96.06,99.381,sample,321.71,0.30891,4.9435e-07,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0001,free,qubit_maj_ns_e6/surface_code,cheap,40565806,,,,,,,,,,421.62,sample,0.029607,14241.0,10952.0,94906000.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0001,free,qubit_maj_ns_e6/surface_code,as measured,40565806,67276000000000.0,,464.38,39087000000000.0,,458.69,67270000000000.0,,464.38,421.62,sample,7.618,55.345,7.1096e-05,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0001,free,qubit_maj_ns_e6/surface_code,dear,40565806,1541100000000.0,,425.08,775210000000.0,,417.93,1249200000000.0,,422.92,421.62,sample,321.71,1.3105,2.0973e-06,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0001,free,qubit_maj_ns_e6/floquet_code,cheap,40565806,,,,,,,,,,45.173,sample,0.029607,1525.8,1173.5,94906000.0,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0001,free,qubit_maj_ns_e6/floquet_code,as measured,40565806,6834600000000.0,,47.203,3967300000000.0,,46.601,6828800000000.0,,47.202,45.173,sample,7.618,5.9298,7.6174e-06,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate
+0.0001,free,qubit_maj_ns_e6/floquet_code,dear,40565806,126290000000.0,,42.755,73241000000.0,,42.154,126290000000.0,,42.755,45.173,sample,321.71,0.14041,2.2471e-07,1.1529e+18,1.35.0,qdk.estimator.LogicalCounts.estimate

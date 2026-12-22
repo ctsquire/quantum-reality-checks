@@ -1,0 +1,11 @@
+target_precision,usual_sample_rows,guaranteed_sample_rows,simulated_by,true_rate,runs,runs_within_target,observed_precision
+0.1,41,104,drawing rows,0.12,1000,968,0.10163
+0.05,163,402,drawing rows,0.12,1000,958,0.04796
+0.02,1015,2450,drawing rows,0.12,1000,954,0.019733
+0.01,4057,9702,drawing rows,0.12,1000,945,0.010132
+0.005,16227,38612,drawing rows,0.12,1000,941,0.0052378
+0.002,101415,240590,drawing rows,0.12,1000,952,0.0019858
+0.001,405659,961364,binomial distribution,0.12,1000,956,0.0009834
+0.0005,1622633,3843458,binomial distribution,0.12,1000,950,0.00048683
+0.0002,10141452,24014116,binomial distribution,0.12,1000,947,0.00019959
+0.0001,40565806,96046468,binomial distribution,0.12,1000,951,9.8434e-05
