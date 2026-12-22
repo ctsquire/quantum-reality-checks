@@ -27,7 +27,6 @@ from reality_checks.data_warehouse.break_even import (
     Timed,
     growth_power,
     known_match_steps,
-    minimum_steps,
     reliability_needed,
     rows_within,
     sample_or_count,
@@ -37,6 +36,7 @@ from reality_checks.data_warehouse.break_even import (
     unknown_match_steps,
 )
 from reality_checks.data_warehouse.classical import TRILLION, Timing, read_timings
+from reality_checks.data_warehouse.minimum import step_budget
 from reality_checks.shared.charts import (
     CLASSICAL,
     COLOURS,
@@ -306,7 +306,7 @@ def runs() -> dict[str, Run]:
         BEST_CASE: Run(known_match_steps, known_match_steps, ONE),
         REALISTIC: Run(lambda places: unknown_match_steps(places, 1), one_search, ANY),
         NO_MATCH: Run(lambda places: unknown_match_steps(places, 0), one_search, ANY),
-        "MIN": Run(minimum_steps, one_search, BELOW),
+        "MIN": Run(step_budget, one_search, BELOW),
         "COUNT within 1%": counting(0.01),
         "COUNT within 0.1%": counting(0.001),
     }
@@ -414,6 +414,7 @@ def curve_records(found: Sequence[Curve]) -> list[dict[str, Any]]:
             "physical_qubits": one.physical_qubits,
             "block_rows": read.block_rows or "",
             "qdk_version": one.qdk_version,
+            "estimator_api": one.estimator_api,
         }
         for curve in found
         for one, read in zip(curve.estimates, curve.reads, strict=True)
