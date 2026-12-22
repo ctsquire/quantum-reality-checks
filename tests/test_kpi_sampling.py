@@ -510,6 +510,7 @@ def prose() -> list[str]:
     ]
     real, free = at(0.01, "select-swap", CHEAP), at(0.01, "free", CHEAP)
     measured = at(0.01, "free", MEASURED)
+    creeping = at(0.1, "select-swap", MEASURED, BEST)
     coarse, sizes = at(0.1, "select-swap", DEAR), pick(samples, target_precision=0.01)
     assert not any(
         row[f"{who}wins_from_rows"]
@@ -542,6 +543,14 @@ def prose() -> list[str]:
     assert 0.5 < math.log(seconds[2**60] / seconds[2**40], 2) / 20 < 0.55
     dear_wins = [r for r in table if (r["loading"], r["sampling"]) == ("select-swap", DEAR)]
     dear_rows = [float(r["wins_from_rows"]) for r in dear_wins if r["wins_from_rows"]]
+    # The earliest win with real reads, whoever owns the ordinary computer.
+    first_real = min(
+        (row for row in table if row["loading"] != "free" and row["slow_machine_wins_from_rows"]),
+        key=lambda row: float(row["slow_machine_wins_from_rows"]),
+    )
+    assert first_real == at(0.1, "select-swap", DEAR, BEST)
+    earliest_real = first_real["slow_machine_wins_from_rows"]
+    by_row = at(0.01, "row by row", CHEAP)
     drawn = [int(row["runs_within_target"]) for row in samples]
     right = [int(row["runs_containing_truth"]) for row in work]
     failing = [int(row["runs_containing_truth_with_failed_shots"]) for row in work]
@@ -572,12 +581,16 @@ def prose() -> list[str]:
         f"wins 0, {squares_won(times, MEASURED)} or {squares_won(times, DEAR)} of the 160 squares",
         f"only {int(pick(work, target_precision=0.01)['mean_filter_runs']):,} steps",
         f"still leaves it {big(finest_gap)} times slower",
-        f"from {big(at(0.1, 'select-swap', MEASURED, BEST)['wins_from_rows'])} rows on the best",
+        f"from {big(creeping['wins_from_rows'])} rows on the best hardware, or "
+        f"{big(creeping['slow_machine_wins_from_rows'])} against that slowest computer",
         f"from about {big(coarse['wins_from_rows'])} rows",
         f"both would take {duration(coarse['seconds_there'])}",
         f"in order to pick {coarse['usual_sample_rows']} rows",
         f"the sample needs {coarse['usual_sample_rows']} rows",
-        f"from {big(min(dear_rows))} rows on the best hardware",
+        f"from {big(min(dear_rows))} rows on the best hardware, or {big(earliest_real)} if the",
+        f"(±10 points) from {big(earliest_real)} rows",
+        f"to pick {coarse['usual_sample_rows']} rows. ",
+        f"would take about {duration(by_row['quantum_seconds_at_2^40'])}",
         f"{nearest[0]} times slower on fast gates",
         f"{nearest[1]} times slower on the best hardware",
         f"{int(sizes['guaranteed_sample_rows']):,}",
@@ -651,6 +664,7 @@ NOT_OUR_RESULTS = (
     "Table 2",
     "about 1/ε",
     "section 4.3",
+    "section 4.4",
     "Section 4.3",
     "section 4",
     "section 5",

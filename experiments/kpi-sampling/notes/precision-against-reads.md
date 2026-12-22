@@ -10,11 +10,15 @@ trillion rows (2^40):
   long.** It needs only 727 steps, but every step has to read the whole table.
 - **Even if reading the table were free, it would take 920 milliseconds, still 870 times as long.**
 
-**Quantum can win, but only if two things are true.** Reading a table must cost a quantum computer
-nothing, and sampling must get slower for an ordinary computer as the table grows. DuckDB's quick
+**Up to a trillion rows, quantum wins only if two things are true.** Reading a table must cost a
+quantum computer nothing, and sampling must get slower for an ordinary computer as the table grows. DuckDB's quick
 sampler did slow down a little in our timings. If that carries on, quantum with free reads would win
 at ±1 point from about 130 billion rows, where both take 870 milliseconds. Nobody has built such
 free reads.
+
+**With real reads, quantum can catch up too, but only on tables far bigger than that.** The earliest
+case we found is a very rough answer (±10 points) from 52 trillion rows. It needs the best quantum
+hardware, and an ordinary computer that reads the whole table to pick 41 rows.
 
 **The usual promise is true, but beside the point.** Quantum does need far fewer looks for a finer
 answer: 10 times finer costs it about 10 times the steps, against 100 times the rows for a sample.
@@ -41,10 +45,16 @@ table that we costed for this job.
 | ±0.1 | 405,659 | 1.3 milliseconds | 7,341 | 38 days | 2.6 billion times slower | 9.3 seconds | 7,300 times slower |
 | ±0.01 | 40,565,806 | 30 milliseconds | 85,799 | 1.3 years | 1.4 billion times slower | 2.2 minutes | 4,500 times slower |
 
+Reading the table row by row is far slower: ±1 point would take about 930 years. So "real reads"
+here means the quicker **select-swap** read, which uses extra qubits to save time.
+
 The samples are the usual size: what the job typically needs at this rate. That is the fair rival,
 because the quantum steps are averages too. A sample that guarantees ±1 point whatever the rate
 needs 9,702 rows. With quick sampling, quantum loses to that one as well, at every target and table
 size.
+
+A sample is never bigger than the table. If the target needs as many rows as the table has, the
+ordinary computer counts every row instead. It also does so whenever counting is quicker.
 
 ## It depends on what a sample costs
 
@@ -75,8 +85,10 @@ With **real reads**, quantum wins nothing up to a trillion rows under any assump
 - Its time grows only about as fast as the square root of the table. So on an enormous table it does
   overtake an ordinary computer that has to read every row.
 - With dear sampling and a target of ±10 points, that happens from about 1,200 trillion rows, where
-  both would take 3.3 days. It is from 150 trillion rows on the best hardware.
-- Sampling as measured is overtaken too, but only from 260,000 trillion rows on the best hardware.
+  both would take 3.3 days. It is from 150 trillion rows on the best hardware, or 52 trillion
+  if the ordinary computer is the slowest we timed.
+- Sampling as measured is overtaken too, but only from 260,000 trillion rows on the best hardware,
+  or 90,000 trillion against that slowest computer.
 - These wins are hard to take seriously. The first needs an ordinary computer to read the whole of
   that table in order to pick 41 rows.
 
@@ -172,8 +184,8 @@ result for these three.
 a different question: once you have a sample, how wrong might its answer be? The **bootstrap**
 answers it by resampling the sample many times. The authors build a circuit that does the resampling
 and counting (section 4), and call it a pilot study. They argue that each resample then takes one
-measurement (section 4.3). Their simulations, on up to 8 rows, show that the circuit gives correct
-output (section 5). They report no timings against an ordinary computer. The circuit relies on QRAM
+measurement (section 4.4). They simulated the two halves of the circuit separately, on up to 8 rows, and both
+gave the right output (section 5). They report no timings against an ordinary computer. The circuit relies on QRAM
 too (section 4), but only for the sample, which is far smaller than the table. For a simple rate
 like ours, a formula gives the same margin of error directly.
 
@@ -189,7 +201,7 @@ like ours, a formula gives the same margin of error directly.
 - **A yes-or-no column would be quicker to read.** We cost 32-bit values, because that is what
   DuckDB was timed on. On 4,096 rows, a [one-bit column](../results/column-width.csv) makes a
   quantum step 3.6 times cheaper with real reads, or 3.1 times with free reads. DuckDB would read it
-  faster too, which we did not time. The two savings together could bring the closest free-read
+  faster too, which we did not time. This saving and the one above, together, could bring the closest free-read
   case, ±10 points on the best hardware, to about level.
 - **Quantum gets some help.** Preparing and measuring each shot, and the ordinary look at the row it
   gives, are not charged. Nor is building the circuit from the table.
