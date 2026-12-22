@@ -202,7 +202,8 @@ def _check_precision(query: JoinQuery, qubo: Qubo) -> None:
     # Orders with truly equal costs can differ in the last few digits. Either is a right answer.
     tie = best * (1 + 64 * float(np.finfo(np.float64).eps))
     gap = min((cost - best for cost in costs if cost > tie), default=math.inf)
-    if gap <= 2 * qubo.rounding_error:
+    # Written this way round so that an overflow, which gives "not a number", is refused too.
+    if not gap > 2 * qubo.rounding_error:
         raise PrecisionError(
             f"These tables are too large for the exact C_out encoding. The two cheapest orders "
             f"differ by {gap:.3g} rows, but rounding can move each score by up to "

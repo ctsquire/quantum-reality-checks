@@ -260,6 +260,8 @@ def test_the_exact_encoding_refuses_whenever_rounding_picks_a_worse_order(
     print(f"{kind}: {sum(wrong)} of {len(wrong)} wrong unchecked, {sum(refused)} refused")
     assert any(wrong)
     assert not all(refused)
+    if kind == "large key joins":  # the note quotes these counts
+        assert (sum(wrong), sum(refused)) == (80, 271)
     assert all(no for bad, no in zip(wrong, refused, strict=True) if bad)
 
 
@@ -269,6 +271,12 @@ def test_the_refusal_says_what_to_do() -> None:
     with pytest.raises(PrecisionError, match="Use the log cost"):
         encode(query, "c_out")
     assert encode(query, "log").rounding_error < 1e-9
+
+
+def test_row_counts_that_overflow_are_refused() -> None:
+    query = JoinQuery("overflow", ("a", "b", "c", "d", "e"), (1e80,) * 5, {(0, 1): 1e-3})
+    with np.errstate(all="ignore"), pytest.raises(PrecisionError):
+        encode(query, "c_out")
 
 
 def test_six_tables_are_beyond_the_exact_encoding() -> None:
