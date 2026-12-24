@@ -30,10 +30,10 @@ classifiers = [
 dev = [
     "pytest==9.2.0",
     "pytest-xdist==3.9.0",
-    "mypy==2.4.1",
-    "ruff==0.17.7",
+    "mypy==2.5.0",
+    "ruff==0.17.8",
     "build==1.6.1",
-    "matplotlib==3.10.8",
+    "matplotlib==3.10.9",
 ]
 # Schema checks for the Dependabot and workflow files; only the lint job (Python 3.12) needs
 # them, and check-jsonschema 0.40 requires Python 3.11 or newer.
